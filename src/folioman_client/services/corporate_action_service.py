@@ -27,6 +27,7 @@ from folioman_client.db.models import (
     CorporateActionReference,
     Security,
 )
+from folioman_client.errors import FoliomanNotFoundError
 
 logger = logging.getLogger(__name__)
 
@@ -215,7 +216,9 @@ class CorporateActionService:
             # 1. Load reference action
             ref = await session.get(CorporateActionReference, reference_id)
             if ref is None:
-                raise ValueError(f"CorporateActionReference {reference_id} not found.")
+                raise FoliomanNotFoundError(
+                    f"CorporateActionReference {reference_id} not found."
+                )
 
             if ref.needs_review:
                 raise ValueError(
@@ -239,7 +242,7 @@ class CorporateActionService:
                 )
                 sec = (await session.execute(stmt)).scalars().first()
                 if not sec:
-                    raise ValueError(
+                    raise FoliomanNotFoundError(
                         f"No security found in database matching action {ref.isin or ref.symbol}."
                     )
                 security_id = sec.id

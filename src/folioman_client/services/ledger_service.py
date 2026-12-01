@@ -24,6 +24,7 @@ from folioman_client.db.models import (
 )
 from folioman_client.security.pan import encrypt_pan, pan_hash
 from folioman_client.services.reconciliation_service import ReconciliationService
+from folioman_client.errors import FoliomanNotFoundError
 
 logger = logging.getLogger(__name__)
 
@@ -83,7 +84,7 @@ class LedgerService:
         async with self.session_factory() as session:
             inv = await session.get(Investor, investor_id)
             if inv is None:
-                raise ValueError(f"Investor {investor_id} not found.")
+                raise FoliomanNotFoundError(f"Investor {investor_id} not found.")
 
             return {
                 "id": inv.id,
@@ -233,11 +234,11 @@ class LedgerService:
             source = await session.get(Folio, source_folio_id)
             target = await session.get(Folio, target_folio_id)
             if not source or source.investor_id != investor_id:
-                raise ValueError(
+                raise FoliomanNotFoundError(
                     f"Source folio {source_folio_id} not found for investor."
                 )
             if not target or target.investor_id != investor_id:
-                raise ValueError(
+                raise FoliomanNotFoundError(
                     f"Target folio {target_folio_id} not found for investor."
                 )
 
@@ -359,11 +360,11 @@ class LedgerService:
         async with self.session_factory() as session, handle_db_errors(session):
             inv = await session.get(Investor, investor_id)
             if not inv:
-                raise ValueError(f"Investor {investor_id} not found.")
+                raise FoliomanNotFoundError(f"Investor {investor_id} not found.")
 
             sec = await session.get(Security, security_id)
             if not sec:
-                raise ValueError(f"Security {security_id} not found.")
+                raise FoliomanNotFoundError(f"Security {security_id} not found.")
 
             txn = Transaction(
                 investor_id=investor_id,
