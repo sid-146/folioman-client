@@ -22,7 +22,6 @@ from folioman_client.core.price_feeds.corporate_actions_fetch import (
     _normalize_subject,
 )
 from folioman_client.db.engine import create_folioman_engine, create_sessionmaker
-from folioman_client.db.migrations import init_schema
 from folioman_client.db.models import (
     AppliedCorporateAction,
     CorporateActionReference,
@@ -127,8 +126,6 @@ class CorporateActionService:
         Returns:
             Dictionary summary with total actions fetched, updated, and error counts.
         """
-        await init_schema(self.engine)
-
         summary: dict[str, Any] = {
             "securities_checked": 0,
             "actions_fetched": 0,
@@ -214,8 +211,6 @@ class CorporateActionService:
         Records the action in the applied_corporate_actions log (preserving the immutable
         transaction ledger) and returns the created event details.
         """
-        await init_schema(self.engine)
-
         async with self.session_factory() as session:
             # 1. Load reference action
             ref = await session.get(CorporateActionReference, reference_id)

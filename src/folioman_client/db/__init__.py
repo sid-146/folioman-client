@@ -12,8 +12,10 @@ from folioman_client.db.errors import (
 )
 from folioman_client.db.migrations import (
     CURRENT_SCHEMA_VERSION,
+    ensure_schema,
     get_schema_version,
     init_schema,
+    is_schema_initialized,
 )
 from folioman_client.db.models import (
     AMC,
@@ -72,10 +74,12 @@ __all__ = [
     "analyze_db_error",
     "create_folioman_engine",
     "create_sessionmaker",
+    "ensure_schema",
     "format_database_error",
     "get_schema_version",
     "handle_db_errors",
     "init_schema",
+    "is_schema_initialized",
     "report_database_error",
     "translate_integrity_error",
     "translate_operational_error",

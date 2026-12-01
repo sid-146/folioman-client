@@ -14,7 +14,6 @@ from sqlalchemy.orm import selectinload
 from folioman_client.core.models.investor import normalize_folio_number
 from folioman_client.db import handle_db_errors
 from folioman_client.db.engine import create_folioman_engine, create_sessionmaker
-from folioman_client.db.migrations import init_schema
 from folioman_client.db.models import (
     Folio,
     Holding,
@@ -51,8 +50,6 @@ class LedgerService:
         unaffiliated: bool = False,
     ) -> list[dict[str, Any]]:
         """List investors scoped by user/advisor and family filter."""
-        await init_schema(self.engine)
-
         async with self.session_factory() as session:
             stmt = (
                 select(Investor)
@@ -83,8 +80,6 @@ class LedgerService:
 
     async def get_investor(self, investor_id: int) -> dict[str, Any]:
         """Get investor details including masked PAN."""
-        await init_schema(self.engine)
-
         async with self.session_factory() as session:
             inv = await session.get(Investor, investor_id)
             if inv is None:
@@ -115,8 +110,6 @@ class LedgerService:
         relation: str = "",
     ) -> dict[str, Any]:
         """Create a new investor profile with encrypted PAN protection."""
-        await init_schema(self.engine)
-
         norm_pan = pan.strip().upper() if pan else ""
         enc_pan = encrypt_pan(norm_pan) if norm_pan else None
         p_hash = pan_hash(norm_pan) if norm_pan else None
@@ -155,8 +148,6 @@ class LedgerService:
 
     async def list_folios(self, investor_id: int) -> list[dict[str, Any]]:
         """List all accounts and folios belonging to an investor."""
-        await init_schema(self.engine)
-
         async with self.session_factory() as session:
             stmt = (
                 select(Folio)
@@ -189,8 +180,6 @@ class LedgerService:
         folio_type: str = "mf",
     ) -> dict[str, Any]:
         """Create a new folio record with normalized numbering."""
-        await init_schema(self.engine)
-
         norm_num = normalize_folio_number(number)
         async with self.session_factory() as session, handle_db_errors(session):
             stmt = select(Folio).where(
@@ -239,8 +228,6 @@ class LedgerService:
         """Merge a source folio into a target folio, moving all transactions and holdings."""
         if source_folio_id == target_folio_id:
             raise ValueError("Source and target folios must be different.")
-
-        await init_schema(self.engine)
 
         async with self.session_factory() as session, handle_db_errors(session):
             source = await session.get(Folio, source_folio_id)
@@ -301,8 +288,6 @@ class LedgerService:
         to_date: date | None = None,
     ) -> list[dict[str, Any]]:
         """List transactions for an investor ordered chronologically."""
-        await init_schema(self.engine)
-
         async with self.session_factory() as session:
             stmt = (
                 select(Transaction)
@@ -364,8 +349,6 @@ class LedgerService:
         source_ref: str = "",
     ) -> dict[str, Any]:
         """Manually record a trade transaction into the ledger."""
-        await init_schema(self.engine)
-
         u = Decimal(str(units))
         p = Decimal(str(nav_or_price))
         amt = Decimal(str(amount)) if amount is not None else (u * p)
@@ -471,8 +454,6 @@ class LedgerService:
         as_of: date | None = None,
     ) -> list[dict[str, Any]]:
         """List active positions (either from observed snapshots or net ledger units)."""
-        await init_schema(self.engine)
-
         async with self.session_factory() as session:
             # Query active securities for investor
             stmt = (

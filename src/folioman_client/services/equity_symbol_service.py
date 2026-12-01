@@ -14,7 +14,6 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from folioman_client.core.models.security import SecurityType
 from folioman_client.db.engine import create_folioman_engine, create_sessionmaker
-from folioman_client.db.migrations import init_schema
 from folioman_client.db.models import ISINReference, Security
 from folioman_client.services.nav_service import NAVService
 
@@ -54,8 +53,6 @@ class EquitySymbolService:
         Returns:
             Summary dictionary with matched, unmatched, updated counts, and optional backfill stats.
         """
-        await init_schema(self.engine)
-
         summary: dict[str, Any] = {
             "unresolved_count": 0,
             "matched_count": 0,

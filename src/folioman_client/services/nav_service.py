@@ -33,7 +33,6 @@ from folioman_client.core.trading_calendar import (
     trading_days_between,
 )
 from folioman_client.db.engine import create_folioman_engine, create_sessionmaker
-from folioman_client.db.migrations import init_schema
 from folioman_client.db.models import Holding, NAVHistory, Security, Transaction
 
 logger = logging.getLogger(__name__)
@@ -375,7 +374,6 @@ class NAVService:
         securities: list[Security] | None = None,
     ) -> dict[str, int]:
         """Fetch and store the latest NAV / price point for held securities."""
-        await init_schema(self.engine)
         summary = {"updated": 0, "skipped": 0, "errors": 0}
         clients = _FeedClients()
         live_fetched = False
@@ -465,7 +463,6 @@ class NAVService:
         force: bool = False,
     ) -> dict[str, int]:
         """Backfill historical prices for securities."""
-        await init_schema(self.engine)
         summary = {"securities": 0, "points": 0, "errors": 0, "skipped": 0, "closed": 0}
         cutoff = completed_trading_day(date.today())
         clients = _FeedClients()
@@ -589,7 +586,6 @@ class NAVService:
         investor_ids: list[int] | None = None,
     ) -> dict[str, Any]:
         """Compute NAV freshness report per held security."""
-        await init_schema(self.engine)
         cutoff = completed_trading_day(date.today())
 
         async with self.session_factory() as session:

@@ -16,6 +16,7 @@ from apscheduler.triggers.cron import CronTrigger
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from folioman_client.db.engine import create_folioman_engine
+from folioman_client.db.migrations import ensure_schema
 from folioman_client.services.isin_service import ISINService
 from folioman_client.services.nav_service import REVALUE_HOURS, NAVService
 
@@ -61,6 +62,7 @@ class FoliomanScheduler:
         logger.info("Executing scheduled NAV refresh and daily extend tick...")
 
         async def _action():
+            await ensure_schema(self.engine)
             nav_svc = NAVService(engine=self.engine)
             refresh_summary = await nav_svc.refresh_navs()
             backfill_summary = await nav_svc.backfill_navs(force=False)
@@ -79,6 +81,7 @@ class FoliomanScheduler:
         logger.info("Executing scheduled ISIN reference update tick...")
 
         async def _action():
+            await ensure_schema(self.engine)
             isin_svc = ISINService(engine=self.engine)
             return await isin_svc.update_reference_data()
 

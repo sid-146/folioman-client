@@ -13,7 +13,7 @@ from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from folioman_client.db.engine import create_folioman_engine, create_sessionmaker
-from folioman_client.db.migrations import init_schema
+from folioman_client.db.migrations import ensure_schema
 from folioman_client.db.models import (
     GrandfatheringNAV,
     ISINReference,
@@ -104,8 +104,7 @@ class ISINService:
         Returns:
             Dictionary of inserted row counts and version.
         """
-        # Ensure schema tables exist
-        await init_schema(self.engine)
+        await ensure_schema(self.engine)
 
         # Check existing data unless forced
         if not force:

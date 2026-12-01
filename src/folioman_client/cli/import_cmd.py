@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import asyncio
 from pathlib import Path
+from typing import Any
 
 import click
 
 from folioman_client.config import settings
+from folioman_client.db.migrations import ensure_schema
 from folioman_client.services.import_service import CASImportService
 
 
@@ -55,15 +57,18 @@ def import_cas_cmd(
     service = CASImportService()
 
     click.echo(f"Processing CAS file '{pdf_path.name}'...")
-    try:
-        res = asyncio.run(
-            service.import_cas(
-                pdf_path,
-                password,
-                user_id=active_user_id,
-                investor_id=investor_id,
-            )
+
+    async def _run_import() -> dict[str, Any]:
+        await ensure_schema(service.engine)
+        return await service.import_cas(
+            pdf_path,
+            password,
+            user_id=active_user_id,
+            investor_id=investor_id,
         )
+
+    try:
+        res = asyncio.run(_run_import())
     except Exception as exc:
         click.secho(f"Import failed: {exc}", fg="red")
         raise click.Abort() from exc

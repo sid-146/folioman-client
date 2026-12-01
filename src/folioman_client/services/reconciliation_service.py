@@ -39,7 +39,6 @@ from folioman_client.core.reconciliation import (
     reconcile,
 )
 from folioman_client.db.engine import create_folioman_engine, create_sessionmaker
-from folioman_client.db.migrations import init_schema
 from folioman_client.db.models import (
     AppliedCorporateAction,
     CorporateActionReference,
@@ -503,8 +502,6 @@ class ReconciliationService:
 
     async def reconcile_investor(self, investor_id: int) -> dict[str, Any]:
         """Re-reconcile every security for a single investor."""
-        await init_schema(self.engine)
-
         summary = {
             "investor_id": investor_id,
             "securities_reconciled": 0,
@@ -554,8 +551,6 @@ class ReconciliationService:
 
     async def reconcile_all(self, user_id: str | None = None) -> dict[str, Any]:
         """Recompute integrity statuses across all investors in the active database."""
-        await init_schema(self.engine)
-
         summary = {
             "investors_count": 0,
             "statuses_count": 0,
