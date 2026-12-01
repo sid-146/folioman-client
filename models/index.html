@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Embedded typed Python portfolio engine and CLI for Indian mutual funds and equities.">
+        <meta name="description" content="Typed asynchronous Python SDK for the Folioman REST API.">
       
       
       
         <link rel="canonical" href="https://sid-146.github.io/folioman-client/models/">
       
       
-        <link rel="prev" href="../api/errors/">
+        <link rel="prev" href="../client/">
       
       
         <link rel="next" href="../errors/">
@@ -27,7 +27,7 @@
     
     
       
-        <title>Domain Models - Folioman Client</title>
+        <title>Models - Folioman Client</title>
       
     
     
@@ -55,8 +55,6 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-      <link rel="stylesheet" href="../stylesheets/extra.css">
-    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -82,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#data-models-architecture-schema-reference" class="md-skip">
+        <a href="#data-models-serialization-types" class="md-skip">
           Skip to content
         </a>
       
@@ -94,9 +92,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Folioman Client" class="md-header__button md-logo" aria-label="Folioman Client" data-md-component="logo">
       
@@ -118,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Domain Models
+              Models
             
           </span>
         </div>
@@ -181,8 +177,6 @@
         </button>
       </nav>
       
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -213,8 +207,14 @@
     
   </nav>
   
+</header>
     
+    <div class="md-container" data-md-component="container">
       
+      
+        
+          
+            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -224,18 +224,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href=".." class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
   
   
-  Overview
+    
+  
+  Home
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -244,18 +243,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href="../modules/services/" class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
   
   
-  Subsystems & Modules
+    
+  
+  Getting Started
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -264,18 +262,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href="../execution-flows/statement-ingestion/" class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href="../configuration/" class="md-tabs__link">
+        
   
   
-  Execution Flows
+    
+  
+  Configuration
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -284,18 +281,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href="../cli/" class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href="../authentication/" class="md-tabs__link">
+        
   
   
-  Guides & Operations
+    
+  
+  Authentication
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -304,18 +300,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href="../walk%20through/" class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href="../client/" class="md-tabs__link">
+        
   
   
-  Asset Walkthroughs
+    
+  
+  Client
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -326,43 +321,100 @@
     
   
   
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
     
-    
+  
+  Models
+
+      </a>
+    </li>
+  
+
       
+        
   
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../errors/" class="md-tabs__link">
+        
   
   
     
   
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../api/" class="md-tabs__link">
-          
-  
-  
-  Reference & Technical Specs
+  Errors
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../examples/" class="md-tabs__link">
+        
+  
+  
     
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api-reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../development/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Development
+
+      </a>
+    </li>
   
 
       
     </ul>
   </div>
 </nav>
-    
-  
-</header>
-    
-    <div class="md-container" data-md-component="container">
-      
-      
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -410,396 +462,15 @@
   
   
   
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href=".." class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href="../modules/services/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Subsystems & Modules
-  
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href="../execution-flows/statement-ingestion/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Execution Flows
-  
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href="../cli/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Guides & Operations
-  
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href="../walk%20through/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Asset Walkthroughs
-  
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-      
-        
-      
-    
-    
-      
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Reference & Technical Specs
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Reference & Technical Specs
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-      
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    API Reference
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    API Reference
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
-      <a href="../api/" class="md-nav__link">
+      <a href=".." class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Overview
+    Home
   
 
     
@@ -811,130 +482,117 @@
     </li>
   
 
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/client/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
     
-  
-    Client & Resources
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/config/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Configuration & Settings
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/services/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Application Services
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/errors/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Exceptions & Errors
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
   
   
     
@@ -956,7 +614,7 @@
   <span class="md-ellipsis">
     
   
-    Domain Models
+    Models
   
 
     
@@ -974,7 +632,7 @@
   <span class="md-ellipsis">
     
   
-    Domain Models
+    Models
   
 
     
@@ -1000,38 +658,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-the-three-model-layers-architecture" class="md-nav__link">
+  <a href="#custom-serialization-types" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. The Three Model Layers Architecture
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. The Three Model Layers Architecture">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#summary-comparison-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Summary Comparison Table
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-custom-serialization-types-folioman_clienttypes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Custom Serialization Types (folioman_client.types)
+        Custom Serialization Types
       
     </span>
   </a>
@@ -1039,27 +669,27 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-layer-1-public-api-response-models-folioman_clientmodels" class="md-nav__link">
+  <a href="#models-reference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Layer 1: Public API Response Models (folioman_client.models)
+        Models Reference
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Layer 1: Public API Response Models (folioman_client.models)">
+    <nav class="md-nav" aria-label="Models Reference">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-authentication-models" class="md-nav__link">
+  <a href="#1-authentication-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.1 Authentication Models
+        1. Authentication Models
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.1 Authentication Models">
+    <nav class="md-nav" aria-label="1. Authentication Models">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1090,15 +720,15 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-investor-folio-models" class="md-nav__link">
+  <a href="#2-investor-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.2 Investor &amp; Folio Models
+        2. Investor Models
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.2 Investor &amp; Folio Models">
+    <nav class="md-nav" aria-label="2. Investor Models">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1123,43 +753,21 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#folio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Folio
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#foliomergeresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FolioMergeResult
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#33-portfolio-allocation-models" class="md-nav__link">
+  <a href="#3-portfolio-allocation-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.3 Portfolio &amp; Allocation Models
+        3. Portfolio &amp; Allocation Models
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.3 Portfolio &amp; Allocation Models">
+    <nav class="md-nav" aria-label="3. Portfolio &amp; Allocation Models">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1212,15 +820,15 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#34-holding-security-models" class="md-nav__link">
+  <a href="#4-holding-security-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.4 Holding &amp; Security Models
+        4. Holding &amp; Security Models
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.4 Holding &amp; Security Models">
+    <nav class="md-nav" aria-label="4. Holding &amp; Security Models">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1228,39 +836,6 @@
     <span class="md-ellipsis">
       
         Holding
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#schemeref" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SchemeRef
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#navpoint" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NavPoint
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#foliobalance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FolioBalance
       
     </span>
   </a>
@@ -1284,15 +859,15 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#35-transactions-ledger-models" class="md-nav__link">
+  <a href="#5-transactions-ledgers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.5 Transactions &amp; Ledger Models
+        5. Transactions &amp; Ledgers
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.5 Transactions &amp; Ledger Models">
+    <nav class="md-nav" aria-label="5. Transactions &amp; Ledgers">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1312,22 +887,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#36-valuations-series-models" class="md-nav__link">
+  <a href="#6-valuations-capital-gains" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.6 Valuations &amp; Series Models
+        6. Valuations &amp; Capital Gains
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.6 Valuations &amp; Series Models">
+    <nav class="md-nav" aria-label="6. Valuations &amp; Capital Gains">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#valueseriespoint" class="md-nav__link">
+  <a href="#valueseries-and-valueseriespoint" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ValueSeriesPoint
+        ValueSeries and ValueSeriesPoint
       
     </span>
   </a>
@@ -1335,21 +910,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#valueseries" class="md-nav__link">
+  <a href="#capitalgainsreport-and-capitalgainrow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ValueSeries
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#valuationstatus" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ValuationStatus
+        CapitalGainsReport and CapitalGainRow
       
     </span>
   </a>
@@ -1358,600 +922,6 @@
         
       </ul>
     </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#37-capital-gains-tax-models" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.7 Capital Gains &amp; Tax Models
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3.7 Capital Gains &amp; Tax Models">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#capitalgainrow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CapitalGainRow
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#capitalgainsreport" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CapitalGainsReport
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#capitalgainsfypoint" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CapitalGainsFyPoint
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#schedule112areport" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Schedule112AReport
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#38-statement-ingestion-nav-feeds-reconciliation-models" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.8 Statement Ingestion, NAV Feeds &amp; Reconciliation Models
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3.8 Statement Ingestion, NAV Feeds &amp; Reconciliation Models">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#casimportresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CASImportResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#navsyncresult-navbackfillresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NavSyncResult &amp; NavBackfillResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#navfreshnessreport-navfreshnessitem" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NavFreshnessReport &amp; NavFreshnessItem
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#isinreferencestatus-isinseedresult-isinupdateresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ISINReferenceStatus, ISINSeedResult &amp; ISINUpdateResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#positionintegrity-reconcileinvestorresult-reconcileallresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PositionIntegrity, ReconcileInvestorResult &amp; ReconcileAllResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#symbolresolveresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SymbolResolveResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#corporateactionreference-corporateactionrefreshresult-corporateactionapplyresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CorporateActionReference, CorporateActionRefreshResult &amp; CorporateActionApplyResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-layer-2-core-domain-models-folioman_clientcoremodels" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Layer 2: Core Domain Models (folioman_client.core.models)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Layer 2: Core Domain Models (folioman_client.core.models)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#41-base-model-custom-field-validators" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.1 Base Model &amp; Custom Field Validators
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.1 Base Model &amp; Custom Field Validators">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#domainmodel-coremodelsbasepy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DomainModel (core/models/base.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#decimalfield-optionaldecimalfield-coremodelsdecimal_fieldspy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DecimalField &amp; OptionalDecimalField (core/models/decimal_fields.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#currencyfield-coremodelscurrency_fieldspy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CurrencyField (core/models/currency_fields.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#42-cas-statement-parsed-blocks-coremodelscaspy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.2 CAS &amp; Statement Parsed Blocks (core/models/cas.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.2 CAS &amp; Statement Parsed Blocks (core/models/cas.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#mfcasschemeblock" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MfCasSchemeBlock
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mfcaslineitem" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MfCasLineItem
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mfcasstatement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MfCasStatement
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#casinvestoridentity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CasInvestorIdentity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#depository" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Depository
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ecasholdingline" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        EcasHoldingLine
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ecasaccountblock" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        EcasAccountBlock
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ecasstatement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        EcasStatement
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#43-core-security-models-coremodelssecuritypy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.3 Core Security Models (core/models/security.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.3 Core Security Models (core/models/security.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#securitytype" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SecurityType
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#core-security" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Security
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#44-core-transaction-models-coremodelstransactionpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.4 Core Transaction Models (core/models/transaction.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.4 Core Transaction Models (core/models/transaction.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#transactiontype" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TransactionType
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#transactionsource" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TransactionSource
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#transaction_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Transaction
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#45-core-holding-snapshot-models-coremodelsholdingpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.5 Core Holding Snapshot Models (core/models/holding.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.5 Core Holding Snapshot Models (core/models/holding.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#holdingsource" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        HoldingSource
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#core-holding" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Holding
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#46-core-investor-folio-models-coremodelsinvestorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.6 Core Investor &amp; Folio Models (core/models/investor.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.6 Core Investor &amp; Folio Models (core/models/investor.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#foliotype" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FolioType
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#normalize_folio_number" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        normalize_folio_number
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#core-folio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Folio &amp; Investor
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#47-core-pricing-corporate-action-models-coremodelsnavpy-quotepy-corporate_actionpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.7 Core Pricing &amp; Corporate Action Models (core/models/nav.py, quote.py, corporate_action.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.7 Core Pricing &amp; Corporate Action Models (core/models/nav.py, quote.py, corporate_action.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#navpoint-navhistory" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NAVPoint &amp; NAVHistory
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quote" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quote
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#corporateactionevent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CorporateActionEvent
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-layer-3-database-orm-models-folioman_clientdbmodels" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Layer 3: Database ORM Models (folioman_client.db.models)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-translation-model-mapping-folioman_clientservicesmappers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Translation &amp; Model Mapping (folioman_client.services.mappers)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Translation &amp; Model Mapping (folioman_client.services.mappers)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#key-mapping-rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Key Mapping Rules:
-      
-    </span>
-  </a>
   
 </li>
         
@@ -1967,10 +937,9 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
@@ -1983,7 +952,7 @@
   <span class="md-ellipsis">
     
   
-    Error Hierarchy
+    Errors
   
 
     
@@ -1995,23 +964,22 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
   
     <li class="md-nav__item">
-      <a href="../glossary/" class="md-nav__link">
+      <a href="../examples/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Financial & Technical Glossary
+    Examples
   
 
     
@@ -2023,23 +991,22 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
   
     <li class="md-nav__item">
-      <a href="../faq/" class="md-nav__link">
+      <a href="../api-reference/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Frequently Asked Questions (FAQ)
+    API Reference
   
 
     
@@ -2051,38 +1018,9 @@
     </li>
   
 
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../compatibility/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
     
-  
-    Backward Compatibility
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
+      
+      
   
   
   
@@ -2095,7 +1033,7 @@
   <span class="md-ellipsis">
     
   
-    Development Guide
+    Development
   
 
     
@@ -2104,70 +1042,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../future_enhancement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Future Enhancements & Roadmap
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../contributing/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Contributing Guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -2199,38 +1073,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-the-three-model-layers-architecture" class="md-nav__link">
+  <a href="#custom-serialization-types" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. The Three Model Layers Architecture
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="1. The Three Model Layers Architecture">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#summary-comparison-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Summary Comparison Table
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-custom-serialization-types-folioman_clienttypes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Custom Serialization Types (folioman_client.types)
+        Custom Serialization Types
       
     </span>
   </a>
@@ -2238,27 +1084,27 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-layer-1-public-api-response-models-folioman_clientmodels" class="md-nav__link">
+  <a href="#models-reference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Layer 1: Public API Response Models (folioman_client.models)
+        Models Reference
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Layer 1: Public API Response Models (folioman_client.models)">
+    <nav class="md-nav" aria-label="Models Reference">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-authentication-models" class="md-nav__link">
+  <a href="#1-authentication-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.1 Authentication Models
+        1. Authentication Models
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.1 Authentication Models">
+    <nav class="md-nav" aria-label="1. Authentication Models">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2289,15 +1135,15 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-investor-folio-models" class="md-nav__link">
+  <a href="#2-investor-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.2 Investor &amp; Folio Models
+        2. Investor Models
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.2 Investor &amp; Folio Models">
+    <nav class="md-nav" aria-label="2. Investor Models">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2322,43 +1168,21 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#folio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Folio
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#foliomergeresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FolioMergeResult
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#33-portfolio-allocation-models" class="md-nav__link">
+  <a href="#3-portfolio-allocation-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.3 Portfolio &amp; Allocation Models
+        3. Portfolio &amp; Allocation Models
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.3 Portfolio &amp; Allocation Models">
+    <nav class="md-nav" aria-label="3. Portfolio &amp; Allocation Models">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2411,15 +1235,15 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#34-holding-security-models" class="md-nav__link">
+  <a href="#4-holding-security-models" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.4 Holding &amp; Security Models
+        4. Holding &amp; Security Models
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.4 Holding &amp; Security Models">
+    <nav class="md-nav" aria-label="4. Holding &amp; Security Models">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2427,39 +1251,6 @@
     <span class="md-ellipsis">
       
         Holding
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#schemeref" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SchemeRef
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#navpoint" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NavPoint
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#foliobalance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FolioBalance
       
     </span>
   </a>
@@ -2483,15 +1274,15 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#35-transactions-ledger-models" class="md-nav__link">
+  <a href="#5-transactions-ledgers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.5 Transactions &amp; Ledger Models
+        5. Transactions &amp; Ledgers
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.5 Transactions &amp; Ledger Models">
+    <nav class="md-nav" aria-label="5. Transactions &amp; Ledgers">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2511,22 +1302,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#36-valuations-series-models" class="md-nav__link">
+  <a href="#6-valuations-capital-gains" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.6 Valuations &amp; Series Models
+        6. Valuations &amp; Capital Gains
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3.6 Valuations &amp; Series Models">
+    <nav class="md-nav" aria-label="6. Valuations &amp; Capital Gains">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#valueseriespoint" class="md-nav__link">
+  <a href="#valueseries-and-valueseriespoint" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ValueSeriesPoint
+        ValueSeries and ValueSeriesPoint
       
     </span>
   </a>
@@ -2534,21 +1325,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#valueseries" class="md-nav__link">
+  <a href="#capitalgainsreport-and-capitalgainrow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ValueSeries
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#valuationstatus" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ValuationStatus
+        CapitalGainsReport and CapitalGainRow
       
     </span>
   </a>
@@ -2557,600 +1337,6 @@
         
       </ul>
     </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#37-capital-gains-tax-models" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.7 Capital Gains &amp; Tax Models
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3.7 Capital Gains &amp; Tax Models">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#capitalgainrow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CapitalGainRow
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#capitalgainsreport" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CapitalGainsReport
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#capitalgainsfypoint" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CapitalGainsFyPoint
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#schedule112areport" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Schedule112AReport
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#38-statement-ingestion-nav-feeds-reconciliation-models" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.8 Statement Ingestion, NAV Feeds &amp; Reconciliation Models
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3.8 Statement Ingestion, NAV Feeds &amp; Reconciliation Models">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#casimportresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CASImportResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#navsyncresult-navbackfillresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NavSyncResult &amp; NavBackfillResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#navfreshnessreport-navfreshnessitem" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NavFreshnessReport &amp; NavFreshnessItem
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#isinreferencestatus-isinseedresult-isinupdateresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ISINReferenceStatus, ISINSeedResult &amp; ISINUpdateResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#positionintegrity-reconcileinvestorresult-reconcileallresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        PositionIntegrity, ReconcileInvestorResult &amp; ReconcileAllResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#symbolresolveresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SymbolResolveResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#corporateactionreference-corporateactionrefreshresult-corporateactionapplyresult" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CorporateActionReference, CorporateActionRefreshResult &amp; CorporateActionApplyResult
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-layer-2-core-domain-models-folioman_clientcoremodels" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Layer 2: Core Domain Models (folioman_client.core.models)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Layer 2: Core Domain Models (folioman_client.core.models)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#41-base-model-custom-field-validators" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.1 Base Model &amp; Custom Field Validators
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.1 Base Model &amp; Custom Field Validators">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#domainmodel-coremodelsbasepy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DomainModel (core/models/base.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#decimalfield-optionaldecimalfield-coremodelsdecimal_fieldspy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DecimalField &amp; OptionalDecimalField (core/models/decimal_fields.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#currencyfield-coremodelscurrency_fieldspy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CurrencyField (core/models/currency_fields.py)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#42-cas-statement-parsed-blocks-coremodelscaspy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.2 CAS &amp; Statement Parsed Blocks (core/models/cas.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.2 CAS &amp; Statement Parsed Blocks (core/models/cas.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#mfcasschemeblock" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MfCasSchemeBlock
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mfcaslineitem" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MfCasLineItem
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mfcasstatement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MfCasStatement
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#casinvestoridentity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CasInvestorIdentity
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#depository" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Depository
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ecasholdingline" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        EcasHoldingLine
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ecasaccountblock" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        EcasAccountBlock
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ecasstatement" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        EcasStatement
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#43-core-security-models-coremodelssecuritypy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.3 Core Security Models (core/models/security.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.3 Core Security Models (core/models/security.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#securitytype" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SecurityType
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#core-security" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Security
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#44-core-transaction-models-coremodelstransactionpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.4 Core Transaction Models (core/models/transaction.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.4 Core Transaction Models (core/models/transaction.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#transactiontype" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TransactionType
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#transactionsource" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TransactionSource
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#transaction_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Transaction
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#45-core-holding-snapshot-models-coremodelsholdingpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.5 Core Holding Snapshot Models (core/models/holding.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.5 Core Holding Snapshot Models (core/models/holding.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#holdingsource" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        HoldingSource
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#core-holding" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Holding
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#46-core-investor-folio-models-coremodelsinvestorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.6 Core Investor &amp; Folio Models (core/models/investor.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.6 Core Investor &amp; Folio Models (core/models/investor.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#foliotype" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FolioType
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#normalize_folio_number" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        normalize_folio_number
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#core-folio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Folio &amp; Investor
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#47-core-pricing-corporate-action-models-coremodelsnavpy-quotepy-corporate_actionpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.7 Core Pricing &amp; Corporate Action Models (core/models/nav.py, quote.py, corporate_action.py)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4.7 Core Pricing &amp; Corporate Action Models (core/models/nav.py, quote.py, corporate_action.py)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#navpoint-navhistory" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NAVPoint &amp; NAVHistory
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quote" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quote
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#corporateactionevent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CorporateActionEvent
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-layer-3-database-orm-models-folioman_clientdbmodels" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Layer 3: Database ORM Models (folioman_client.db.models)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-translation-model-mapping-folioman_clientservicesmappers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Translation &amp; Model Mapping (folioman_client.services.mappers)
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. Translation &amp; Model Mapping (folioman_client.services.mappers)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#key-mapping-rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Key Mapping Rules:
-      
-    </span>
-  </a>
   
 </li>
         
@@ -3170,12 +1356,6 @@
           
             <div class="md-content" data-md-component="content">
               
-                
-
-
-
-
-              
               <article class="md-content__inner md-typeset">
                 
                   
@@ -3190,89 +1370,12 @@
   
 
 
-<h1 id="data-models-architecture-schema-reference">Data Models Architecture &amp; Schema Reference<a class="headerlink" href="#data-models-architecture-schema-reference" title="Permanent link">&para;</a></h1>
-<p>In <code>folioman-client</code>, models are strictly partitioned into <strong>three distinct architectural layers</strong>. This separation of concerns guarantees clean serialization boundaries, framework independence, database schema encapsulation, and bulletproof financial precision.</p>
+<h1 id="data-models-serialization-types">Data Models &amp; Serialization Types<a class="headerlink" href="#data-models-serialization-types" title="Permanent link">&para;</a></h1>
+<p><code>folioman-client</code> models are built on Pydantic v2. They parse JSON responses into immutable, validated Python data structures.</p>
+<p>All models inherit from <code>FoliomanBaseModel</code>, configured with <code>extra="ignore"</code> and <code>populate_by_name=True</code>. This ensures forward compatibility when the Folioman backend introduces new fields.</p>
 <hr />
-<h2 id="1-the-three-model-layers-architecture">1. The Three Model Layers Architecture<a class="headerlink" href="#1-the-three-model-layers-architecture" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>flowchart TD
-    subgraph Layer1["Layer 1: Public API Response Models (folioman_client.models)"]
-        direction TB
-        API_Public["Exposed to Public Callers &amp; SDK Consumers\nInherit: FoliomanBaseModel (extra='ignore')\nSerializes Decimals to Floats for JSON APIs\ne.g., PortfolioSummary, Holding, SchemeDetail, Transaction"]
-    end
-
-    subgraph Layer2["Layer 2: Core Domain Models (folioman_client.core.models)"]
-        direction TB
-        Domain_Internal["INTERNAL USE ONLY — NEVER EXPOSED TO PUBLIC API\nInherit: DomainModel (extra='forbid', str_strip_whitespace=True)\nStrict Decimal Financial Discipline (Strictly no float/bool)\ne.g., MfCasSchemeBlock, MfCasStatement, MfCasLineItem, Security, Transaction"]
-    end
-
-    subgraph Layer3["Layer 3: Database ORM Models (folioman_client.db.models)"]
-        direction TB
-        ORM_Persist["INTERNAL PERSISTENCE ONLY\nInherit: Base (SQLAlchemy 2.0 DeclarativeBase)\nEncrypted PANs, SHA-256 Hashes, Numeric(18,4)\ne.g., Investor, Folio, Security, Transaction, Holding, PartialBlock"]
-    end
-
-    Ingest["CAS / eCAS PDFs &amp; Feeds"] --&gt;|casparser / pypdfium2| Layer2
-    Layer2 --&gt;|services/mappers.py| Layer3
-    Layer3 --&gt;|services/mappers.py| Layer1
-    Layer1 --&gt;|JSON / Python DTO| Consumer["Client Application / CLI / REST API"]</code></pre>
-<h3 id="summary-comparison-table">Summary Comparison Table<a class="headerlink" href="#summary-comparison-table" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Feature / Attribute</th>
-<th style="text-align: left;">Layer 1: Public API Models</th>
-<th style="text-align: left;">Layer 2: Core Domain Models</th>
-<th style="text-align: left;">Layer 3: Database ORM Models</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Python Module</strong></td>
-<td style="text-align: left;"><code>folioman_client.models</code></td>
-<td style="text-align: left;"><code>folioman_client.core.models</code></td>
-<td style="text-align: left;"><code>folioman_client.db.models</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Base Class</strong></td>
-<td style="text-align: left;"><code>FoliomanBaseModel</code> (<code>pydantic.BaseModel</code>)</td>
-<td style="text-align: left;"><code>DomainModel</code> (<code>pydantic.BaseModel</code>)</td>
-<td style="text-align: left;"><code>Base</code> (<code>DeclarativeBase</code>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Public Visibility</strong></td>
-<td style="text-align: left;"><strong>Public</strong> (Returned by <code>FoliomanClient</code> &amp; CLI)</td>
-<td style="text-align: left;"><strong>Internal Only</strong> (Forbidden from public API)</td>
-<td style="text-align: left;"><strong>Internal Only</strong> (Persistence engine only)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Validation Policy</strong></td>
-<td style="text-align: left;"><code>extra="ignore"</code>, <code>from_attributes=True</code></td>
-<td style="text-align: left;"><code>extra="forbid"</code>, <code>str_strip_whitespace=True</code></td>
-<td style="text-align: left;">Database Schema &amp; SQL Constraints</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Numeric Representation</strong></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code> (Python <code>Decimal</code> <span class="arithmatex">\(\to\)</span> JSON <code>float</code>)</td>
-<td style="text-align: left;"><code>DecimalField</code> (Rejects <code>float</code> and <code>bool</code>)</td>
-<td style="text-align: left;"><code>Numeric(18, 4)</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>PAN &amp; Secret Handling</strong></td>
-<td style="text-align: left;">Masked only (e.g. <code>"XXXXXX1234F"</code>)</td>
-<td style="text-align: left;">Raw during resolution; masked on statement</td>
-<td style="text-align: left;">Encrypted (<code>LargeBinary</code>) + Hash (<code>pan_hash</code>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Primary Responsibility</strong></td>
-<td style="text-align: left;">Client serialization, backwards compatibility</td>
-<td style="text-align: left;">Parsing, math, FIFO lots, XIRR, gap analysis</td>
-<td style="text-align: left;">SQL persistence, indexing, foreign keys, transactions</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="2-custom-serialization-types-folioman_clienttypes">2. Custom Serialization Types (<code>folioman_client.types</code>)<a class="headerlink" href="#2-custom-serialization-types-folioman_clienttypes" title="Permanent link">&para;</a></h2>
-<p>In portfolio accounting and tax computations, standard floating-point numbers (<code>0.1 + 0.2 = 0.30000000000000004</code>) introduce precision errors that can invalidate unit reconciliation or tax calculations. </p>
-<p>To bridge internal exact arithmetic with external JSON consumers, <code>folioman-client</code> provides annotated types in <code>folioman_client.types</code>:</p>
+<h2 id="custom-serialization-types">Custom Serialization Types<a class="headerlink" href="#custom-serialization-types" title="Permanent link">&para;</a></h2>
+<p>In financial systems, floating-point rounding errors can corrupt monetary balances. <code>folioman-client</code> defines annotated Pydantic types in <code>folioman_client.types</code> to manage precision safely:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">folioman_client.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">ConfiguredDecimal</span><span class="p">,</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">ConfiguredDate</span><span class="p">,</span>
@@ -3283,8 +1386,8 @@
 <thead>
 <tr>
 <th style="text-align: left;">Type Alias</th>
-<th style="text-align: left;">Python Runtime Type</th>
-<th style="text-align: left;">JSON Output</th>
+<th style="text-align: left;">Python Source Type</th>
+<th style="text-align: left;">JSON / Serialization Output</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -3292,29 +1395,28 @@
 <tr>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;"><code>decimal.Decimal</code></td>
-<td style="text-align: left;"><code>float</code> (or <code>None</code>)</td>
-<td style="text-align: left;">Preserves exact fixed-point arithmetic in Python calculations while serializing cleanly to standard JSON floats for UI charts or APIs.</td>
+<td style="text-align: left;"><code>float</code> (unless <code>None</code>)</td>
+<td style="text-align: left;">Preserves decimal arithmetic precision in Python, but serializes to JSON numbers for downstream consumption.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ConfiguredDate</code></td>
 <td style="text-align: left;"><code>datetime.date</code></td>
-<td style="text-align: left;"><code>str</code> (<code>YYYY-MM-DD</code>)</td>
-<td style="text-align: left;">Strictly validates calendar dates and serializes to ISO-8601 date strings.</td>
+<td style="text-align: left;"><code>str</code> (ISO-8601: <code>YYYY-MM-DD</code>)</td>
+<td style="text-align: left;">Formats dates to standard ISO strings on serialization (<code>unless-none</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ConfiguredDatetime</code></td>
 <td style="text-align: left;"><code>datetime.datetime</code></td>
 <td style="text-align: left;"><code>str</code> (ISO-8601)</td>
-<td style="text-align: left;">Represents exact UTC timestamps and serializes to standard ISO-8601 strings.</td>
+<td style="text-align: left;">Formats timestamp to standard ISO-8601 string on serialization (<code>unless-none</code>).</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="3-layer-1-public-api-response-models-folioman_clientmodels">3. Layer 1: Public API Response Models (<code>folioman_client.models</code>)<a class="headerlink" href="#3-layer-1-public-api-response-models-folioman_clientmodels" title="Permanent link">&para;</a></h2>
-<p>These models represent the public data transfer objects (DTOs) returned by <code>FoliomanClient</code> resources, services, and CLI commands. All models inherit from <code>FoliomanBaseModel</code>, configured with <code>extra="ignore"</code>, <code>populate_by_name=True</code>, and dictionary-like subscription (<code>model["key"]</code>).</p>
-<h3 id="31-authentication-models">3.1 Authentication Models<a class="headerlink" href="#31-authentication-models" title="Permanent link">&para;</a></h3>
+<h2 id="models-reference">Models Reference<a class="headerlink" href="#models-reference" title="Permanent link">&para;</a></h2>
+<h3 id="1-authentication-models">1. Authentication Models<a class="headerlink" href="#1-authentication-models" title="Permanent link">&para;</a></h3>
 <h4 id="tokenpair"><code>TokenPair</code><a class="headerlink" href="#tokenpair" title="Permanent link">&para;</a></h4>
-<p>Returned when authenticating against a remote Folioman server.</p>
+<p>Token pair returned by <code>/api/auth/token/pair</code>.</p>
 <table>
 <thead>
 <tr>
@@ -3329,18 +1431,18 @@
 <td style="text-align: left;"><code>access</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Short-lived JWT bearer token used for authorized requests.</td>
+<td style="text-align: left;">Short-lived JWT bearer token.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>refresh</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Long-lived refresh token used to obtain renewed access tokens.</td>
+<td style="text-align: left;">Long-lived refresh token.</td>
 </tr>
 </tbody>
 </table>
 <h4 id="accesstoken"><code>AccessToken</code><a class="headerlink" href="#accesstoken" title="Permanent link">&para;</a></h4>
-<p>Returned when refreshing an access token.</p>
+<p>Refreshed access token payload.</p>
 <table>
 <thead>
 <tr>
@@ -3355,14 +1457,14 @@
 <td style="text-align: left;"><code>access</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Newly minted short-lived JWT bearer token.</td>
+<td style="text-align: left;">Refreshed JWT bearer token.</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h3 id="32-investor-folio-models">3.2 Investor &amp; Folio Models<a class="headerlink" href="#32-investor-folio-models" title="Permanent link">&para;</a></h3>
+<h3 id="2-investor-models">2. Investor Models<a class="headerlink" href="#2-investor-models" title="Permanent link">&para;</a></h3>
 <h4 id="investor"><code>Investor</code><a class="headerlink" href="#investor" title="Permanent link">&para;</a></h4>
-<p>Summary representation of an individual investor or HUF entity.</p>
+<p>Summary representation of an investor.</p>
 <table>
 <thead>
 <tr>
@@ -3378,15 +1480,15 @@
 <td style="text-align: left;"><code>id</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Unique numeric investor ID.</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Unique investor identifier.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>name</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Full legal or display name of the investor.</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Full legal or display name.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>email</code></td>
@@ -3400,49 +1502,49 @@
 <td style="text-align: left;"><code>bool</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if the account is a Hindu Undivided Family.</td>
+<td style="text-align: left;">Whether investor is an HUF account.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>relation</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Relationship label if grouped into a family account (e.g. <code>Primary</code>, <code>Spouse</code>).</td>
+<td style="text-align: left;">Family relationship description.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>family_id</code></td>
 <td style="text-align: left;"><code>int \| None</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Associated family group ID, if affiliated.</td>
+<td style="text-align: left;">Associated family group ID.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>has_pan</code></td>
 <td style="text-align: left;"><code>bool</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if an encrypted PAN is stored for this investor.</td>
+<td style="text-align: left;">Whether PAN is registered.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>pan_locked</code></td>
 <td style="text-align: left;"><code>bool</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if PAN modifications are locked for compliance.</td>
+<td style="text-align: left;">Whether PAN modifications are locked.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>created_at</code></td>
 <td style="text-align: left;"><code>ConfiguredDatetime \| None</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Timestamp when investor record was created.</td>
+<td style="text-align: left;">Creation timestamp.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>updated_at</code></td>
 <td style="text-align: left;"><code>ConfiguredDatetime \| None</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Timestamp when investor record was last updated.</td>
+<td style="text-align: left;">Last modification timestamp.</td>
 </tr>
 </tbody>
 </table>
@@ -3464,123 +1566,14 @@
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Masked PAN string (e.g., <code>ABCDE****F</code>) protecting personal information.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="folio"><code>Folio</code><a class="headerlink" href="#folio" title="Permanent link">&para;</a></h4>
-<p>Public representation of an account holding mutual fund units or demat shares.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>id</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Unique numeric folio ID.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>investor_id</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Owning investor ID.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>folio_number</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Account/folio number.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>folio_type</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Folio type: <code>'mf'</code> (Mutual Fund) or <code>'demat'</code> (Demat account).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>amc_code</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">AMC short identifier code.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>broker</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Broker or DP name (mandatory for demat folios).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>pan_kyc</code></td>
-<td style="text-align: left;"><code>bool</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if KYC verified via PAN.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>created_at</code></td>
-<td style="text-align: left;"><code>ConfiguredDatetime \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Record creation timestamp.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="foliomergeresult"><code>FolioMergeResult</code><a class="headerlink" href="#foliomergeresult" title="Permanent link">&para;</a></h4>
-<p>Output when merging duplicate folio numbers under an investor.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>target_folio_id</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Primary surviving folio ID.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>source_folio_ids</code></td>
-<td style="text-align: left;"><code>list[int]</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">List of merged and deleted folio IDs.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>transactions_reassigned</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Number of transaction records repointed to the target folio.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>holdings_reassigned</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Number of holding records repointed to the target folio.</td>
+<td style="text-align: left;">Masked PAN (e.g. <code>ABCDE****F</code>).</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h3 id="33-portfolio-allocation-models">3.3 Portfolio &amp; Allocation Models<a class="headerlink" href="#33-portfolio-allocation-models" title="Permanent link">&para;</a></h3>
+<h3 id="3-portfolio-allocation-models">3. Portfolio &amp; Allocation Models<a class="headerlink" href="#3-portfolio-allocation-models" title="Permanent link">&para;</a></h3>
 <h4 id="portfoliosummary"><code>PortfolioSummary</code><a class="headerlink" href="#portfoliosummary" title="Permanent link">&para;</a></h4>
-<p>Comprehensive portfolio valuation summary and health report for an investor.</p>
+<p>Comprehensive portfolio valuation summary.</p>
 <table>
 <thead>
 <tr>
@@ -3596,183 +1589,106 @@
 <td style="text-align: left;"><code>investor_id</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">-</td>
 <td style="text-align: left;">Investor ID.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>as_of</code></td>
 <td style="text-align: left;"><code>ConfiguredDate</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">-</td>
 <td style="text-align: left;">Valuation date.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>total_inr</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Aggregate market value across all active holdings in INR.</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">Total portfolio value in INR.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>is_provisional</code></td>
 <td style="text-align: left;"><code>bool</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if NAVs or prices are still updating for the day.</td>
+<td style="text-align: left;">Indicates if valuation is provisional.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>navs_as_of</code></td>
 <td style="text-align: left;"><code>ConfiguredDate \| None</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Effective date of the latest NAV quotes used.</td>
+<td style="text-align: left;">Effective date of underlying NAVs.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>navs_stale</code></td>
 <td style="text-align: left;"><code>bool</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if quotes are older than the previous trading session.</td>
+<td style="text-align: left;">True if NAVs are out of date.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>holdings_count</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Total count of active holdings.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>integrity_unit_count</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Count of holdings with verified balance checks.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>tax_ready_count</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Count of holdings where all trade lots are reconciled and tax-safe.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>needs_attention_count</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Holdings requiring user attention (e.g. unit mismatches).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>snapshot_count</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Number of historical statement snapshots on file.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>stale_count</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Number of unpriced or stale holdings.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>unpriced_fund_count</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Number of mutual funds lacking a current NAV quote.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>last_import_at</code></td>
-<td style="text-align: left;"><code>ConfiguredDatetime \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Timestamp of the most recent statement import.</td>
+<td style="text-align: left;">Count of holdings.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>day_change_inr</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Monetary change in portfolio value compared to previous business day.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>day_change_pct</code></td>
-<td style="text-align: left;"><code>float \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Percentage change in portfolio value compared to previous business day.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>invested_inr</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Cumulative cost basis (invested capital) in INR.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>returns_inr</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Net unrealized profit/loss in INR (<code>total_inr - invested_inr</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>return_pct</code></td>
-<td style="text-align: left;"><code>float \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Absolute return percentage.</td>
+<td style="text-align: left;">Daily valuation change in INR.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>xirr</code></td>
 <td style="text-align: left;"><code>float \| None</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Overall money-weighted annualized return (e.g. <code>0.142</code> for 14.2%).</td>
+<td style="text-align: left;">Overall money-weighted annualized return.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>period_returns</code></td>
 <td style="text-align: left;"><code>list[PeriodReturn]</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Trailing window performance metrics (1M, 3M, 1Y, 3Y, ALL).</td>
+<td style="text-align: left;">Trailing window return points.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>asset_mix</code></td>
 <td style="text-align: left;"><code>list[AssetMixRow]</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Asset class breakdown (Equity, Debt, Cash, etc.).</td>
+<td style="text-align: left;">Breakdown by asset class (Equity, Debt, Cash).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>amc_mix</code></td>
 <td style="text-align: left;"><code>list[AllocationBucket]</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Distribution breakdown by Asset Management Company.</td>
+<td style="text-align: left;">Breakdown by Asset Management Company.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>category_mix</code></td>
 <td style="text-align: left;"><code>list[AllocationBucket]</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Distribution breakdown by SEBI mutual fund category.</td>
+<td style="text-align: left;">Breakdown by SEBI mutual fund category.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>top_holdings</code></td>
 <td style="text-align: left;"><code>list[Holding]</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Top holdings sorted by market valuation.</td>
+<td style="text-align: left;">Subset of top holdings by value.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>holdings</code></td>
 <td style="text-align: left;"><code>list[Holding]</code></td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Complete list of priced holdings.</td>
+<td style="text-align: left;">Full list of priced holdings.</td>
 </tr>
 </tbody>
 </table>
@@ -3791,13 +1707,13 @@
 <td style="text-align: left;"><code>security_type</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Asset class label (e.g., <code>'MF'</code>, <code>'EQUITY'</code>, <code>'GOLD'</code>, <code>'CASH'</code>).</td>
+<td style="text-align: left;">Asset classification (e.g. <code>'mf'</code>, <code>'equity'</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>value_inr</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Monetary valuation in INR allocated to this class.</td>
+<td style="text-align: left;">Valuation in INR.</td>
 </tr>
 </tbody>
 </table>
@@ -3816,13 +1732,13 @@
 <td style="text-align: left;"><code>label</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Name of the bucket (e.g. <code>"HDFC AMC"</code> or <code>"Flexi Cap Fund"</code>).</td>
+<td style="text-align: left;">AMC name or category name.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>value_inr</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Monetary valuation in INR allocated to this bucket.</td>
+<td style="text-align: left;">Valuation in INR.</td>
 </tr>
 </tbody>
 </table>
@@ -3841,39 +1757,38 @@
 <td style="text-align: left;"><code>period</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Trailing evaluation window (e.g. <code>'1M'</code>, <code>'3M'</code>, <code>'6M'</code>, <code>'1Y'</code>, <code>'3Y'</code>, <code>'ALL'</code>).</td>
+<td style="text-align: left;">Evaluation window (e.g. <code>'1M'</code>, <code>'1Y'</code>, <code>'ALL'</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>annualized</code></td>
 <td style="text-align: left;"><code>float</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Annualized money-weighted rate of return (XIRR).</td>
+<td style="text-align: left;">Annualized rate of return.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>absolute</code></td>
 <td style="text-align: left;"><code>float \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;">Absolute percentage change over the evaluation window.</td>
+<td style="text-align: left;">Absolute percentage return.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>days</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Calendar days included in the evaluation window.</td>
+<td style="text-align: left;">Number of calendar days evaluated.</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h3 id="34-holding-security-models">3.4 Holding &amp; Security Models<a class="headerlink" href="#34-holding-security-models" title="Permanent link">&para;</a></h3>
+<h3 id="4-holding-security-models">4. Holding &amp; Security Models<a class="headerlink" href="#4-holding-security-models" title="Permanent link">&para;</a></h3>
 <h4 id="holding"><code>Holding</code><a class="headerlink" href="#holding" title="Permanent link">&para;</a></h4>
-<p>Priced position row under an investor.</p>
+<p>Priced holding under an investor.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Field</th>
 <th style="text-align: left;">Type</th>
 <th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -3882,258 +1797,96 @@
 <td style="text-align: left;"><code>security_id</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Identifier of the security/scheme.</td>
+<td style="text-align: left;">Identifier of the security.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>name</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Full scheme or company name.</td>
+<td style="text-align: left;">Scheme name.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>security_type</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Asset type (e.g. <code>'MF'</code>, <code>'EQUITY'</code>, <code>'ETF'</code>).</td>
+<td style="text-align: left;">Security classification.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>symbol</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">NSE/BSE trading ticker symbol.</td>
+<td style="text-align: left;">Ticker symbol if traded.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>amc</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Asset Management Company name.</td>
+<td style="text-align: left;">AMC company name.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>category</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">SEBI investment category.</td>
+<td style="text-align: left;">Category name.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>units</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Quantity of units held.</td>
+<td style="text-align: left;">Units held.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>value_inr</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Current market value in INR.</td>
+<td style="text-align: left;">Market value in INR.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>invested_inr</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Cumulative cost basis (invested capital) in INR.</td>
+<td style="text-align: left;">Invested capital cost basis.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>latest_nav</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Latest recorded Net Asset Value or share price.</td>
+<td style="text-align: left;">Latest recorded NAV.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>return_pct</code></td>
 <td style="text-align: left;"><code>float \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Absolute return percentage (<code>(value - cost) / cost</code>).</td>
+<td style="text-align: left;">Absolute percentage return.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>xirr</code></td>
 <td style="text-align: left;"><code>float \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Annualized money-weighted rate of return for this holding.</td>
+<td style="text-align: left;">Annualized return rate.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>day_change_inr</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Monetary change in valuation since previous trading day.</td>
+<td style="text-align: left;">Daily value delta in INR.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>day_change_pct</code></td>
 <td style="text-align: left;"><code>float \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Percentage change since previous trading day.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="schemeref"><code>SchemeRef</code><a class="headerlink" href="#schemeref" title="Permanent link">&para;</a></h4>
-<p>Metadata identifying a mutual fund scheme or traded equity.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>id</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Security ID.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>name</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Full scheme or company name.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>isin</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">12-character ISIN code.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>symbol</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Exchange ticker symbol.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>security_type</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Asset type classification.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>amfi_code</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">6-digit AMFI code.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>amc</code></td>
-<td style="text-align: left;"><code>str \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Asset Management Company name.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>category</code></td>
-<td style="text-align: left;"><code>str \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">SEBI category classification.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="navpoint"><code>NavPoint</code><a class="headerlink" href="#navpoint" title="Permanent link">&para;</a></h4>
-<p>Single historical pricing point.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>date</code></td>
-<td style="text-align: left;"><code>ConfiguredDate</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Valuation date.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>nav</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Net Asset Value or closing price per unit.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="foliobalance"><code>FolioBalance</code><a class="headerlink" href="#foliobalance" title="Permanent link">&para;</a></h4>
-<p>Unit breakdown in an individual folio account holding a security.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>number</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Folio or demat account number.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>broker</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Broker name or distributor ARN code.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>folio_type</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Folio type (e.g. <code>'regular'</code>, <code>'direct'</code>, <code>'demat'</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>units</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Unit balance held in this folio.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>value_inr</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Monetary valuation in INR for this folio.</td>
+<td style="text-align: left;">Daily percentage change.</td>
 </tr>
 </tbody>
 </table>
 <h4 id="schemedetail"><code>SchemeDetail</code><a class="headerlink" href="#schemedetail" title="Permanent link">&para;</a></h4>
-<p>Deep inspection report for a specific holding, including historical NAV curve, folio breakdown, and transaction ledger.</p>
+<p>Detailed holding report including history and folios.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Field</th>
 <th style="text-align: left;">Type</th>
 <th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -4142,141 +1895,61 @@
 <td style="text-align: left;"><code>security</code></td>
 <td style="text-align: left;"><code>SchemeRef</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Security identity metadata.</td>
+<td style="text-align: left;">Scheme reference metadata.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>as_of</code></td>
 <td style="text-align: left;"><code>ConfiguredDate</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Valuation calculation date.</td>
+<td style="text-align: left;">Valuation date.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>units</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Total units held across all folios.</td>
+<td style="text-align: left;">Units held.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>value_inr</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Total market valuation in INR.</td>
+<td style="text-align: left;">Total value.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>invested_inr</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Cumulative cost basis in INR.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>return_pct</code></td>
-<td style="text-align: left;"><code>float \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Absolute return percentage.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>xirr</code></td>
-<td style="text-align: left;"><code>float \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Annualized money-weighted rate of return.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>xirr_status</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Status indicator for XIRR calculation convergence.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>day_change_inr</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Valuation change compared to previous trading day.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>day_change_pct</code></td>
-<td style="text-align: left;"><code>float \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Percentage change compared to previous trading day.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>latest_nav</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Most recent recorded Net Asset Value.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>latest_nav_date</code></td>
-<td style="text-align: left;"><code>ConfiguredDate \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Date of the latest recorded NAV.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>has_transactions</code></td>
-<td style="text-align: left;"><code>bool</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if transaction records exist for this scheme.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>partial_history</code></td>
-<td style="text-align: left;"><code>bool</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if statement history starts with non-zero opening balance.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>partial_history_from</code></td>
-<td style="text-align: left;"><code>ConfiguredDate \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Starting date of available history if partial.</td>
+<td style="text-align: left;">Cost basis.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>folios</code></td>
 <td style="text-align: left;"><code>list[FolioBalance]</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Unit breakdown across individual folios.</td>
+<td style="text-align: left;">List of folio breakdown items.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nav_history</code></td>
 <td style="text-align: left;"><code>list[NavPoint]</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Historical NAV series for performance charting.</td>
+<td style="text-align: left;">Time-series NAV points.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>transactions</code></td>
 <td style="text-align: left;"><code>list[Transaction]</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Chronological transaction ledger for this scheme.</td>
+<td style="text-align: left;">Ledger transactions for this security.</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h3 id="35-transactions-ledger-models">3.5 Transactions &amp; Ledger Models<a class="headerlink" href="#35-transactions-ledger-models" title="Permanent link">&para;</a></h3>
+<h3 id="5-transactions-ledgers">5. Transactions &amp; Ledgers<a class="headerlink" href="#5-transactions-ledgers" title="Permanent link">&para;</a></h3>
 <h4 id="transaction"><code>Transaction</code><a class="headerlink" href="#transaction" title="Permanent link">&para;</a></h4>
-<p>Immutable ledger record of an executed financial event.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Field</th>
 <th style="text-align: left;">Type</th>
 <th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -4285,1225 +1958,95 @@
 <td style="text-align: left;"><code>id</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Unique numeric ledger transaction ID.</td>
+<td style="text-align: left;">Ledger transaction ID.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>investor_id</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">ID of the investor who owns the transaction.</td>
+<td style="text-align: left;">Investor ID.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>security_id</code></td>
 <td style="text-align: left;"><code>int</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">ID of the traded security.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>folio_id</code></td>
-<td style="text-align: left;"><code>int \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">ID of the folio account if linked.</td>
+<td style="text-align: left;">Security ID.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>date</code></td>
 <td style="text-align: left;"><code>ConfiguredDate</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Effective trade execution date.</td>
+<td style="text-align: left;">Transaction date.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>transaction_type</code></td>
 <td style="text-align: left;"><code>str</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Action type (<code>PURCHASE</code>, <code>REDEMPTION</code>, <code>SIP</code>, <code>SWITCH_IN</code>, <code>SWITCH_OUT</code>, <code>BONUS</code>, <code>SPLIT</code>, <code>DIVIDEND_PAYOUT</code>).</td>
+<td style="text-align: left;">Type (e.g. <code>'purchase'</code>, <code>'redemption'</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>units</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Quantity of units transacted.</td>
+<td style="text-align: left;">Quantity transacted.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nav_or_price</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Executed NAV or share price.</td>
+<td style="text-align: left;">Executed NAV or price.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>amount</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Gross monetary amount in INR.</td>
+<td style="text-align: left;">Total transaction amount.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>fees</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Transaction fees charged.</td>
+<td style="text-align: left;">Incurred fees.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>stamp_duty</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Government stamp duty paid.</td>
+<td style="text-align: left;">Stamp duty paid.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>brokerage</code></td>
 <td style="text-align: left;"><code>ConfiguredDecimal</code></td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Brokerage commission paid.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>currency</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>"INR"</code></td>
-<td style="text-align: left;">Currency ISO code.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>source</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Statement ingestion source (e.g. <code>'CAMS'</code>, <code>'KFintech'</code>, <code>'CDSL'</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>narration</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Original transaction narration text from statement.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>cost_basis_complete</code></td>
-<td style="text-align: left;"><code>bool</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>True</code></td>
-<td style="text-align: left;">Flag indicating whether historical purchase price is known.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>via_security</code></td>
-<td style="text-align: left;"><code>str \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Paired security identifier for switches or transfers.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>balance</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Cumulative running unit balance after this transaction.</td>
+<td style="text-align: left;">Brokerage paid.</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h3 id="36-valuations-series-models">3.6 Valuations &amp; Series Models<a class="headerlink" href="#36-valuations-series-models" title="Permanent link">&para;</a></h3>
-<h4 id="valueseriespoint"><code>ValueSeriesPoint</code><a class="headerlink" href="#valueseriespoint" title="Permanent link">&para;</a></h4>
-<p>Single date point in a historical net worth time series.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>date</code></td>
-<td style="text-align: left;"><code>ConfiguredDate</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Valuation date.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>value_inr</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Total portfolio market value in INR on this date.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>invested_inr</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Cumulative invested capital (cost basis) in INR on this date.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>stale</code></td>
-<td style="text-align: left;"><code>bool</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if quotes for any held security were carried forward from prior days.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="valueseries"><code>ValueSeries</code><a class="headerlink" href="#valueseries" title="Permanent link">&para;</a></h4>
-<p>Historical net worth time series output.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>investor_id</code></td>
-<td style="text-align: left;"><code>int \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Filtered investor ID.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>family_id</code></td>
-<td style="text-align: left;"><code>int \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Filtered family ID.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>start</code></td>
-<td style="text-align: left;"><code>ConfiguredDate</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Series start date.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>end</code></td>
-<td style="text-align: left;"><code>ConfiguredDate</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Series end date.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>granularity</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Sampling frequency (<code>'daily'</code>, <code>'weekly'</code>, <code>'monthly'</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>points</code></td>
-<td style="text-align: left;"><code>list[ValueSeriesPoint]</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Chronological list of historical valuation points.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="valuationstatus"><code>ValuationStatus</code><a class="headerlink" href="#valuationstatus" title="Permanent link">&para;</a></h4>
-<p>Indicates current engine state and coverage of valuation calculations.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>investor_id</code></td>
-<td style="text-align: left;"><code>int \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Associated investor ID.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>family_id</code></td>
-<td style="text-align: left;"><code>int \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Associated family ID.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>status</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Valuation state (<code>'READY'</code>, <code>'PENDING'</code>, <code>'COMPUTING'</code>, <code>'STALE'</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>computed_through</code></td>
-<td style="text-align: left;"><code>ConfiguredDate \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Latest date up to which daily valuations have been computed.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>recompute_from</code></td>
-<td style="text-align: left;"><code>ConfiguredDate \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Earliest date requiring recomputation due to backdated trades.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>is_provisional</code></td>
-<td style="text-align: left;"><code>bool</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if today's pricing has not yet closed.</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="37-capital-gains-tax-models">3.7 Capital Gains &amp; Tax Models<a class="headerlink" href="#37-capital-gains-tax-models" title="Permanent link">&para;</a></h3>
-<h4 id="capitalgainrow"><code>CapitalGainRow</code><a class="headerlink" href="#capitalgainrow" title="Permanent link">&para;</a></h4>
-<p>Single realized disposal lot matched using First-In, First-Out (FIFO) accounting.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>security_id</code></td>
-<td style="text-align: left;"><code>int \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">ID of the disposed security.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>name</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Scheme or security name.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>isin</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">12-character ISIN code.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>units</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Number of units redeemed or sold.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>sale_value</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Realized gross sale proceeds in INR.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>cost</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Deemed purchase cost in INR (reflecting Section 112A grandfathering if applicable).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>gain</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Realized capital gain or loss in INR (<code>sale_value - cost</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>term</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Tax classification: <code>'STCG'</code> (Short-Term) or <code>'LTCG'</code> (Long-Term).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>acquired_on</code></td>
-<td style="text-align: left;"><code>ConfiguredDate</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Date the original units were purchased.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>sold_on</code></td>
-<td style="text-align: left;"><code>ConfiguredDate</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Date the units were redeemed or sold.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>grandfathering_unavailable</code></td>
-<td style="text-align: left;"><code>bool</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">True if the lot was acquired before 31-Jan-2018 but grandfathering NAV was missing.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="capitalgainsreport"><code>CapitalGainsReport</code><a class="headerlink" href="#capitalgainsreport" title="Permanent link">&para;</a></h4>
-<p>Comprehensive capital gains statement for an Indian Financial Year (1 April – 31 March).</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>fy</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Financial year label (e.g. <code>'2024-25'</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>stcg_total</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Total realized Short-Term Capital Gains in INR.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ltcg_total</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Total realized Long-Term Capital Gains in INR.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>rows</code></td>
-<td style="text-align: left;"><code>list[CapitalGainRow]</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Detailed lot-level breakdown of all redemptions in this FY.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>disclaimer</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>""</code></td>
-<td style="text-align: left;">Statutory disclaimer clarifying tax assumptions and advisory notices.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="capitalgainsfypoint"><code>CapitalGainsFyPoint</code><a class="headerlink" href="#capitalgainsfypoint" title="Permanent link">&para;</a></h4>
-<p>Summary point showing annual realized gains across historical financial years.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>fy</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Financial year label (e.g. <code>'2023-24'</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>stcg</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Realized STCG in INR for the year.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ltcg</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Realized LTCG in INR for the year.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="schedule112areport"><code>Schedule112AReport</code><a class="headerlink" href="#schedule112areport" title="Permanent link">&para;</a></h4>
-<p>Statutory Income Tax Return (ITR-2 / ITR-3) Schedule 112A report model.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>financial_year</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Financial year string (e.g. <code>"2024-25"</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>quarter</code></td>
-<td style="text-align: left;"><code>str \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Advance tax quarter identifier (<code>"Q1"</code>, <code>"Q2"</code>, <code>"Q3"</code>, <code>"Q4"</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>investor_id</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Investor identifier.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>rows</code></td>
-<td style="text-align: left;"><code>list[dict[str, Any]]</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">Complete Schedule 112A rows ready for CSV / JSON export.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>total_sale_value</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;"><code>Decimal(0)</code></td>
-<td style="text-align: left;">Aggregate gross consideration received.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>total_cost</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;"><code>Decimal(0)</code></td>
-<td style="text-align: left;">Aggregate cost of acquisition.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>total_gain</code></td>
-<td style="text-align: left;"><code>ConfiguredDecimal</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;"><code>Decimal(0)</code></td>
-<td style="text-align: left;">Net capital gain before exemptions.</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="38-statement-ingestion-nav-feeds-reconciliation-models">3.8 Statement Ingestion, NAV Feeds &amp; Reconciliation Models<a class="headerlink" href="#38-statement-ingestion-nav-feeds-reconciliation-models" title="Permanent link">&para;</a></h3>
-<h4 id="casimportresult"><code>CASImportResult</code><a class="headerlink" href="#casimportresult" title="Permanent link">&para;</a></h4>
-<p>Result metadata returned after importing a CAMS/KFintech or NSDL/CDSL statement.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>job_id</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Unique import job UUID string.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>status</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">Import status (<code>"completed"</code>, <code>"failed"</code>, <code>"partial"</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>investor_id</code></td>
-<td style="text-align: left;"><code>int \| None</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Investor ID to which statements were imported.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>transactions_created</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Number of new transactions written to the ledger.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>transactions_skipped</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Number of identical duplicate rows skipped.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>holdings_created</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Number of holding snapshots created.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>schemes_quarantined</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Count of corrupted scheme blocks isolated into quarantine.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>partial_blocks_created</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">Number of schemes flagged with non-zero opening balance gaps.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>errors</code></td>
-<td style="text-align: left;"><code>list[str]</code></td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;"><code>[]</code></td>
-<td style="text-align: left;">List of non-fatal warnings or error messages.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="navsyncresult-navbackfillresult"><code>NavSyncResult</code> &amp; <code>NavBackfillResult</code><a class="headerlink" href="#navsyncresult-navbackfillresult" title="Permanent link">&para;</a></h4>
-<p>Outputs from market data synchronization runs.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Model</th>
-<th style="text-align: left;">Key Fields</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>NavSyncResult</code></td>
-<td style="text-align: left;"><code>as_of: ConfiguredDate</code>, <code>quotes_updated: int</code>, <code>failed_symbols: list[str]</code></td>
-<td style="text-align: left;">Summary of daily NAV refresh.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>NavBackfillResult</code></td>
-<td style="text-align: left;"><code>isin: str</code>, <code>points_inserted: int</code>, <code>from_date: ConfiguredDate</code>, <code>to_date: ConfiguredDate</code></td>
-<td style="text-align: left;">Historical price backfill metrics.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="navfreshnessreport-navfreshnessitem"><code>NavFreshnessReport</code> &amp; <code>NavFreshnessItem</code><a class="headerlink" href="#navfreshnessreport-navfreshnessitem" title="Permanent link">&para;</a></h4>
-<p>Audit report checking whether quotes across the investor's portfolio are current.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Model</th>
-<th style="text-align: left;">Key Fields</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>NavFreshnessItem</code></td>
-<td style="text-align: left;"><code>isin: str</code>, <code>name: str</code>, <code>latest_date: ConfiguredDate \| None</code>, <code>is_stale: bool</code>, <code>calendar_gap_days: int</code></td>
-<td style="text-align: left;">Freshness check for an individual scheme.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>NavFreshnessReport</code></td>
-<td style="text-align: left;"><code>as_of: ConfiguredDate</code>, <code>total_securities: int</code>, <code>stale_count: int</code>, <code>items: list[NavFreshnessItem]</code></td>
-<td style="text-align: left;">Overall portfolio pricing currency report.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="isinreferencestatus-isinseedresult-isinupdateresult"><code>ISINReferenceStatus</code>, <code>ISINSeedResult</code> &amp; <code>ISINUpdateResult</code><a class="headerlink" href="#isinreferencestatus-isinseedresult-isinupdateresult" title="Permanent link">&para;</a></h4>
-<p>Inspection and seeding metrics for the 100,000+ national master ISIN dictionary.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Model</th>
-<th style="text-align: left;">Key Fields</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>ISINReferenceStatus</code></td>
-<td style="text-align: left;"><code>total_records: int</code>, <code>last_updated_at: ConfiguredDatetime \| None</code>, <code>ready: bool</code></td>
-<td style="text-align: left;">Health status of the ISIN dictionary.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ISINSeedResult</code></td>
-<td style="text-align: left;"><code>seeded: bool</code>, <code>total_rows: int</code>, <code>message: str</code></td>
-<td style="text-align: left;">Metrics after loading bundled AMFI/NSE master files.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ISINUpdateResult</code></td>
-<td style="text-align: left;"><code>rows_added: int</code>, <code>rows_updated: int</code>, <code>timestamp: ConfiguredDatetime</code></td>
-<td style="text-align: left;">Delta update counts after syncing with upstream registries.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="positionintegrity-reconcileinvestorresult-reconcileallresult"><code>PositionIntegrity</code>, <code>ReconcileInvestorResult</code> &amp; <code>ReconcileAllResult</code><a class="headerlink" href="#positionintegrity-reconcileinvestorresult-reconcileallresult" title="Permanent link">&para;</a></h4>
-<p>Audit results comparing transaction ledger balances against statement holding snapshots.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Model</th>
-<th style="text-align: left;">Key Fields</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>PositionIntegrity</code></td>
-<td style="text-align: left;"><code>security_id: int</code>, <code>status: str</code>, <code>ledger_units: ConfiguredDecimal</code>, <code>snapshot_units: ConfiguredDecimal</code>, <code>difference: ConfiguredDecimal</code></td>
-<td style="text-align: left;">Balance verification for a single position. Status: <code>MATCH</code>, <code>MISMATCH</code>, <code>INCOMPLETE_HISTORY</code>, <code>CA_EXPLAINED</code>, <code>MANUAL_OVERRIDE</code>.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>PositionAcknowledgment</code></td>
-<td style="text-align: left;"><code>security_id: int</code>, <code>acknowledged: bool</code>, <code>reason: str</code></td>
-<td style="text-align: left;">User acknowledgment suppressing mismatch warnings.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ReconcileInvestorResult</code></td>
-<td style="text-align: left;"><code>investor_id: int</code>, <code>checked_count: int</code>, <code>match_count: int</code>, <code>mismatch_count: int</code>, <code>details: list[PositionIntegrity]</code></td>
-<td style="text-align: left;">Portfolio reconciliation summary for an investor.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ReconcileAllResult</code></td>
-<td style="text-align: left;"><code>investors_checked: int</code>, <code>total_positions: int</code>, <code>total_mismatches: int</code></td>
-<td style="text-align: left;">System-wide reconciliation run across all investors.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="symbolresolveresult"><code>SymbolResolveResult</code><a class="headerlink" href="#symbolresolveresult" title="Permanent link">&para;</a></h4>
-<p>Stock ticker and exchange resolution for an equity ISIN.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Required</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>isin</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">12-character ISIN.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>symbol</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Resolved exchange symbol (e.g. <code>"TCS"</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>exchange</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Trading exchange (<code>"NSE"</code>, <code>"BSE"</code>).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>source</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">Mapping provider (e.g. <code>"isin_master"</code>, <code>"bhavcopy"</code>).</td>
-</tr>
-</tbody>
-</table>
-<h4 id="corporateactionreference-corporateactionrefreshresult-corporateactionapplyresult"><code>CorporateActionReference</code>, <code>CorporateActionRefreshResult</code> &amp; <code>CorporateActionApplyResult</code><a class="headerlink" href="#corporateactionreference-corporateactionrefreshresult-corporateactionapplyresult" title="Permanent link">&para;</a></h4>
-<p>Corporate action discovery and replay tracking.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Model</th>
-<th style="text-align: left;">Key Fields</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>CorporateActionReference</code></td>
-<td style="text-align: left;"><code>id: int</code>, <code>symbol: str</code>, <code>action_type: str</code>, <code>ex_date: ConfiguredDate</code>, <code>ratio: str</code></td>
-<td style="text-align: left;">Scraped corporate action declaration.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>CorporateActionRefreshResult</code></td>
-<td style="text-align: left;"><code>actions_scraped: int</code>, <code>actions_saved: int</code>, <code>as_of: ConfiguredDate</code></td>
-<td style="text-align: left;">Exchange corporate action refresh counts.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>CorporateActionApplyResult</code></td>
-<td style="text-align: left;"><code>investor_id: int</code>, <code>actions_applied: int</code>, <code>transactions_projected: int</code></td>
-<td style="text-align: left;">Dynamic corporate action replay summary.</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="4-layer-2-core-domain-models-folioman_clientcoremodels">4. Layer 2: Core Domain Models (<code>folioman_client.core.models</code>)<a class="headerlink" href="#4-layer-2-core-domain-models-folioman_clientcoremodels" title="Permanent link">&para;</a></h2>
-<div class="admonition warning">
-<p class="admonition-title">Internal Engine Use Only — Never Exposed via Public API</p>
-<p>All models under <code>folioman_client.core.models</code> are framework-free domain structures designed strictly for <strong>internal statement parsing, validation, First-In-First-Out (FIFO) lot matching, XIRR numerical solving, and Schedule 112A grandfathering computations</strong>.</p>
-<p>They are <strong>NOT</strong> returned by public SDK methods or REST endpoints. They use strict configuration (<code>extra="forbid"</code>, <code>str_strip_whitespace=True</code>) and strictly enforce the <code>Decimal</code> financial invariant (rejecting IEEE 754 <code>float</code> and <code>bool</code> literals).</p>
-</div>
-<h3 id="41-base-model-custom-field-validators">4.1 Base Model &amp; Custom Field Validators<a class="headerlink" href="#41-base-model-custom-field-validators" title="Permanent link">&para;</a></h3>
-<h4 id="domainmodel-coremodelsbasepy"><code>DomainModel</code> (<code>core/models/base.py</code>)<a class="headerlink" href="#domainmodel-coremodelsbasepy" title="Permanent link">&para;</a></h4>
-<p>Base Pydantic class for all internal core entities:
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">DomainModel</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">str_strip_whitespace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">)</span>
+<h3 id="6-valuations-capital-gains">6. Valuations &amp; Capital Gains<a class="headerlink" href="#6-valuations-capital-gains" title="Permanent link">&para;</a></h3>
+<h4 id="valueseries-and-valueseriespoint"><code>ValueSeries</code> and <code>ValueSeriesPoint</code><a class="headerlink" href="#valueseries-and-valueseriespoint" title="Permanent link">&para;</a></h4>
+<p>Reconstructed historical net worth points across intervals.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">ValueSeriesPoint</span><span class="p">(</span><span class="n">FoliomanBaseModel</span><span class="p">):</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">date</span><span class="p">:</span> <span class="n">ConfiguredDate</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">value_inr</span><span class="p">:</span> <span class="n">ConfiguredDecimal</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">invested_inr</span><span class="p">:</span> <span class="n">ConfiguredDecimal</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">stale</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 </span></code></pre></div>
-- Automatically trims leading/trailing whitespace on all string fields.
-- <strong>Forbids unknown attributes</strong>: Prevents typo bugs and corrupted parser mappings by raising immediate validation errors.</p>
-<h4 id="decimalfield-optionaldecimalfield-coremodelsdecimal_fieldspy"><code>DecimalField</code> &amp; <code>OptionalDecimalField</code> (<code>core/models/decimal_fields.py</code>)<a class="headerlink" href="#decimalfield-optionaldecimalfield-coremodelsdecimal_fieldspy" title="Permanent link">&para;</a></h4>
-<p>Guarantees strict financial accounting by running <code>coerce_decimal</code> before validation:
-- <strong>Explicitly rejects <code>bool</code></strong>: (<code>bool</code> is an <code>int</code> subclass in Python; without this check, <code>True</code> becomes <code>Decimal(1)</code>).
-- <strong>Explicitly rejects <code>float</code></strong>: Prevents precision decay (e.g. <code>float(0.1)</code> <span class="arithmatex">\(\ne\)</span> <code>Decimal("0.1")</code>).
-- Accepts <code>Decimal</code>, <code>int</code>, and string representations (e.g. <code>"100.25"</code>).</p>
-<h4 id="currencyfield-coremodelscurrency_fieldspy"><code>CurrencyField</code> (<code>core/models/currency_fields.py</code>)<a class="headerlink" href="#currencyfield-coremodelscurrency_fieldspy" title="Permanent link">&para;</a></h4>
-<p>Normalizes strings to uppercase and strictly validates that values conform to 3-letter ISO-4217 currency codes (e.g., <code>"INR"</code>, <code>"USD"</code>).</p>
-<hr />
-<h3 id="42-cas-statement-parsed-blocks-coremodelscaspy">4.2 CAS &amp; Statement Parsed Blocks (<code>core/models/cas.py</code>)<a class="headerlink" href="#42-cas-statement-parsed-blocks-coremodelscaspy" title="Permanent link">&para;</a></h3>
-<p>These domain models represent intermediate structured blocks emitted by statement readers (<code>cas_reader.py</code>, <code>ecas_parser.py</code>, <code>parser.py</code>) before ledger persistence.</p>
-<p><a id="mfcaschemeblock"></a></p>
-<h4 id="mfcasschemeblock"><code>MfCasSchemeBlock</code><a class="headerlink" href="#mfcasschemeblock" title="Permanent link">&para;</a></h4>
-<p><strong>The foundational building block of mutual fund statement parsing.</strong> A single CAMS or KFintech CAS statement contains a series of these scheme blocks.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MfCasSchemeBlock</span><span class="p">(</span><span class="n">DomainModel</span><span class="p">):</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">folio</span><span class="p">:</span> <span class="n">Folio</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">security</span><span class="p">:</span> <span class="n">Security</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">transactions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">MfCasLineItem</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">opening_units</span><span class="p">:</span> <span class="n">OptionalDecimalField</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">closing_units</span><span class="p">:</span> <span class="n">OptionalDecimalField</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">closing_nav</span><span class="p">:</span> <span class="n">OptionalDecimalField</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">closing_value</span><span class="p">:</span> <span class="n">OptionalDecimalField</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">closing_cost</span><span class="p">:</span> <span class="n">OptionalDecimalField</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">closing_value_date</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<h4 id="capitalgainsreport-and-capitalgainrow"><code>CapitalGainsReport</code> and <code>CapitalGainRow</code><a class="headerlink" href="#capitalgainsreport-and-capitalgainrow" title="Permanent link">&para;</a></h4>
+<p>Disposal lots for annual tax calculations:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">CapitalGainRow</span><span class="p">(</span><span class="n">FoliomanBaseModel</span><span class="p">):</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">security_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">isin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">units</span><span class="p">:</span> <span class="n">ConfiguredDecimal</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">sale_value</span><span class="p">:</span> <span class="n">ConfiguredDecimal</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">cost</span><span class="p">:</span> <span class="n">ConfiguredDecimal</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">gain</span><span class="p">:</span> <span class="n">ConfiguredDecimal</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">term</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># 'STCG' or 'LTCG'</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">acquired_on</span><span class="p">:</span> <span class="n">ConfiguredDate</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">sold_on</span><span class="p">:</span> <span class="n">ConfiguredDate</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">grandfathering_unavailable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 </span></code></pre></div>
-<ul>
-<li><strong><code>folio</code></strong>: The <a href="#core-folio"><code>Folio</code></a> entity identifying the account number and AMC.</li>
-<li><strong><code>security</code></strong>: The <a href="#core-security"><code>Security</code></a> value object identifying the scheme (name, ISIN, AMFI code).</li>
-<li><strong><code>transactions</code></strong>: Ordered list of <a href="#mfcaslineitem"><code>MfCasLineItem</code></a> rows.</li>
-<li><strong><code>opening_units</code> &amp; <code>closing_units</code></strong>: Unit balances carried in at <code>statement_from</code> and closing at <code>statement_to</code>.</li>
-<li><strong>Provisional Valuation Fields</strong> (<code>closing_nav</code>, <code>closing_value</code>, <code>closing_cost</code>, <code>closing_value_date</code>): Extracted directly from the PDF's valuation section (<code>Scheme.valuation</code>). Allows the engine to report an immediate portfolio value to the user upon import without waiting for background price feeds to sync.</li>
-<li><strong>Cost-Basis Integrity &amp; Gap Analysis</strong>: Used by <code>parser.scheme_history_gap(block, prior_balance)</code> to determine if this scheme extends the existing ledger without gaps:</li>
-<li>If <code>opening_units == 0</code> (and prior ledger is 0): Inception-to-date complete history <span class="arithmatex">\(\to\)</span> Safe for tax lots.</li>
-<li>If <code>opening_units &gt; 0</code> but matches existing ledger balance: Seamless chaining <span class="arithmatex">\(\to\)</span> Safe for tax lots.</li>
-<li>If <code>opening_units != prior_balance</code>: History gap detected <span class="arithmatex">\(\to\)</span> Isolates transactions as unverified and records closing balance as a snapshot <a href="#core-holding"><code>Holding</code></a> instead.</li>
-</ul>
-<h4 id="mfcaslineitem"><code>MfCasLineItem</code><a class="headerlink" href="#mfcaslineitem" title="Permanent link">&para;</a></h4>
-<p>One transaction row inside an <code>MfCasSchemeBlock</code>.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>date</code></td>
-<td style="text-align: left;"><code>datetime.date</code></td>
-<td style="text-align: left;">Execution date of the trade.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>transaction_type</code></td>
-<td style="text-align: left;"><code>TransactionType</code></td>
-<td style="text-align: left;">Action type (<code>BUY</code>, <code>SELL</code>, <code>DIVIDEND</code>, <code>SWITCH_IN</code>, <code>SWITCH_OUT</code>, etc.).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>units</code></td>
-<td style="text-align: left;"><code>DecimalField</code></td>
-<td style="text-align: left;">Quantity of units transacted.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>nav</code></td>
-<td style="text-align: left;"><code>DecimalField</code></td>
-<td style="text-align: left;">Executed NAV per unit.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>amount</code></td>
-<td style="text-align: left;"><code>OptionalDecimalField</code></td>
-<td style="text-align: left;">Gross monetary consideration.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>fees</code></td>
-<td style="text-align: left;"><code>DecimalField</code></td>
-<td style="text-align: left;">Transfer expenses (STT) folded in from separate PDF rows.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>stamp_duty</code></td>
-<td style="text-align: left;"><code>DecimalField</code></td>
-<td style="text-align: left;">Stamp duty paid on acquisition.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>description</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Statement narration text.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>balance</code></td>
-<td style="text-align: left;"><code>OptionalDecimalField</code></td>
-<td style="text-align: left;">Running unit balance printed on the statement. Used for SHA-256 deduplication to disambiguate same-day, same-amount redemptions.</td>
-</tr>
-</tbody>
-</table>
-<h4 id="mfcasstatement"><code>MfCasStatement</code><a class="headerlink" href="#mfcasstatement" title="Permanent link">&para;</a></h4>
-<p>The container representing the entire parsed CAMS/KFintech mutual fund CAS PDF.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>investor_name</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Investor legal name.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>investor_email</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Contact email address.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>pan_masked</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">Masked PAN as displayed on the statement.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>statement_from</code></td>
-<td style="text-align: left;"><code>date \| None</code></td>
-<td style="text-align: left;">Beginning of the reporting period.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>statement_to</code></td>
-<td style="text-align: left;"><code>date \| None</code></td>
-<td style="text-align: left;">End of the reporting period.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>file_hash</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;">SHA-256 binary hash of the source PDF.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>schemes</code></td>
-<td style="text-align: left;"><code>list[MfCasSchemeBlock]</code></td>
-<td style="text-align: left;">List of individual scheme blocks parsed from the document.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>skipped_unidentified</code></td>
-<td style="text-align: left;"><code>int</code></td>
-<td style="text-align: left;">Count of schemes dropped due to lack of ISIN/AMFI identifiers (e.g. matured or segregated funds).</td>
-</tr>
-</tbody>
-</table>
-<h4 id="casinvestoridentity"><code>CasInvestorIdentity</code><a class="headerlink" href="#casinvestoridentity" title="Permanent link">&para;</a></h4>
-<p>Carries owner identity extracted from the statement:
-- <code>name: str</code>
-- <code>email: str</code>
-- <code>pan: str</code> (<strong>Full unmasked PAN</strong>): Strictly an internal carrier used during statement ingestion to encrypt the PAN via Fernet into <code>pan_encrypted</code> and generate the HMAC-SHA256 <code>pan_hash</code>. It is never logged, printed, or sent over APIs.</p>
-<h4 id="depository"><code>Depository</code><a class="headerlink" href="#depository" title="Permanent link">&para;</a></h4>
-<p><code>StrEnum</code> classifying demat depositories: <code>NSDL</code> or <code>CDSL</code>.</p>
-<h4 id="ecasholdingline"><code>EcasHoldingLine</code><a class="headerlink" href="#ecasholdingline" title="Permanent link">&para;</a></h4>
-<p>Single holding row extracted from an NSDL/CDSL eCAS:
-- <code>security: Security</code>: Traded equity, ETF, bond, or demat mutual fund.
-- <code>units: DecimalField</code>: Total units held in demat custody.
-- <code>value_observed: OptionalDecimalField</code>: Valuation reported on eCAS.
-- <code>avg_cost_observed: OptionalDecimalField</code>: Average cost per unit (where reported by depository).
-- <code>folio: Folio | None</code>: RTA folio override (for demat-held mutual funds).</p>
-<h4 id="ecasaccountblock"><code>EcasAccountBlock</code><a class="headerlink" href="#ecasaccountblock" title="Permanent link">&para;</a></h4>
-<p>Account block within an eCAS:
-- <code>folio: Folio</code>: Demat account or synthetic MF folio.
-- <code>kind: Literal["demat", "mf_folios"]</code>: Distinguishes actual broker demat accounts from the synthetic RTA folio section emitted by NSDL/CDSL statements.
-- <code>holdings: list[EcasHoldingLine]</code>: List of holdings in this account.</p>
-<h4 id="ecasstatement"><code>EcasStatement</code><a class="headerlink" href="#ecasstatement" title="Permanent link">&para;</a></h4>
-<p>Full parsed NSDL/CDSL eCAS container:
-- <code>depository: Depository</code>: <code>NSDL</code> or <code>CDSL</code>.
-- <code>statement_date: date</code>: Effective statement date.
-- <code>investor_name: str</code>, <code>pan_masked: str</code>, <code>file_hash: str</code>.
-- <code>accounts: list[EcasAccountBlock]</code>: List of account blocks.</p>
-<hr />
-<h3 id="43-core-security-models-coremodelssecuritypy">4.3 Core Security Models (<code>core/models/security.py</code>)<a class="headerlink" href="#43-core-security-models-coremodelssecuritypy" title="Permanent link">&para;</a></h3>
-<h4 id="securitytype"><code>SecurityType</code><a class="headerlink" href="#securitytype" title="Permanent link">&para;</a></h4>
-<p><code>StrEnum</code> classifying internal asset classes:
-- <code>MF</code> (<code>"mf"</code>): Mutual Fund schemes.
-- <code>EQUITY</code> (<code>"equity"</code>): Direct listed equities.
-- <code>ETF</code> (<code>"etf"</code>): Exchange-Traded Funds.
-- <code>BOND</code> (<code>"bond"</code>): Sovereign and corporate debt securities.
-- <code>FD</code> (<code>"fd"</code>): Fixed deposits.
-- <code>CRYPTO</code> (<code>"crypto"</code>): Cryptographic assets.
-- <code>FOREIGN_EQUITY</code> (<code>"foreign_equity"</code>): Overseas equities (e.g., US stocks).</p>
-<p><a id="core-security-coremodelssecuritypy"></a></p>
-<h4 id="core-security"><code>Security</code><a class="headerlink" href="#core-security" title="Permanent link">&para;</a></h4>
-<p><strong>Frozen, immutable value object</strong> representing a financial instrument.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Security</span><span class="p">(</span><span class="n">DomainModel</span><span class="p">):</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="nb">type</span><span class="p">:</span> <span class="n">SecurityType</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">255</span><span class="p">)</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">isin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">exchange</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">currency</span><span class="p">:</span> <span class="n">CurrencyField</span> <span class="o">=</span> <span class="s2">"INR"</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">amfi_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
-</span></code></pre></div>
-<ul>
-<li><strong>Identity-Only Equality &amp; Hashing (<code>_identity</code>)</strong>:
-  <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">_identity</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">return</span> <span class="p">(</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">type</span><span class="p">,</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">isin</span><span class="p">,</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">symbol</span><span class="p">,</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">exchange</span><span class="p">,</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">amfi_code</span><span class="p">,</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">currency</span><span class="p">,</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="p">)</span>
-</span></code></pre></div>
-  <code>name</code> and <code>metadata</code> are <strong>excluded</strong> from <code>__hash__</code> and <code>__eq__</code>. This prevents name drift across statements (e.g. <code>"Parag Parikh Flexi Cap Fund - Direct"</code> vs <code>"PPFAS Flexi Cap Direct Growth"</code>) from creating separate dict entries, splitting FIFO tax lot queues, or dropping Schedule 112A LTCG rows.</li>
-<li><strong>ISIN Regex Validation</strong>: Enforces structural validity <code>^[A-Z]{2}[A-Z0-9]{9}[0-9]$</code> for all non-empty ISIN strings.</li>
-<li><strong>Asset-Specific Constraints</strong>: Validates that mutual funds have an ISIN or AMFI code, and equities have an ISIN or symbol.</li>
-</ul>
-<hr />
-<h3 id="44-core-transaction-models-coremodelstransactionpy">4.4 Core Transaction Models (<code>core/models/transaction.py</code>)<a class="headerlink" href="#44-core-transaction-models-coremodelstransactionpy" title="Permanent link">&para;</a></h3>
-<h4 id="transactiontype"><code>TransactionType</code><a class="headerlink" href="#transactiontype" title="Permanent link">&para;</a></h4>
-<p><code>StrEnum</code> defining ledger operations:
-<code>BUY</code>, <code>SELL</code>, <code>DIVIDEND</code>, <code>BONUS</code>, <code>SPLIT</code>, <code>MERGER</code>, <code>TRANSFER_IN</code>, <code>TRANSFER_OUT</code>.</p>
-<h4 id="transactionsource"><code>TransactionSource</code><a class="headerlink" href="#transactionsource" title="Permanent link">&para;</a></h4>
-<p><code>StrEnum</code> tagging origin of trades:
-<code>CAS_PDF</code>, <code>MANUAL</code>, <code>CSV_IMPORT</code>, <code>CORPORATE_ACTION</code>.</p>
-<h4 id="transaction_1"><code>Transaction</code><a class="headerlink" href="#transaction_1" title="Permanent link">&para;</a></h4>
-<p>A single ledger event used as pure mathematical input for FIFO and XIRR solvers.</p>
-<ul>
-<li><strong>Strict Sign Convention</strong>: <code>units</code>, <code>nav_or_price</code>, and <code>fees</code> are <strong>always non-negative</strong>. Direction is strictly determined by <code>type</code> (e.g. <code>BUY</code> adds units, <code>SELL</code> subtracts). Direction is never inferred from negative numbers.</li>
-<li><strong>Statutory Deduction Allocation</strong>:</li>
-<li><code>fees</code>: Sell-side STT and transaction charges (reduces net proceeds).</li>
-<li><code>stamp_duty</code>: Buy-side stamp duty. Allocated to disposals as a transfer expense; does not inflate cost basis.</li>
-<li><code>brokerage</code>: Buy-side brokerage. Part of Section 48 cost of acquisition; folded directly into effective lot cost by FIFO.</li>
-<li><strong><code>cost_total</code> Basis Preservation</strong>:
-  Preserves unrounded cost basis through corporate actions (splits, mergers) where per-unit prices produce repeating decimals. FIFO apportions <code>cost_total</code> by unit fractions rather than rounding <code>units * nav_or_price</code>.</li>
-</ul>
-<hr />
-<h3 id="45-core-holding-snapshot-models-coremodelsholdingpy">4.5 Core Holding Snapshot Models (<code>core/models/holding.py</code>)<a class="headerlink" href="#45-core-holding-snapshot-models-coremodelsholdingpy" title="Permanent link">&para;</a></h3>
-<h4 id="holdingsource"><code>HoldingSource</code><a class="headerlink" href="#holdingsource" title="Permanent link">&para;</a></h4>
-<p><code>StrEnum</code>: <code>ECAS</code>, <code>MANUAL</code>, <code>CAS_PDF</code> (statement snapshot for incomplete history), <code>LEDGER</code> (dynamically derived FIFO position).</p>
-<p><a id="core-holding-coremodelsholdingpy"></a></p>
-<h4 id="core-holding"><code>Holding</code><a class="headerlink" href="#core-holding" title="Permanent link">&para;</a></h4>
-<p>Observed point-in-time holding position.
-- Attributes: <code>security: Security</code>, <code>as_of_date: date</code>, <code>units: DecimalField</code>, <code>value_observed</code>, <code>avg_cost_observed</code>, <code>source: HoldingSource</code>, <code>folio_number</code>, <code>broker</code>.
-- Validators: Enforces that <code>units</code>, <code>value_observed</code>, and <code>avg_cost_observed</code> cannot be negative.</p>
-<hr />
-<h3 id="46-core-investor-folio-models-coremodelsinvestorpy">4.6 Core Investor &amp; Folio Models (<code>core/models/investor.py</code>)<a class="headerlink" href="#46-core-investor-folio-models-coremodelsinvestorpy" title="Permanent link">&para;</a></h3>
-<h4 id="foliotype"><code>FolioType</code><a class="headerlink" href="#foliotype" title="Permanent link">&para;</a></h4>
-<p><code>StrEnum</code>: <code>MF</code> (<code>"mf"</code>), <code>DEMAT</code> (<code>"demat"</code>).</p>
-<h4 id="normalize_folio_number"><code>normalize_folio_number</code><a class="headerlink" href="#normalize_folio_number" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">normalize_folio_number</span><span class="p">(</span><span class="n">number</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span>
-</span></code></pre></div>
-<p>Canonical folio identity matching function across statements:
-- Strips whitespace.
-- Drops default zero sub-account suffixes (<code>"/0"</code>, <code>"/00"</code>).
-- Preserves legally distinct non-zero holding suffixes (e.g. <code>"/20"</code> for joint holdings).</p>
-<p><strong>Arguments:</strong>
-- <code>number</code> (<code>str</code>): Raw folio string from statement or user input.</p>
-<p><strong>Returns:</strong>
-- <code>str</code>: Canonical normalized folio number.</p>
-<p><a id="core-folio-coremodelsinvestorpy"></a></p>
-<h4 id="core-folio"><code>Folio</code> &amp; <code>Investor</code><a class="headerlink" href="#core-folio" title="Permanent link">&para;</a></h4>
-<p>Framework-free internal identity shells:
-- <code>Folio</code>: Validates that demat folios specify a <code>broker</code>.
-- <code>Investor</code>: Validates name, email, and normalizes relationship strings.</p>
-<hr />
-<h3 id="47-core-pricing-corporate-action-models-coremodelsnavpy-quotepy-corporate_actionpy">4.7 Core Pricing &amp; Corporate Action Models (<code>core/models/nav.py</code>, <code>quote.py</code>, <code>corporate_action.py</code>)<a class="headerlink" href="#47-core-pricing-corporate-action-models-coremodelsnavpy-quotepy-corporate_actionpy" title="Permanent link">&para;</a></h3>
-<h4 id="navpoint-navhistory"><code>NAVPoint</code> &amp; <code>NAVHistory</code><a class="headerlink" href="#navpoint-navhistory" title="Permanent link">&para;</a></h4>
-<ul>
-<li><code>NAVPoint</code>: <code>(date, nav)</code> pair.</li>
-<li><code>NAVHistory</code>: Chronologically sorted NAV series. Implements <code>latest()</code> and <code>nav_on(when: date) -&gt; Decimal | None</code> using <code>bisect_right</code> binary search, providing weekend/holiday fallback to the previous business day's quote.</li>
-</ul>
-<h4 id="quote"><code>Quote</code><a class="headerlink" href="#quote" title="Permanent link">&para;</a></h4>
-<p>Point-in-time price quote for equities, ETFs, crypto, or bonds. Carries <code>price: DecimalField</code>, <code>currency: CurrencyField</code>, and <code>source: str</code>.</p>
-<h4 id="corporateactionevent"><code>CorporateActionEvent</code><a class="headerlink" href="#corporateactionevent" title="Permanent link">&para;</a></h4>
-<p>Frozen dataclass representing exchange feed records (NSE/BSE) before database persistence:
-<code>symbol</code>, <code>subject</code>, <code>ex_date</code>, <code>isin</code>, <code>series</code>, <code>record_date</code>, <code>exchange</code>, <code>company_name</code>, <code>face_value</code>.</p>
-<hr />
-<h2 id="5-layer-3-database-orm-models-folioman_clientdbmodels">5. Layer 3: Database ORM Models (<code>folioman_client.db.models</code>)<a class="headerlink" href="#5-layer-3-database-orm-models-folioman_clientdbmodels" title="Permanent link">&para;</a></h2>
-<p>The database persistence layer defines 18 SQLAlchemy 2.0 ORM tables inheriting from <code>Base</code> (<code>DeclarativeBase</code>) and <code>TimeStampedMixin</code>.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">ORM Model</th>
-<th style="text-align: left;">Table Name</th>
-<th style="text-align: left;">Key Columns &amp; Indexes</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>Investor</code></td>
-<td style="text-align: left;"><code>investors</code></td>
-<td style="text-align: left;"><code>id</code>, <code>user_id</code>, <code>name</code>, <code>pan_encrypted</code> (<code>LargeBinary</code>), <code>pan_hash</code> (<code>String(64)</code>, indexed), <code>valuation_status</code></td>
-<td style="text-align: left;">Master investor identity record. Enforces PII encryption at rest.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>Family</code></td>
-<td style="text-align: left;"><code>families</code></td>
-<td style="text-align: left;"><code>id</code>, <code>name</code>, <code>user_id</code></td>
-<td style="text-align: left;">Grouping container for family offices and multi-account portfolios.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>Folio</code></td>
-<td style="text-align: left;"><code>folios</code></td>
-<td style="text-align: left;"><code>id</code>, <code>investor_id</code>, <code>number</code> (<code>String(64)</code>), <code>folio_type</code>, <code>amc_code</code>, <code>broker</code></td>
-<td style="text-align: left;">Unique account holding mutual funds or demat shares.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>Security</code></td>
-<td style="text-align: left;"><code>securities</code></td>
-<td style="text-align: left;"><code>id</code>, <code>security_type</code>, <code>name</code>, <code>isin</code> (<code>String(12)</code>, indexed), <code>symbol</code>, <code>amfi_code</code></td>
-<td style="text-align: left;">Master security catalog entity.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>Transaction</code></td>
-<td style="text-align: left;"><code>transactions</code></td>
-<td style="text-align: left;"><code>id</code>, <code>investor_id</code>, <code>security_id</code>, <code>folio_id</code>, <code>date</code>, <code>transaction_type</code>, <code>units</code>, <code>nav_or_price</code>, <code>dedup_key</code> (Unique)</td>
-<td style="text-align: left;"><strong>Immutable</strong> financial trade record with SHA-256 deduplication.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>Holding</code></td>
-<td style="text-align: left;"><code>holdings</code></td>
-<td style="text-align: left;"><code>id</code>, <code>investor_id</code>, <code>security_id</code>, <code>folio_id</code>, <code>as_of_date</code>, <code>units</code>, <code>source</code></td>
-<td style="text-align: left;">Periodic holding snapshot for verification or incomplete history fallback.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>NAVHistory</code></td>
-<td style="text-align: left;"><code>nav_history</code></td>
-<td style="text-align: left;"><code>id</code>, <code>security_id</code>, <code>date</code>, <code>nav</code> (<code>Numeric(18,4)</code>), Unique: <code>(security_id, date)</code></td>
-<td style="text-align: left;">Historical time-series of closing NAVs and stock prices.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>InvestorValue</code></td>
-<td style="text-align: left;"><code>investor_values</code></td>
-<td style="text-align: left;"><code>id</code>, <code>investor_id</code>, <code>date</code>, <code>value_inr</code>, <code>invested_inr</code>, Unique: <code>(investor_id, date)</code></td>
-<td style="text-align: left;">Cached daily portfolio net worth history for high-speed charting.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>SecurityIntegrityStatus</code></td>
-<td style="text-align: left;"><code>security_integrity_status</code></td>
-<td style="text-align: left;"><code>id</code>, <code>investor_id</code>, <code>security_id</code>, <code>status</code>, <code>ledger_units</code>, <code>snapshot_units</code></td>
-<td style="text-align: left;">Current balance reconciliation state between ledger and statements.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>CorporateActionReference</code></td>
-<td style="text-align: left;"><code>corporate_action_references</code></td>
-<td style="text-align: left;"><code>id</code>, <code>symbol</code>, <code>action_type</code>, <code>ex_date</code>, <code>ratio</code>, <code>isin</code></td>
-<td style="text-align: left;">Scraped corporate action events from stock exchanges.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>AppliedCorporateAction</code></td>
-<td style="text-align: left;"><code>applied_corporate_actions</code></td>
-<td style="text-align: left;"><code>id</code>, <code>investor_id</code>, <code>corporate_action_id</code>, <code>security_id</code>, <code>applied_at</code></td>
-<td style="text-align: left;">Junction tracking corporate actions dynamically applied to an investor's ledger.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ImportJob</code></td>
-<td style="text-align: left;"><code>import_jobs</code></td>
-<td style="text-align: left;"><code>id</code> (UUID), <code>user_id</code>, <code>investor_id</code>, <code>file_hash</code>, <code>status</code>, <code>result_json</code></td>
-<td style="text-align: left;">Lifecycle status tracking for statement ingestion jobs.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ImportQuarantine</code></td>
-<td style="text-align: left;"><code>import_quarantines</code></td>
-<td style="text-align: left;"><code>id</code>, <code>job_id</code>, <code>investor_id</code>, <code>error_type</code>, <code>error_details</code>, <code>raw_payload</code></td>
-<td style="text-align: left;">Isolates malformed statement blocks without failing the entire import.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>PartialBlock</code></td>
-<td style="text-align: left;"><code>partial_blocks</code></td>
-<td style="text-align: left;"><code>id</code>, <code>investor_id</code>, <code>security_id</code>, <code>folio_id</code>, <code>opening_units</code>, <code>status</code></td>
-<td style="text-align: left;">Tracks mutual fund schemes with unchained opening balances awaiting older statements.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>GrandfatheringNAV</code></td>
-<td style="text-align: left;"><code>grandfathering_nav</code></td>
-<td style="text-align: left;"><code>id</code>, <code>isin</code> (Unique), <code>nav_jan_2018</code>, <code>source</code></td>
-<td style="text-align: left;">Statutory Section 112A Jan 31, 2018 FMV pricing catalog.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>AMC</code></td>
-<td style="text-align: left;"><code>amcs</code></td>
-<td style="text-align: left;"><code>id</code>, <code>code</code> (Unique), <code>name</code></td>
-<td style="text-align: left;">Asset Management Company master list.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ISINReference</code></td>
-<td style="text-align: left;"><code>isin_references</code></td>
-<td style="text-align: left;"><code>id</code>, <code>isin</code> (Unique), <code>name</code>, <code>amfi_code</code>, <code>symbol</code>, <code>security_type</code></td>
-<td style="text-align: left;">100,000+ national ISIN reference dictionary.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>SchemeReference</code></td>
-<td style="text-align: left;"><code>scheme_references</code></td>
-<td style="text-align: left;"><code>id</code>, <code>amfi_code</code> (Unique), <code>name</code>, <code>isin_growth</code>, <code>isin_reinv</code></td>
-<td style="text-align: left;">AMFI scheme master catalog.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ReferenceMeta</code></td>
-<td style="text-align: left;"><code>reference_meta</code></td>
-<td style="text-align: left;"><code>key</code> (PK), <code>value</code>, <code>updated_at</code></td>
-<td style="text-align: left;">Key-value store tracking dictionary sync timestamps and version states.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>FXRate</code></td>
-<td style="text-align: left;"><code>fx_rates</code></td>
-<td style="text-align: left;"><code>id</code>, <code>base_currency</code>, <code>target_currency</code>, <code>date</code>, <code>rate</code></td>
-<td style="text-align: left;">Foreign exchange currency conversion rates for overseas assets.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>SchemaVersion</code></td>
-<td style="text-align: left;"><code>schema_version</code></td>
-<td style="text-align: left;"><code>version</code> (PK), <code>applied_at</code></td>
-<td style="text-align: left;">Database schema migration tracking.</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="6-translation-model-mapping-folioman_clientservicesmappers">6. Translation &amp; Model Mapping (<code>folioman_client.services.mappers</code>)<a class="headerlink" href="#6-translation-model-mapping-folioman_clientservicesmappers" title="Permanent link">&para;</a></h2>
-<p>The adapter module <code>folioman_client.services.mappers</code> translates data losslessly across the three layers:</p>
-<pre class="mermaid"><code>flowchart LR
-    L2["Core Domain Model&lt;br/&gt;(e.g. core.models.Transaction)"] 
-    --&gt;|"domain_transaction_to_db()"| L3["Database ORM Model&lt;br/&gt;(db.models.Transaction)"]
-    L3 --&gt;|"db_transaction_to_api()"| L1["Public API Model&lt;br/&gt;(models.Transaction)"]
-    L3 --&gt;|"db_to_domain_transaction()"| L2</code></pre>
-<h3 id="key-mapping-rules">Key Mapping Rules:<a class="headerlink" href="#key-mapping-rules" title="Permanent link">&para;</a></h3>
-<ol>
-<li><strong>Decimal Precision</strong>: Domain <code>Decimal</code> values map directly to SQLAlchemy <code>Numeric(18, 4)</code> and serialize to Public API <code>ConfiguredDecimal</code>.</li>
-<li><strong>PAN Sanitization</strong>: Raw <code>CasInvestorIdentity.pan</code> is encrypted via Fernet into <code>Investor.pan_encrypted</code> and hashed into <code>Investor.pan_hash</code>. It is only ever converted to a masked string (<code>"XXXXXX1234F"</code>) when mapping to public <code>InvestorDetail.pan_masked</code>.</li>
-<li><strong>Idempotent Dedup Keys</strong>: Generated from core line item attributes and persisted to <code>Transaction.dedup_key</code>.</li>
-</ol>
 
 
 
@@ -5559,14 +2102,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.path", "navigation.prune", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
-      
-        <script src="../javascripts/mathjax.js"></script>
-      
-        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

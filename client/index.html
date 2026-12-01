@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Embedded typed Python portfolio engine and CLI for Indian mutual funds and equities.">
+        <meta name="description" content="Typed asynchronous Python SDK for the Folioman REST API.">
       
       
       
         <link rel="canonical" href="https://sid-146.github.io/folioman-client/client/">
       
       
-        <link rel="prev" href="../cli/">
+        <link rel="prev" href="../authentication/">
       
       
-        <link rel="next" href="../error-handling-and-debugging/">
+        <link rel="next" href="../models/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Python Client SDK - Folioman Client</title>
+        <title>Client - Folioman Client</title>
       
     
     
@@ -55,8 +55,6 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-      <link rel="stylesheet" href="../stylesheets/extra.css">
-    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -82,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#python-client-sdk" class="md-skip">
+        <a href="#client-api-reference" class="md-skip">
           Skip to content
         </a>
       
@@ -94,9 +92,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Folioman Client" class="md-header__button md-logo" aria-label="Folioman Client" data-md-component="logo">
       
@@ -118,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Python Client SDK
+              Client
             
           </span>
         </div>
@@ -181,8 +177,6 @@
         </button>
       </nav>
       
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -213,8 +207,14 @@
     
   </nav>
   
+</header>
     
+    <div class="md-container" data-md-component="container">
       
+      
+        
+          
+            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -224,18 +224,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href=".." class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
   
   
-  Overview
+    
+  
+  Home
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -244,18 +243,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href="../modules/services/" class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
   
   
-  Subsystems & Modules
+    
+  
+  Getting Started
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -264,18 +262,36 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href="../execution-flows/statement-ingestion/" class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href="../configuration/" class="md-tabs__link">
+        
   
   
-  Execution Flows
+    
+  
+  Configuration
 
-        </a>
-      </li>
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../authentication/" class="md-tabs__link">
+        
+  
+  
     
+  
+  Authentication
+
+      </a>
+    </li>
   
 
       
@@ -286,18 +302,17 @@
     
   
   
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../cli/" class="md-tabs__link">
-          
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
   
   
-  Guides & Operations
+    
+  
+  Client
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -306,18 +321,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href="../walk%20through/" class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href="../models/" class="md-tabs__link">
+        
   
   
-  Asset Walkthroughs
+    
+  
+  Models
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -326,41 +340,81 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../errors/" class="md-tabs__link">
+        
+  
+  
     
-    
+  
+  Errors
+
+      </a>
+    </li>
+  
+
       
+        
   
   
+  
+  
+    <li class="md-tabs__item">
+      <a href="../examples/" class="md-tabs__link">
+        
   
   
     
-    
-      <li class="md-tabs__item">
-        <a href="../api/" class="md-tabs__link">
-          
   
-  
-  Reference & Technical Specs
+  Examples
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api-reference/" class="md-tabs__link">
+        
+  
+  
     
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../development/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Development
+
+      </a>
+    </li>
   
 
       
     </ul>
   </div>
 </nav>
-    
-  
-</header>
-    
-    <div class="md-container" data-md-component="container">
-      
-      
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -408,233 +462,15 @@
   
   
   
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href=".." class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href="../modules/services/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Subsystems & Modules
-  
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href="../execution-flows/statement-ingestion/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Execution Flows
-  
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-      
-        
-      
-    
-    
-      
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Guides & Operations
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Guides & Operations
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
-      <a href="../cli/" class="md-nav__link">
+      <a href=".." class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    CLI Reference
+    Home
   
 
     
@@ -646,10 +482,90 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
   
   
     
@@ -671,7 +587,7 @@
   <span class="md-ellipsis">
     
   
-    Python Client SDK
+    Client
   
 
     
@@ -689,7 +605,7 @@
   <span class="md-ellipsis">
     
   
-    Python Client SDK
+    Client
   
 
     
@@ -715,15 +631,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-foliomanclient-class" class="md-nav__link">
+  <a href="#foliomanclient-class" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The FoliomanClient Class
+        FoliomanClient Class
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="The FoliomanClient Class">
+    <nav class="md-nav" aria-label="FoliomanClient Class">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -734,6 +650,84 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-lifecycle-context-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client Lifecycle &amp; Context Management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Client Lifecycle &amp; Context Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from_env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_env()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from_settingssettings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_settings(settings)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#close" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        close()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        request(...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -755,22 +749,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-clientinvestors" class="md-nav__link">
+  <a href="#1-clientinvestors-investorsresource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. client.investors
+        1. client.investors (InvestorsResource)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. client.investors">
+    <nav class="md-nav" aria-label="1. client.investors (InvestorsResource)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#list" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list()
+        list(...)
       
     </span>
   </a>
@@ -781,18 +775,7 @@
   <a href="#get" class="md-nav__link">
     <span class="md-ellipsis">
       
-        get()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        create()
+        get(...)
       
     </span>
   </a>
@@ -805,83 +788,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-clientfolios" class="md-nav__link">
+  <a href="#2-clientportfolio-portfolioresource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. client.folios
+        2. client.portfolio (PortfolioResource)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. client.folios">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#list_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        list()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        create()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#delete" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        delete()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#merge" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        merge()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-clientportfolio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. client.portfolio
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3. client.portfolio">
+    <nav class="md-nav" aria-label="2. client.portfolio (PortfolioResource)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#get_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        get()
+        get(...)
       
     </span>
   </a>
@@ -894,22 +816,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-clientholdings" class="md-nav__link">
+  <a href="#3-clientholdings-holdingsresource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. client.holdings
+        3. client.holdings (HoldingsResource)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="4. client.holdings">
+    <nav class="md-nav" aria-label="3. client.holdings (HoldingsResource)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#list_2" class="md-nav__link">
+  <a href="#list_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list()
+        list(...)
       
     </span>
   </a>
@@ -920,7 +842,7 @@
   <a href="#get_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        get()
+        get(...)
       
     </span>
   </a>
@@ -933,50 +855,50 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#5-clienttransactions" class="md-nav__link">
+  <a href="#4-clienttransactions-transactionsresource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. client.transactions
+        4. client.transactions (TransactionsResource)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5. client.transactions">
+    <nav class="md-nav" aria-label="4. client.transactions (TransactionsResource)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#list_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list(...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-clientvaluations-valuationsresource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. client.valuations (ValuationsResource)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. client.valuations (ValuationsResource)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#list_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#6-clientvaluations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. client.valuations
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. client.valuations">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#list_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        list()
+        list(...)
       
     </span>
   </a>
@@ -987,7 +909,7 @@
   <a href="#status" class="md-nav__link">
     <span class="md-ellipsis">
       
-        status()
+        status(...)
       
     </span>
   </a>
@@ -1000,22 +922,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#7-clientcapital_gains" class="md-nav__link">
+  <a href="#6-clientcapital_gains-capitalgainsresource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. client.capital_gains
+        6. client.capital_gains (CapitalGainsResource)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="7. client.capital_gains">
+    <nav class="md-nav" aria-label="6. client.capital_gains (CapitalGainsResource)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#list_5" class="md-nav__link">
+  <a href="#list_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list()
+        list(...)
       
     </span>
   </a>
@@ -1026,285 +948,7 @@
   <a href="#get_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        get()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#schedule_112a" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        schedule_112a()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#8-clientimports" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. client.imports
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. client.imports">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#cas_pdf" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        cas_pdf()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#9-clientnavs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. client.navs
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. client.navs">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#refresh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        refresh()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#backfill" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backfill()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#freshness" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        freshness()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#10-clientisin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. client.isin
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10. client.isin">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#seed" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        seed()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#update" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        update()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#status_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        status()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#11-clientreconcile" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. client.reconcile
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="11. client.reconcile">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#all" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        all()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#investor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        investor()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#position" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        position()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#acknowledge-clear" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        acknowledge() / clear()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#12-clientsymbols" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. client.symbols
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="12. client.symbols">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#resolve" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        resolve()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#13-clientcorporate_actions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. client.corporate_actions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="13. client.corporate_actions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#refresh_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        refresh()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#list_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        list()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#apply" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        apply()
+        get(...)
       
     </span>
   </a>
@@ -1328,23 +972,22 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
   
     <li class="md-nav__item">
-      <a href="../error-handling-and-debugging/" class="md-nav__link">
+      <a href="../models/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Error Handling & Debugging
+    Models
   
 
     
@@ -1356,23 +999,22 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
   
     <li class="md-nav__item">
-      <a href="../testing/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Testing & Verification
+    Errors
   
 
     
@@ -1384,10 +1026,9 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
@@ -1400,7 +1041,7 @@
   <span class="md-ellipsis">
     
   
-    Integration Examples
+    Examples
   
 
     
@@ -1412,23 +1053,22 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
   
     <li class="md-nav__item">
-      <a href="../SIMPLE_USE_CASES/" class="md-nav__link">
+      <a href="../api-reference/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Everyday Use Cases
+    API Reference
   
 
     
@@ -1440,14 +1080,6 @@
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
     
       
       
@@ -1455,35 +1087,15 @@
   
   
   
-    
-    
-    
-    
-      
-      
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
         
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    <a href="../walk%20through/" class="md-nav__link">
-      
   
   
   <span class="md-ellipsis">
     
   
-    Asset Walkthroughs
+    Development
   
 
     
@@ -1491,72 +1103,7 @@
   
   
 
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-      
-        
-        
-      
-    
-    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
-      
-        
-  
-  
-  
-    
-  
-  
-  
-    <a href="../api/" class="md-nav__link">
-      
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Reference & Technical Specs
-  
-
-    
-  </span>
-  
-  
-
-      
-        <span class="md-nav__icon md-icon"></span>
-      
-    </a>
-  
-
-  
-
-      
+      </a>
     </li>
   
 
@@ -1588,15 +1135,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-foliomanclient-class" class="md-nav__link">
+  <a href="#foliomanclient-class" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The FoliomanClient Class
+        FoliomanClient Class
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="The FoliomanClient Class">
+    <nav class="md-nav" aria-label="FoliomanClient Class">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1607,6 +1154,84 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-lifecycle-context-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client Lifecycle &amp; Context Management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Client Lifecycle &amp; Context Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from_env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_env()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from_settingssettings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        from_settings(settings)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#close" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        close()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        request(...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -1628,22 +1253,22 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-clientinvestors" class="md-nav__link">
+  <a href="#1-clientinvestors-investorsresource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. client.investors
+        1. client.investors (InvestorsResource)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. client.investors">
+    <nav class="md-nav" aria-label="1. client.investors (InvestorsResource)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#list" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list()
+        list(...)
       
     </span>
   </a>
@@ -1654,18 +1279,7 @@
   <a href="#get" class="md-nav__link">
     <span class="md-ellipsis">
       
-        get()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        create()
+        get(...)
       
     </span>
   </a>
@@ -1678,83 +1292,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-clientfolios" class="md-nav__link">
+  <a href="#2-clientportfolio-portfolioresource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. client.folios
+        2. client.portfolio (PortfolioResource)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. client.folios">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#list_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        list()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        create()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#delete" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        delete()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#merge" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        merge()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-clientportfolio" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. client.portfolio
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="3. client.portfolio">
+    <nav class="md-nav" aria-label="2. client.portfolio (PortfolioResource)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#get_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        get()
+        get(...)
       
     </span>
   </a>
@@ -1767,22 +1320,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-clientholdings" class="md-nav__link">
+  <a href="#3-clientholdings-holdingsresource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. client.holdings
+        3. client.holdings (HoldingsResource)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="4. client.holdings">
+    <nav class="md-nav" aria-label="3. client.holdings (HoldingsResource)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#list_2" class="md-nav__link">
+  <a href="#list_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list()
+        list(...)
       
     </span>
   </a>
@@ -1793,7 +1346,7 @@
   <a href="#get_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        get()
+        get(...)
       
     </span>
   </a>
@@ -1806,50 +1359,50 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#5-clienttransactions" class="md-nav__link">
+  <a href="#4-clienttransactions-transactionsresource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. client.transactions
+        4. client.transactions (TransactionsResource)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5. client.transactions">
+    <nav class="md-nav" aria-label="4. client.transactions (TransactionsResource)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#list_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list(...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-clientvaluations-valuationsresource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. client.valuations (ValuationsResource)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. client.valuations (ValuationsResource)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#list_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#6-clientvaluations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. client.valuations
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="6. client.valuations">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#list_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        list()
+        list(...)
       
     </span>
   </a>
@@ -1860,7 +1413,7 @@
   <a href="#status" class="md-nav__link">
     <span class="md-ellipsis">
       
-        status()
+        status(...)
       
     </span>
   </a>
@@ -1873,22 +1426,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#7-clientcapital_gains" class="md-nav__link">
+  <a href="#6-clientcapital_gains-capitalgainsresource" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. client.capital_gains
+        6. client.capital_gains (CapitalGainsResource)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="7. client.capital_gains">
+    <nav class="md-nav" aria-label="6. client.capital_gains (CapitalGainsResource)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#list_5" class="md-nav__link">
+  <a href="#list_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list()
+        list(...)
       
     </span>
   </a>
@@ -1899,285 +1452,7 @@
   <a href="#get_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        get()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#schedule_112a" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        schedule_112a()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#8-clientimports" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. client.imports
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="8. client.imports">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#cas_pdf" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        cas_pdf()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#9-clientnavs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. client.navs
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9. client.navs">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#refresh" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        refresh()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#backfill" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        backfill()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#freshness" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        freshness()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#10-clientisin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. client.isin
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="10. client.isin">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#seed" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        seed()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#update" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        update()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#status_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        status()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#11-clientreconcile" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. client.reconcile
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="11. client.reconcile">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#all" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        all()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#investor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        investor()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#position" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        position()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#acknowledge-clear" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        acknowledge() / clear()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#12-clientsymbols" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. client.symbols
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="12. client.symbols">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#resolve" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        resolve()
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#13-clientcorporate_actions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. client.corporate_actions
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="13. client.corporate_actions">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#refresh_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        refresh()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#list_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        list()
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#apply" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        apply()
+        get(...)
       
     </span>
   </a>
@@ -2205,12 +1480,6 @@
           
             <div class="md-content" data-md-component="content">
               
-                
-
-
-
-
-              
               <article class="md-content__inner md-typeset">
                 
                   
@@ -2225,349 +1494,314 @@
   
 
 
-<h1 id="python-client-sdk">Python Client SDK<a class="headerlink" href="#python-client-sdk" title="Permanent link">&para;</a></h1>
-<p><code>FoliomanClient</code> is the primary entry point for embedding Folioman portfolio management into Python applications.</p>
+<h1 id="client-api-reference">Client API Reference<a class="headerlink" href="#client-api-reference" title="Permanent link">&para;</a></h1>
+<p>The <code>FoliomanClient</code> is the primary entry point for interacting with all Folioman REST API resources.</p>
 <hr />
-<h2 id="the-foliomanclient-class">The <code>FoliomanClient</code> Class<a class="headerlink" href="#the-foliomanclient-class" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">folioman_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">FoliomanClient</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">async</span> <span class="k">with</span> <span class="n">FoliomanClient</span><span class="p">(</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">database_url</span><span class="o">=</span><span class="s2">"sqlite+aiosqlite:///folioman.db"</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">user_id</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">start_scheduler</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="o">...</span>
+<h2 id="foliomanclient-class"><code>FoliomanClient</code> Class<a class="headerlink" href="#foliomanclient-class" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanClient</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">username</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="n">password</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">30.0</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="n">http_client</span><span class="p">:</span> <span class="n">httpx</span><span class="o">.</span><span class="n">AsyncClient</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="o">...</span>
 </span></code></pre></div>
 <h3 id="constructor-parameters">Constructor Parameters<a class="headerlink" href="#constructor-parameters" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Default</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>database_url</code></td>
-<td style="text-align: left;"><code>str \| None</code></td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">SQLAlchemy connection URL. If omitted, uses <code>settings.database_url</code> or defaults to SQLite.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>user_id</code></td>
-<td style="text-align: left;"><code>str</code></td>
-<td style="text-align: left;"><code>"default"</code></td>
-<td style="text-align: left;">Multi-tenancy tenant or advisor scope identifier.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>timeout</code></td>
-<td style="text-align: left;"><code>float</code></td>
-<td style="text-align: left;"><code>30.0</code></td>
-<td style="text-align: left;">Network timeout (seconds) for external price feeds.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>start_scheduler</code></td>
-<td style="text-align: left;"><code>bool</code></td>
-<td style="text-align: left;"><code>False</code></td>
-<td style="text-align: left;">If <code>True</code>, launches an in-process daemon thread scheduler for 6-hourly NAV refreshes.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>base_url</code></td>
-<td style="text-align: left;"><code>str \| None</code></td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;"><em>(Deprecated)</em> Legacy REST API base URL. See <a href="../compatibility/">Backward Compatibility</a>.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>username</code></td>
-<td style="text-align: left;"><code>str \| None</code></td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;"><em>(Deprecated)</em> Legacy API username for remote JWT authentication.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>password</code></td>
-<td style="text-align: left;"><code>str \| None</code></td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;"><em>(Deprecated)</em> Legacy API password for remote JWT authentication.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>mode</code></td>
-<td style="text-align: left;"><code>str \| None</code></td>
-<td style="text-align: left;"><code>None</code></td>
-<td style="text-align: left;">Execution mode (<code>"embedded"</code> or <code>"remote"</code>). Inferred from <code>base_url</code> if omitted.</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="resource-sub-clients">Resource Sub-Clients<a class="headerlink" href="#resource-sub-clients" title="Permanent link">&para;</a></h2>
-<p><code>FoliomanClient</code> exposes its capabilities through structured resource sub-clients:</p>
-<pre class="mermaid"><code>graph LR
-    Client[FoliomanClient] --&gt; Inv[client.investors]
-    Client --&gt; Fol[client.folios]
-    Client --&gt; Port[client.portfolio]
-    Client --&gt; Hold[client.holdings]
-    Client --&gt; Txn[client.transactions]
-    Client --&gt; Val[client.valuations]
-    Client --&gt; CG[client.capital_gains]
-    Client --&gt; Imp[client.imports]
-    Client --&gt; Nav[client.navs]
-    Client --&gt; ISIN[client.isin]
-    Client --&gt; Rec[client.reconcile]
-    Client --&gt; Sym[client.symbols]
-    Client --&gt; CA[client.corporate_actions]</code></pre>
-<hr />
-<h3 id="1-clientinvestors">1. <code>client.investors</code><a class="headerlink" href="#1-clientinvestors" title="Permanent link">&para;</a></h3>
-<p>Manages investor profiles.</p>
-<h4 id="list"><code>list()</code><a class="headerlink" href="#list" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">family_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">unaffiliated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Investor</span><span class="p">]</span>
-</span></code></pre></div>
-<p>Lists all investors belonging to the current <code>user_id</code>.</p>
-<h4 id="get"><code>get()</code><a class="headerlink" href="#get" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InvestorDetail</span>
-</span></code></pre></div>
-<p>Retrieves detailed profile information for an investor, including masked PAN.</p>
-<h4 id="create"><code>create()</code><a class="headerlink" href="#create" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">pan</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">email</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">family_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InvestorDetail</span>
-</span></code></pre></div>
-<p>Creates a new investor with an encrypted PAN.</p>
-<hr />
-<h3 id="2-clientfolios">2. <code>client.folios</code><a class="headerlink" href="#2-clientfolios" title="Permanent link">&para;</a></h3>
-<p>Manages mutual fund folios and broker demat accounts.</p>
-<h4 id="list_1"><code>list()</code><a class="headerlink" href="#list_1" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
-</span></code></pre></div>
-<h4 id="create_1"><code>create()</code><a class="headerlink" href="#create_1" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">number</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">amc_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">broker</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span></code></pre></div>
-<h4 id="delete"><code>delete()</code><a class="headerlink" href="#delete" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">folio_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
-</span></code></pre></div>
-<h4 id="merge"><code>merge()</code><a class="headerlink" href="#merge" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">source_folio_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">target_folio_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span></code></pre></div>
-<hr />
-<h3 id="3-clientportfolio">3. <code>client.portfolio</code><a class="headerlink" href="#3-clientportfolio" title="Permanent link">&para;</a></h3>
-<p>Retrieves consolidated portfolio valuation, asset allocation, and XIRR.</p>
-<h4 id="get_1"><code>get()</code><a class="headerlink" href="#get_1" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">as_of</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PortfolioSummary</span>
-</span></code></pre></div>
-<p>Calculates point-in-time portfolio metrics:</p>
 <ul>
-<li><code>total_inr</code>: Current market value.</li>
-<li><code>holdings_count</code>: Count of active holdings.</li>
-<li><code>tax_ready_count</code>: Count of reconciled positions ready for tax calculations.</li>
-<li><code>day_change_inr</code>: Daily valuation change in INR.</li>
-<li><code>xirr</code>: Money-weighted annualized internal rate of return.</li>
-<li><code>asset_mix</code>: Allocation across Equity, Debt, Cash, etc.</li>
-<li><code>top_holdings</code>: Leading holdings by market value.</li>
-<li><code>period_returns</code>: Trailing performance across standard periods (<code>1M</code>, <code>3M</code>, <code>6M</code>, <code>1Y</code>, <code>3Y</code>, <code>5Y</code>, <code>ALL</code>).</li>
+<li><code>base_url</code> (<em>str | None</em>): The base URL of the Folioman REST API (e.g. <code>"http://localhost:8000"</code>). If omitted, falls back to <code>settings.base_url</code>.</li>
+<li><code>username</code> (<em>str | None</em>): The username or advisor account identifier. If omitted, falls back to <code>settings.username</code>.</li>
+<li><code>password</code> (<em>str | None</em>): The account password or secret token. If omitted, falls back to <code>settings.password</code>.</li>
+<li><code>timeout</code> (<em>float</em>): Network request timeout in seconds. Defaults to <code>30.0</code>.</li>
+<li><code>http_client</code> (<em>httpx.AsyncClient | None</em>): An optional pre-configured <code>httpx.AsyncClient</code>. When provided, <code>FoliomanClient</code> does not close this client on exit, allowing connection pooling across services.</li>
 </ul>
 <hr />
-<h3 id="4-clientholdings">4. <code>client.holdings</code><a class="headerlink" href="#4-clientholdings" title="Permanent link">&para;</a></h3>
-<p>Queries individual positions and scheme details.</p>
-<h4 id="list_2"><code>list()</code><a class="headerlink" href="#list_2" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">as_of</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Holding</span><span class="p">]</span>
+<h2 id="client-lifecycle-context-management">Client Lifecycle &amp; Context Management<a class="headerlink" href="#client-lifecycle-context-management" title="Permanent link">&para;</a></h2>
+<p><code>FoliomanClient</code> manages HTTP connection pools and cached JWT authentication tokens.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">async</span> <span class="k">with</span> <span class="n">FoliomanClient</span><span class="o">.</span><span class="n">from_env</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="c1"># Operations run within the active connection session</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">investors</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">investors</span><span class="o">.</span><span class="n">list</span><span class="p">()</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Connections are gracefully terminated upon block exit</span>
 </span></code></pre></div>
-<p>Returns a list of all currently held securities with quantities, market value, invested cost, and scheme-level XIRR.</p>
-<h4 id="get_2"><code>get()</code><a class="headerlink" href="#get_2" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="n">security_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">as_of</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchemeDetail</span>
+<h3 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h3>
+<h4 id="from_env"><code>from_env()</code><a class="headerlink" href="#from_env" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nd">@classmethod</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">from_env</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FoliomanClient</span>
 </span></code></pre></div>
-<p>Returns detailed historical metrics for a single scheme, including transaction ledger, folio breakdowns, and NAV price points.</p>
+<p>Factory method that initializes <code>FoliomanClient</code> using environment variables.</p>
+<h4 id="from_settingssettings"><code>from_settings(settings)</code><a class="headerlink" href="#from_settingssettings" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nd">@classmethod</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">from_settings</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">FoliomanSettings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FoliomanClient</span>
+</span></code></pre></div>
+<p>Factory method that initializes <code>FoliomanClient</code> from a custom <code>FoliomanSettings</code> instance.</p>
+<h4 id="close"><code>close()</code><a class="headerlink" href="#close" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</span></code></pre></div>
+<p>Closes the underlying <code>httpx.AsyncClient</code> transport if created internally by the client.</p>
+<h4 id="request"><code>request(...)</code><a class="headerlink" href="#request" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">request</span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">json</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">headers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>
+</span></code></pre></div>
+<p>Low-level dispatcher that injects the authorization Bearer token, prefixes <code>/api/</code> automatically if missing, intercepts 401s for automatic renewal/retry, and translates HTTP status codes into structured exceptions.</p>
 <hr />
-<h3 id="5-clienttransactions">5. <code>client.transactions</code><a class="headerlink" href="#5-clienttransactions" title="Permanent link">&para;</a></h3>
-<p>Accesses the raw immutable ledger.</p>
-<h4 id="list_3"><code>list()</code><a class="headerlink" href="#list_3" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Transaction</span><span class="p">]</span>
+<h2 id="resource-sub-clients">Resource Sub-Clients<a class="headerlink" href="#resource-sub-clients" title="Permanent link">&para;</a></h2>
+<p><code>FoliomanClient</code> organizes domain operations across six resource sub-clients:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>graph LR
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    Client[FoliomanClient]
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    Client --&gt; Investors[client.investors]
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    Client --&gt; Portfolio[client.portfolio]
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    Client --&gt; Holdings[client.holdings]
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    Client --&gt; Transactions[client.transactions]
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    Client --&gt; Valuations[client.valuations]
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    Client --&gt; CapitalGains[client.capital_gains]
 </span></code></pre></div>
-<p>Returns all ledger entries (buys, sells, transfers, dividends) sorted chronologically.</p>
 <hr />
-<h3 id="6-clientvaluations">6. <code>client.valuations</code><a class="headerlink" href="#6-clientvaluations" title="Permanent link">&para;</a></h3>
-<p>Accesses net-worth time-series data.</p>
-<h4 id="list_4"><code>list()</code><a class="headerlink" href="#list_4" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">from_date</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="n">to_date</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">granularity</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"daily"</span><span class="p">,</span> <span class="s2">"weekly"</span><span class="p">,</span> <span class="s2">"monthly"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"monthly"</span><span class="p">,</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValueSeries</span>
+<h3 id="1-clientinvestors-investorsresource">1. <code>client.investors</code> (InvestorsResource)<a class="headerlink" href="#1-clientinvestors-investorsresource" title="Permanent link">&para;</a></h3>
+<p>Endpoints for querying advisor-accessible investors and investor profile details.</p>
+<h4 id="list"><code>list(...)</code><a class="headerlink" href="#list" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">family_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">unaffiliated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Investor</span><span class="p">]</span>
 </span></code></pre></div>
-<p>Reconstructs net-worth progression over time from ledger transactions and historical NAVs.</p>
-<h4 id="status"><code>status()</code><a class="headerlink" href="#status" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValuationStatus</span>
+<p>Lists investors accessible to the authenticated advisor.</p>
+<ul>
+<li><strong>Parameters</strong>:<ul>
+<li><code>family_id</code> (<em>int | None</em>): Filter investors belonging to a specific family ID.</li>
+<li><code>unaffiliated</code> (<em>bool</em>): If <code>True</code>, returns only investors not linked to a family group.</li>
+</ul>
+</li>
+<li><strong>Returns</strong>: <code>list[Investor]</code></li>
+<li><strong>Example</strong>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">investors</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">investors</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">unaffiliated</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">for</span> <span class="n">inv</span> <span class="ow">in</span> <span class="n">investors</span><span class="p">:</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">inv</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">inv</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</span></code></pre></div></li>
+</ul>
+<h4 id="get"><code>get(...)</code><a class="headerlink" href="#get" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InvestorDetail</span>
 </span></code></pre></div>
-<p>Returns readiness status of the portfolio valuation series.</p>
+<p>Fetches detailed profile information for an investor, including masked PAN.</p>
+<ul>
+<li><strong>Parameters</strong>:<ul>
+<li><code>investor_id</code> (<em>int</em>): Investor ID.</li>
+</ul>
+</li>
+<li><strong>Returns</strong>: <code>InvestorDetail</code></li>
+<li><strong>Example</strong>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">investor</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">investors</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">investor</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">investor</span><span class="o">.</span><span class="n">pan_masked</span><span class="p">)</span>
+</span></code></pre></div></li>
+</ul>
 <hr />
-<h3 id="7-clientcapital_gains">7. <code>client.capital_gains</code><a class="headerlink" href="#7-clientcapital_gains" title="Permanent link">&para;</a></h3>
-<p>Indian tax reporting and Schedule 112A calculations.</p>
-<h4 id="list_5"><code>list()</code><a class="headerlink" href="#list_5" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="n">include_unreconciled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">CapitalGainsFyPoint</span><span class="p">]</span>
+<h3 id="2-clientportfolio-portfolioresource">2. <code>client.portfolio</code> (PortfolioResource)<a class="headerlink" href="#2-clientportfolio-portfolioresource" title="Permanent link">&para;</a></h3>
+<p>Endpoints for querying aggregated portfolio summaries, metrics, and asset allocations.</p>
+<h4 id="get_1"><code>get(...)</code><a class="headerlink" href="#get_1" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">as_of</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PortfolioSummary</span>
 </span></code></pre></div>
-<p>Summarizes realized Short-Term Capital Gains (STCG) and Long-Term Capital Gains (LTCG) across all financial years with disposals.</p>
-<h4 id="get_3"><code>get()</code><a class="headerlink" href="#get_3" title="Permanent link">&para;</a></h4>
+<p>Fetches full portfolio metrics, total net worth, day change, XIRR, asset class mix, AMC mix, category breakdown, and holdings list.</p>
+<ul>
+<li><strong>Parameters</strong>:<ul>
+<li><code>investor_id</code> (<em>int</em>): Investor ID.</li>
+<li><code>as_of</code> (<em>date | str | None</em>): Optional point-in-time valuation date (<code>YYYY-MM-DD</code> string or <code>datetime.date</code>).</li>
+</ul>
+</li>
+<li><strong>Returns</strong>: <code>PortfolioSummary</code></li>
+<li>
+<p><strong>Example</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">summary</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">portfolio</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">as_of</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total Valuation: INR </span><span class="si">{</span><span class="n">summary</span><span class="o">.</span><span class="n">total_inr</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Overall XIRR: </span><span class="si">{</span><span class="n">summary</span><span class="o">.</span><span class="n">xirr</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div>
+</li>
+</ul>
+<hr />
+<h3 id="3-clientholdings-holdingsresource">3. <code>client.holdings</code> (HoldingsResource)<a class="headerlink" href="#3-clientholdings-holdingsresource" title="Permanent link">&para;</a></h3>
+<p>Endpoints for querying priced holdings and individual scheme details.</p>
+<h4 id="list_1"><code>list(...)</code><a class="headerlink" href="#list_1" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">as_of</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Holding</span><span class="p">]</span>
+</span></code></pre></div>
+<p>Returns all priced holdings under an investor (extracted from portfolio summary).</p>
+<ul>
+<li><strong>Parameters</strong>:<ul>
+<li><code>investor_id</code> (<em>int</em>): Investor ID.</li>
+<li><code>as_of</code> (<em>date | str | None</em>): Optional point-in-time date.</li>
+</ul>
+</li>
+<li><strong>Returns</strong>: <code>list[Holding]</code></li>
+<li><strong>Example</strong>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">holdings</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">holdings</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">holdings</span><span class="p">:</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">h</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - Units: </span><span class="si">{</span><span class="n">h</span><span class="o">.</span><span class="n">units</span><span class="si">}</span><span class="s2"> - Value: </span><span class="si">{</span><span class="n">h</span><span class="o">.</span><span class="n">value_inr</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div></li>
+</ul>
+<h4 id="get_2"><code>get(...)</code><a class="headerlink" href="#get_2" title="Permanent link">&para;</a></h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">fy</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="n">include_unreconciled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CapitalGainsReport</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">security_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="n">as_of</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SchemeDetail</span>
 </span></code></pre></div>
-<p>Generates a lot-level capital gains report for a specific financial year (e.g. <code>"2024-25"</code>), factoring in Section 112A 2018 grandfathering FMVs and the 23-Jul-2024 Budget regime cutoff.</p>
-<h4 id="schedule_112a"><code>schedule_112a()</code><a class="headerlink" href="#schedule_112a" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">schedule_112a</span><span class="p">(</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">fy</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="n">include_unreconciled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span></code></pre></div>
-<p>Exports official 15-column Income-tax Schedule 112A dictionary with headers matching the official ITR JSON / CSV utility.</p>
+<p>Fetches detailed view of a single scheme holding, including folio balances, full historical NAV points, and transactions.</p>
+<ul>
+<li><strong>Parameters</strong>:<ul>
+<li><code>investor_id</code> (<em>int</em>): Investor ID.</li>
+<li><code>security_id</code> (<em>int</em>): Security / Scheme ID.</li>
+<li><code>as_of</code> (<em>date | str | None</em>): Optional point-in-time date.</li>
+</ul>
+</li>
+<li><strong>Returns</strong>: <code>SchemeDetail</code></li>
+<li><strong>Example</strong>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">scheme</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">holdings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">security_id</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Scheme: </span><span class="si">{</span><span class="n">scheme</span><span class="o">.</span><span class="n">security</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">scheme</span><span class="o">.</span><span class="n">security</span><span class="o">.</span><span class="n">isin</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Historical NAV data points: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">scheme</span><span class="o">.</span><span class="n">nav_history</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div></li>
+</ul>
 <hr />
-<h3 id="8-clientimports">8. <code>client.imports</code><a class="headerlink" href="#8-clientimports" title="Permanent link">&para;</a></h3>
-<p>Ingests statement files.</p>
-<h4 id="cas_pdf"><code>cas_pdf()</code><a class="headerlink" href="#cas_pdf" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">cas_pdf</span><span class="p">(</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="n">file_path_or_bytes</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="n">BinaryIO</span><span class="p">,</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="n">source_ref</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<h3 id="4-clienttransactions-transactionsresource">4. <code>client.transactions</code> (TransactionsResource)<a class="headerlink" href="#4-clienttransactions-transactionsresource" title="Permanent link">&para;</a></h3>
+<p>Endpoints for accessing raw transaction ledgers.</p>
+<h4 id="list_2"><code>list(...)</code><a class="headerlink" href="#list_2" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Transaction</span><span class="p">]</span>
 </span></code></pre></div>
-<p>Parses CAMS/KFintech or NSDL/CDSL eCAS PDF statements, normalizes folios, deduplicates transactions via SHA-256 content hashes, and records transactions in the ledger. Returns a summary dictionary containing counts of created/skipped transactions, schemes, and quarantined blocks.</p>
+<p>Returns all transaction ledger records (buys, sells, switches, dividends, STP, SIP) for an investor.</p>
+<ul>
+<li><strong>Parameters</strong>:<ul>
+<li><code>investor_id</code> (<em>int</em>): Investor ID.</li>
+</ul>
+</li>
+<li><strong>Returns</strong>: <code>list[Transaction]</code></li>
+<li><strong>Example</strong>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">txns</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">transactions</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">txns</span><span class="p">:</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Date: </span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">date</span><span class="si">}</span><span class="s2"> | Type: </span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">transaction_type</span><span class="si">}</span><span class="s2"> | Units: </span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">units</span><span class="si">}</span><span class="s2"> | NAV: </span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">nav_or_price</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div></li>
+</ul>
 <hr />
-<h3 id="9-clientnavs">9. <code>client.navs</code><a class="headerlink" href="#9-clientnavs" title="Permanent link">&para;</a></h3>
-<p>Manages price feeds.</p>
-<h4 id="refresh"><code>refresh()</code><a class="headerlink" href="#refresh" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">refresh</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">types</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<h3 id="5-clientvaluations-valuationsresource">5. <code>client.valuations</code> (ValuationsResource)<a class="headerlink" href="#5-clientvaluations-valuationsresource" title="Permanent link">&para;</a></h3>
+<p>Endpoints for historical net-worth series and valuation engine calculation status.</p>
+<h4 id="list_3"><code>list(...)</code><a class="headerlink" href="#list_3" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    <span class="n">from_date</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>    <span class="n">to_date</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="n">granularity</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"daily"</span><span class="p">,</span> <span class="s2">"weekly"</span><span class="p">,</span> <span class="s2">"monthly"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"monthly"</span><span class="p">,</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValueSeries</span>
 </span></code></pre></div>
-<p>Fetches the latest available NAVs and market closing prices for all held securities.</p>
-<h4 id="backfill"><code>backfill()</code><a class="headerlink" href="#backfill" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">backfill</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">force</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<p>Reconstructs net-worth historical time series from transactions and NAV curves.</p>
+<ul>
+<li><strong>Parameters</strong>:<ul>
+<li><code>investor_id</code> (<em>int</em>): Investor ID.</li>
+<li><code>from_date</code> (<em>date | str | None</em>): Start date of the time series.</li>
+<li><code>to_date</code> (<em>date | str | None</em>): End date of the time series.</li>
+<li><code>granularity</code> (<em>Literal["daily", "weekly", "monthly"]</em>): Sampling frequency. Defaults to <code>"monthly"</code>.</li>
+</ul>
+</li>
+<li><strong>Returns</strong>: <code>ValueSeries</code></li>
+<li><strong>Example</strong>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">series</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">valuations</span><span class="o">.</span><span class="n">list</span><span class="p">(</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">from_date</span><span class="o">=</span><span class="s2">"2025-01-01"</span><span class="p">,</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="n">to_date</span><span class="o">=</span><span class="s2">"2026-01-01"</span><span class="p">,</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="n">granularity</span><span class="o">=</span><span class="s2">"monthly"</span><span class="p">,</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="p">)</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="k">for</span> <span class="n">pt</span> <span class="ow">in</span> <span class="n">series</span><span class="o">.</span><span class="n">points</span><span class="p">:</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Date: </span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">date</span><span class="si">}</span><span class="s2"> | Value: INR </span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">value_inr</span><span class="si">}</span><span class="s2"> | Invested: INR </span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">invested_inr</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div></li>
+</ul>
+<h4 id="status"><code>status(...)</code><a class="headerlink" href="#status" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValuationStatus</span>
 </span></code></pre></div>
-<p>Backfills missing historical NAV gaps between the earliest trade date and today.</p>
-<h4 id="freshness"><code>freshness()</code><a class="headerlink" href="#freshness" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">freshness</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
-</span></code></pre></div>
-<p>Returns price freshness status (<code>fresh</code>, <code>grace</code>, <code>stale</code>, <code>pending</code>, <code>closed</code>, <code>no_feed</code>), lag in trading days, and latest recorded date for all active portfolio securities.</p>
+<p>Queries current calculation readiness and staleness status of the portfolio valuation engine.</p>
+<ul>
+<li><strong>Parameters</strong>:<ul>
+<li><code>investor_id</code> (<em>int</em>): Investor ID.</li>
+</ul>
+</li>
+<li><strong>Returns</strong>: <code>ValuationStatus</code></li>
+<li><strong>Example</strong>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">status</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">valuations</span><span class="o">.</span><span class="n">status</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Valuation status: </span><span class="si">{</span><span class="n">status</span><span class="o">.</span><span class="n">status</span><span class="si">}</span><span class="s2">, Computed through: </span><span class="si">{</span><span class="n">status</span><span class="o">.</span><span class="n">computed_through</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div></li>
+</ul>
 <hr />
-<h3 id="10-clientisin">10. <code>client.isin</code><a class="headerlink" href="#10-clientisin" title="Permanent link">&para;</a></h3>
-<p>Manages the reference directory.</p>
-<h4 id="seed"><code>seed()</code><a class="headerlink" href="#seed" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">seed</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">force</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">source_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<h3 id="6-clientcapital_gains-capitalgainsresource">6. <code>client.capital_gains</code> (CapitalGainsResource)<a class="headerlink" href="#6-clientcapital_gains-capitalgainsresource" title="Permanent link">&para;</a></h3>
+<p>Endpoints for tax reporting and realised capital gains.</p>
+<h4 id="list_4"><code>list(...)</code><a class="headerlink" href="#list_4" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>    <span class="n">include_unreconciled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">CapitalGainsFyPoint</span><span class="p">]</span>
 </span></code></pre></div>
-<p>Ingests the bundled offline national reference catalog into the database, populating <code>ref_schemes</code>, <code>ref_isins</code>, and <code>ref_grandfathering_navs</code>.</p>
-<h4 id="update"><code>update()</code><a class="headerlink" href="#update" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+<p>Lists realized STCG and LTCG totals broken down across financial years.</p>
+<ul>
+<li><strong>Parameters</strong>:<ul>
+<li><code>investor_id</code> (<em>int</em>): Investor ID.</li>
+<li><code>include_unreconciled</code> (<em>bool</em>): Whether to include unreconciled transactions.</li>
+</ul>
+</li>
+<li><strong>Returns</strong>: <code>list[CapitalGainsFyPoint]</code></li>
+<li><strong>Example</strong>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">fy_points</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">capital_gains</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="k">for</span> <span class="n">pt</span> <span class="ow">in</span> <span class="n">fy_points</span><span class="p">:</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FY: </span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">fy</span><span class="si">}</span><span class="s2"> | STCG: INR </span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">stcg</span><span class="si">}</span><span class="s2"> | LTCG: INR </span><span class="si">{</span><span class="n">pt</span><span class="o">.</span><span class="n">ltcg</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div></li>
+</ul>
+<h4 id="get_3"><code>get(...)</code><a class="headerlink" href="#get_3" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>    <span class="bp">self</span><span class="p">,</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>    <span class="n">fy</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>    <span class="n">include_unreconciled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CapitalGainsReport</span>
 </span></code></pre></div>
-<p>Downloads and applies updates to <code>ref_schemes</code> and <code>ref_isins</code> from the remote repository.</p>
-<h4 id="status_1"><code>status()</code><a class="headerlink" href="#status_1" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span></code></pre></div>
-<p>Returns current reference dictionary version and statistics.</p>
-<hr />
-<h3 id="11-clientreconcile">11. <code>client.reconcile</code><a class="headerlink" href="#11-clientreconcile" title="Permanent link">&para;</a></h3>
-<p>Manages folio unit integrity and reconciliation checks against statements.</p>
-<h4 id="all"><code>all()</code><a class="headerlink" href="#all" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">all</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">user_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span></code></pre></div>
-<p>Reconciles all positions across all investors.</p>
-<h4 id="investor"><code>investor()</code><a class="headerlink" href="#investor" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">investor</span><span class="p">(</span><span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span></code></pre></div>
-<p>Reconciles all security positions for a single investor.</p>
-<h4 id="position"><code>position()</code><a class="headerlink" href="#position" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">position</span><span class="p">(</span>
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>    <span class="n">security_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>    <span class="n">folio_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SecurityIntegrityStatus</span> <span class="o">|</span> <span class="kc">None</span>
-</span></code></pre></div>
-<p>Reconciles and returns the integrity status for a specific (investor, security, folio) position (<code>MATCH</code>, <code>SNAPSHOT_ONLY</code>, <code>LEDGER_ONLY</code>, <code>MISMATCH</code>).</p>
-<h4 id="acknowledge-clear"><code>acknowledge()</code> / <code>clear()</code><a class="headerlink" href="#acknowledge-clear" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">acknowledge</span><span class="p">(</span><span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">security_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">folio_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">clear</span><span class="p">(</span><span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">security_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">folio_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span></code></pre></div>
-<p>Manually acknowledges or clears discrepancy flags on mismatched holdings, toggling <code>tax_safe</code> status.</p>
-<hr />
-<h3 id="12-clientsymbols">12. <code>client.symbols</code><a class="headerlink" href="#12-clientsymbols" title="Permanent link">&para;</a></h3>
-<p>Exchange trading symbol resolution.</p>
-<h4 id="resolve"><code>resolve()</code><a class="headerlink" href="#resolve" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>    <span class="n">dry_run</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>    <span class="n">backfill</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>    <span class="n">force_backfill</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span></code></pre></div>
-<p>Resolves missing NSE/BSE ticker symbols from ISIN codes.</p>
-<hr />
-<h3 id="13-clientcorporate_actions">13. <code>client.corporate_actions</code><a class="headerlink" href="#13-clientcorporate_actions" title="Permanent link">&para;</a></h3>
-<p>Corporate actions discovery, inspection, and event application.</p>
-<h4 id="refresh_1"><code>refresh()</code><a class="headerlink" href="#refresh_1" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">refresh</span><span class="p">(</span>
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>    <span class="n">security_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>    <span class="n">since_year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2016</span><span class="p">,</span>
-</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span></code></pre></div>
-<p>Fetches stock splits, bonus shares, dividends, and rights announcements from NSE/BSE exchange feeds back to <code>since_year</code>.</p>
-<h4 id="list_6"><code>list()</code><a class="headerlink" href="#list_6" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>    <span class="n">security_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>    <span class="n">isin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
-</span></code></pre></div>
-<p>Lists cached corporate action announcements matching filter criteria (e.g. <code>kind="bonus"</code>, <code>symbol="TCS"</code>).</p>
-<h4 id="apply"><code>apply()</code><a class="headerlink" href="#apply" title="Permanent link">&para;</a></h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>    <span class="n">investor_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>    <span class="n">folio_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>    <span class="n">reference_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
-</span></code></pre></div>
-<p>Applies a specific cached corporate action announcement to an investor folio position.</p>
+<p>Fetches realized capital gains report for a specific financial year, including granular disposal lots.</p>
+<ul>
+<li><strong>Parameters</strong>:<ul>
+<li><code>investor_id</code> (<em>int</em>): Investor ID.</li>
+<li><code>fy</code> (<em>str</em>): Financial year string (e.g. <code>"2024-25"</code>).</li>
+<li><code>include_unreconciled</code> (<em>bool</em>): Whether to include unreconciled transactions.</li>
+</ul>
+</li>
+<li><strong>Returns</strong>: <code>CapitalGainsReport</code></li>
+<li><strong>Example</strong>:
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">report</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">capital_gains</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">fy</span><span class="o">=</span><span class="s2">"2024-25"</span><span class="p">)</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Report for FY: </span><span class="si">{</span><span class="n">report</span><span class="o">.</span><span class="n">fy</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total STCG: INR </span><span class="si">{</span><span class="n">report</span><span class="o">.</span><span class="n">stcg_total</span><span class="si">}</span><span class="s2"> | Total LTCG: INR </span><span class="si">{</span><span class="n">report</span><span class="o">.</span><span class="n">ltcg_total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">report</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" - </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: Gain: INR </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">gain</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">term</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</span></code></pre></div></li>
+</ul>
 
 
 
@@ -2623,14 +1857,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.path", "navigation.prune", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
-      
-        <script src="../javascripts/mathjax.js"></script>
-      
-        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
