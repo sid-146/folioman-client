@@ -22,9 +22,9 @@ from folioman_client.db.models import (
     SecurityIntegrityStatus,
     Transaction,
 )
+from folioman_client.errors import FoliomanNotFoundError
 from folioman_client.security.pan import encrypt_pan, pan_hash
 from folioman_client.services.reconciliation_service import ReconciliationService
-from folioman_client.errors import FoliomanNotFoundError
 
 logger = logging.getLogger(__name__)
 
