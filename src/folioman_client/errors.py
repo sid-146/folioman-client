@@ -17,41 +17,7 @@ class FoliomanAuthError(FoliomanError):
 
 
 class FoliomanNotFoundError(FoliomanError):
-    """Raised when the requested resource is not found."""
-
-
-class FoliomanParseError(FoliomanError):
-    """Raised when statement parsing fails or document shape is unsupported."""
-
-
-class FoliomanPasswordError(FoliomanParseError):
-    """Raised when the PDF password is wrong or missing."""
-
-
-class FoliomanFeedError(FoliomanError):
-    """Raised when an external market price feed fails."""
-
-
-class FoliomanDatabaseError(FoliomanError):
-    """Raised when a database connection or integrity constraint fails."""
-
-    def __init__(
-        self,
-        message: str,
-        location: str | None = None,
-        orig_error: str | None = None,
-    ) -> None:
-        super().__init__(message)
-        self.location = location
-        self.orig_error = orig_error
-
-
-class DuplicateInvestorError(FoliomanDatabaseError):
-    """Raised when an investor with the same PAN already exists."""
-
-
-class FernetKeyUnavailable(FoliomanError):
-    """Raised when no valid Fernet key can be resolved for PAN encryption."""
+    """Raised when the requested resource is not found (HTTP 404)."""
 
 
 class FoliomanAPIError(FoliomanError):
@@ -87,14 +53,8 @@ class FoliomanAPIError(FoliomanError):
 
 
 __all__ = [
-    "DuplicateInvestorError",
-    "FernetKeyUnavailable",
-    "FoliomanAPIError",
-    "FoliomanAuthError",
-    "FoliomanDatabaseError",
     "FoliomanError",
-    "FoliomanFeedError",
+    "FoliomanAuthError",
     "FoliomanNotFoundError",
-    "FoliomanParseError",
-    "FoliomanPasswordError",
+    "FoliomanAPIError",
 ]
