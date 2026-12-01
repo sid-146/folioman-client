@@ -10,6 +10,7 @@ import pytest
 from folioman_client.db.engine import create_folioman_engine
 from folioman_client.db.migrations import init_schema
 from folioman_client.db.models import Family, Security
+from folioman_client.errors import FoliomanNotFoundError
 from folioman_client.services.ledger_service import LedgerService
 
 
@@ -289,3 +290,46 @@ async def test_list_holdings_active_positions(ledger_service: LedgerService):
     assert len(holdings) == 1
     assert holdings[0]["security_id"] == sec1_id
     assert Decimal(holdings[0]["units"]) == Decimal(70)
+
+
+@pytest.mark.asyncio
+async def test_missing_entities_raise_not_found_error(
+    ledger_service: LedgerService,
+):
+    with pytest.raises(FoliomanNotFoundError, match="Investor 999999 not found"):
+        await ledger_service.get_investor(999999)
+
+    inv = await ledger_service.create_investor(name="Existing Investor")
+    fol = await ledger_service.create_folio(inv["id"], "FOL-1")
+
+    with pytest.raises(FoliomanNotFoundError, match="Source folio"):
+        await ledger_service.merge_folios(inv["id"], 999999, fol["id"])
+
+    with pytest.raises(FoliomanNotFoundError, match="Target folio"):
+        await ledger_service.merge_folios(inv["id"], fol["id"], 999999)
+
+    async with ledger_service.session_factory() as session:
+        sec = Security(name="Test Fund", isin="INF000T01010", security_type="MF")
+        session.add(sec)
+        await session.commit()
+        sec_id = sec.id
+
+    with pytest.raises(FoliomanNotFoundError, match="Investor 999999 not found"):
+        await ledger_service.create_transaction(
+            investor_id=999999,
+            security_id=sec_id,
+            date=date(2025, 1, 1),
+            transaction_type="BUY",
+            units=Decimal(10),
+            nav_or_price=Decimal(10),
+        )
+
+    with pytest.raises(FoliomanNotFoundError, match="Security 999999 not found"):
+        await ledger_service.create_transaction(
+            investor_id=inv["id"],
+            security_id=999999,
+            date=date(2025, 1, 1),
+            transaction_type="BUY",
+            units=Decimal(10),
+            nav_or_price=Decimal(10),
+        )

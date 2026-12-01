@@ -22,6 +22,8 @@ from folioman_client.core.models.security import Security as CoreSecurity
 from folioman_client.core.models.security import SecurityType
 from folioman_client.core.models.transaction import TransactionType
 from folioman_client.db import migrations
+from folioman_client.db.models import Security as DbSecurity
+from folioman_client.errors import FoliomanNotFoundError
 
 
 def _sample_mf_statement() -> MfCasStatement:
@@ -365,3 +367,40 @@ async def test_client_embedded_initializes_fresh_db_once_and_skips_ddl_on_reads(
             assert fetched.name == "Virat Kohli"
             assert txns == []
             assert spy_init.call_count == 1
+
+
+@pytest.mark.asyncio
+async def test_client_embedded_missing_entities_raise_not_found_error() -> None:
+    async with FoliomanClient(database_url="sqlite+aiosqlite:///:memory:") as client:
+        inv = await client.investors.create(name="Existing Investor")
+        async with client.engine.begin() as conn:
+            await conn.run_sync(
+                lambda sync_conn: sync_conn.execute(
+                    DbSecurity.__table__.insert().values(
+                        name="Existing Equity",
+                        symbol="EXIST",
+                        security_type="EQUITY",
+                    )
+                )
+            )
+
+        with pytest.raises(FoliomanNotFoundError):
+            await client.investors.get(999999)
+        with pytest.raises(FoliomanNotFoundError):
+            await client.portfolio.get(999999)
+        with pytest.raises(FoliomanNotFoundError):
+            await client.holdings.list(999999)
+        with pytest.raises(FoliomanNotFoundError):
+            await client.holdings.get(999999, 1)
+        with pytest.raises(FoliomanNotFoundError):
+            await client.holdings.get(inv.id, 999999)
+        with pytest.raises(FoliomanNotFoundError):
+            await client.valuations.list(999999)
+        with pytest.raises(FoliomanNotFoundError):
+            await client.valuations.status(999999)
+        with pytest.raises(FoliomanNotFoundError):
+            await client.capital_gains.list(999999)
+        with pytest.raises(FoliomanNotFoundError):
+            await client.capital_gains.get(999999, fy="2024-25")
+        with pytest.raises(FoliomanNotFoundError):
+            await client.capital_gains.schedule_112a(999999, fy="2024-25")
