@@ -75,6 +75,35 @@ class _BaseResource:
         self._client = client
 
 
+def _format_iso_date(value: date | str) -> str:
+    """Serialize a date or ISO string to YYYY-MM-DD."""
+    return value if isinstance(value, str) else value.isoformat()
+
+
+def _require_date(value: date | str) -> date:
+    """Coerce a required ISO string or date to a date instance."""
+    return date.fromisoformat(value) if isinstance(value, str) else value
+
+
+def _parse_iso_date(value: date | str | None) -> date | None:
+    """Coerce an optional ISO string or date to a date instance."""
+    return None if value is None else _require_date(value)
+
+
+def _normalize_transaction_dict(
+    item: dict[str, Any], investor_id: int
+) -> dict[str, Any]:
+    """Normalize embedded ledger_service.list_transactions dicts for Transaction."""
+    if "investor_id" in item and "transaction_type" in item and "nav_or_price" in item:
+        return item
+    return {
+        **item,
+        "investor_id": item.get("investor_id", investor_id),
+        "transaction_type": item.get("transaction_type") or item.get("type", ""),
+        "nav_or_price": item.get("nav_or_price", item.get("nav")),
+    }
+
+
 class InvestorsResource(_BaseResource):
     """Endpoints for managing and querying investors."""
 
@@ -149,6 +178,20 @@ class InvestorsResource(_BaseResource):
         Returns:
             InvestorDetail model.
         """
+        if self._client.is_remote:
+            payload: dict[str, Any] = {
+                "name": name,
+                "email": email,
+                "is_huf": is_huf,
+                "relation": relation,
+            }
+            if pan is not None:
+                payload["pan"] = pan
+            if family_id is not None:
+                payload["family_id"] = family_id
+            data = await self._client.request("POST", "/investors/", json=payload)
+            return InvestorDetail.model_validate(data)
+
         data = await self._client._ledger_service.create_investor(
             user_id=self._client.user_id,
             name=name,
@@ -277,8 +320,8 @@ class TransactionsResource(_BaseResource):
         *,
         security_id: int | None = None,
         folio_id: int | None = None,
-        from_date: date | None = None,
-        to_date: date | None = None,
+        from_date: date | str | None = None,
+        to_date: date | str | None = None,
     ) -> list[Transaction]:
         """List all transactions for an investor.
 
@@ -293,8 +336,20 @@ class TransactionsResource(_BaseResource):
             List of Transaction ledger entries.
         """
         if self._client.is_remote:
+            params: dict[str, Any] = {}
+            if security_id is not None:
+                params["security_id"] = security_id
+            if folio_id is not None:
+                params["folio_id"] = folio_id
+            if from_date is not None:
+                params["from_date"] = _format_iso_date(from_date)
+            if to_date is not None:
+                params["to_date"] = _format_iso_date(to_date)
+
             data = await self._client.request(
-                "GET", f"/investors/{investor_id}/transactions"
+                "GET",
+                f"/investors/{investor_id}/transactions",
+                params=params,
             )
             return [Transaction.model_validate(item) for item in data]
 
@@ -302,17 +357,20 @@ class TransactionsResource(_BaseResource):
             investor_id,
             security_id=security_id,
             folio_id=folio_id,
-            from_date=from_date,
-            to_date=to_date,
+            from_date=_parse_iso_date(from_date),
+            to_date=_parse_iso_date(to_date),
         )
-        return [Transaction.model_validate(item) for item in data]
+        return [
+            Transaction.model_validate(_normalize_transaction_dict(item, investor_id))
+            for item in data
+        ]
 
     async def create(
         self,
         *,
         investor_id: int,
         security_id: int,
-        date: date,
+        date: date | str,
         transaction_type: str,
         units: Decimal | str,
         nav_or_price: Decimal | str,
@@ -325,10 +383,37 @@ class TransactionsResource(_BaseResource):
         source_ref: str = "",
     ) -> Transaction:
         """Manually record a trade transaction into the ledger."""
+        if self._client.is_remote:
+            payload: dict[str, Any] = {
+                "investor_id": investor_id,
+                "security_id": security_id,
+                "date": _format_iso_date(date),
+                "transaction_type": transaction_type,
+                "units": str(units),
+                "nav_or_price": str(nav_or_price),
+                "fees": str(fees),
+                "stamp_duty": str(stamp_duty),
+                "narration": narration,
+                "source": source,
+                "source_ref": source_ref,
+            }
+            if amount is not None:
+                payload["amount"] = str(amount)
+            if folio_id is not None:
+                payload["folio_id"] = folio_id
+
+            data = await self._client.request(
+                "POST",
+                f"/investors/{investor_id}/transactions",
+                json=payload,
+            )
+            return Transaction.model_validate(data)
+
+        tx_date = _require_date(date)
         data = await self._client._ledger_service.create_transaction(
             investor_id=investor_id,
             security_id=security_id,
-            date=date,
+            date=tx_date,
             transaction_type=transaction_type,
             units=units,
             nav_or_price=nav_or_price,
@@ -350,17 +435,37 @@ class TransactionsResource(_BaseResource):
         security_id: int,
         units: Decimal | str,
         cost_basis: Decimal | str,
-        as_of_date: date,
+        as_of_date: date | str,
         classification: str = "ipo_allotment",
     ) -> Transaction:
         """Record an opening lot for a snapshot-only position."""
+        if self._client.is_remote:
+            u = Decimal(str(units))
+            cost = Decimal(str(cost_basis))
+            nav = (cost / u) if u > 0 else Decimal(0)
+            source_ref = f"opening-lot:{folio_id}:{security_id}:{classification}"
+            return await self.create(
+                investor_id=investor_id,
+                security_id=security_id,
+                folio_id=folio_id,
+                date=as_of_date,
+                transaction_type="BUY",
+                units=u,
+                nav_or_price=nav,
+                amount=cost,
+                source="manual",
+                source_ref=source_ref,
+                narration=f"Opening lot: {classification.replace('_', ' ').title()}",
+            )
+
+        lot_date = _require_date(as_of_date)
         data = await self._client._ledger_service.create_opening_lot(
             investor_id=investor_id,
             folio_id=folio_id,
             security_id=security_id,
             units=units,
             cost_basis=cost_basis,
-            as_of_date=as_of_date,
+            as_of_date=lot_date,
             classification=classification,
         )
         return Transaction.model_validate(data)

@@ -404,3 +404,71 @@ async def test_client_embedded_missing_entities_raise_not_found_error() -> None:
             await client.capital_gains.get(999999, fy="2024-25")
         with pytest.raises(FoliomanNotFoundError):
             await client.capital_gains.schedule_112a(999999, fy="2024-25")
+
+
+@pytest.mark.asyncio
+async def test_client_embedded_transactions_create_list_filters_and_opening_lot() -> (
+    None
+):
+    async with FoliomanClient(database_url="sqlite+aiosqlite:///:memory:") as client:
+        inv = await client.investors.create(name="Sachin Tendulkar")
+        fol1 = await client.folios.create(inv.id, "FOL-A", amc_code="HDFC")
+        fol2 = await client.folios.create(inv.id, "FOL-B", amc_code="SBI")
+
+        async with client.engine.begin() as conn:
+            res1 = await conn.run_sync(
+                lambda sync_conn: sync_conn.execute(
+                    DbSecurity.__table__.insert().values(
+                        name="HDFC Top 100",
+                        isin="INF179K01012",
+                        security_type="MF",
+                    )
+                )
+            )
+            sec1_id = res1.inserted_primary_key[0]
+            res2 = await conn.run_sync(
+                lambda sync_conn: sync_conn.execute(
+                    DbSecurity.__table__.insert().values(
+                        name="SBI Bluechip",
+                        isin="INF200K01012",
+                        security_type="MF",
+                    )
+                )
+            )
+            sec2_id = res2.inserted_primary_key[0]
+
+        t1 = await client.transactions.create(
+            investor_id=inv.id,
+            security_id=sec1_id,
+            folio_id=fol1.id,
+            date=date(2024, 1, 10),
+            transaction_type="BUY",
+            units=Decimal("50.000"),
+            nav_or_price=Decimal("100.00"),
+        )
+        assert t1.investor_id == inv.id
+        assert t1.transaction_type == "BUY"
+
+        t2 = await client.transactions.create_opening_lot(
+            investor_id=inv.id,
+            folio_id=fol2.id,
+            security_id=sec2_id,
+            units=Decimal("20.000"),
+            cost_basis=Decimal("1000.00"),
+            as_of_date=date(2024, 6, 15),
+        )
+        assert t2.units == Decimal("20.000")
+
+        all_txns = await client.transactions.list(inv.id)
+        assert len(all_txns) == 2
+
+        by_sec = await client.transactions.list(inv.id, security_id=sec1_id)
+        assert [t.id for t in by_sec] == [t1.id]
+
+        by_folio = await client.transactions.list(inv.id, folio_id=fol2.id)
+        assert [t.id for t in by_folio] == [t2.id]
+
+        by_date = await client.transactions.list(
+            inv.id, from_date=date(2024, 6, 1), to_date=date(2024, 6, 30)
+        )
+        assert [t.id for t in by_date] == [t2.id]
