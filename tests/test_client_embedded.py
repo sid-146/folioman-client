@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -20,6 +21,7 @@ from folioman_client.core.models.investor import Folio as CoreFolio
 from folioman_client.core.models.security import Security as CoreSecurity
 from folioman_client.core.models.security import SecurityType
 from folioman_client.core.models.transaction import TransactionType
+from folioman_client.db import migrations
 
 
 def _sample_mf_statement() -> MfCasStatement:
@@ -338,3 +340,28 @@ async def test_client_embedded_phase6_delegation():
             mock_s112a.assert_called_once_with(
                 1, fy="2024-25", include_unreconciled=False
             )
+
+
+@pytest.mark.asyncio
+async def test_client_embedded_initializes_fresh_db_once_and_skips_ddl_on_reads(
+    tmp_path: Path,
+) -> None:
+    db_file = tmp_path / "fresh_client.db"
+    db_url = f"sqlite+aiosqlite:///{db_file.as_posix()}"
+
+    with patch.object(
+        migrations, "_init_schema_unlocked", wraps=migrations._init_schema_unlocked
+    ) as spy_init:
+        async with FoliomanClient(database_url=db_url) as client:
+            assert spy_init.call_count == 1
+            # Subsequent explicit initialize or read-only CRUD must not rerun DDL
+            await client.ensure_initialized()
+            inv = await client.investors.create(name="Virat Kohli")
+            investors = await client.investors.list()
+            fetched = await client.investors.get(inv.id)
+            txns = await client.transactions.list(inv.id)
+
+            assert len(investors) == 1
+            assert fetched.name == "Virat Kohli"
+            assert txns == []
+            assert spy_init.call_count == 1

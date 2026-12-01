@@ -29,7 +29,6 @@ from folioman_client.core.parser import (
     scheme_history_gap,
 )
 from folioman_client.db.engine import create_folioman_engine, create_sessionmaker
-from folioman_client.db.migrations import init_schema
 from folioman_client.db.models import (
     AMC,
     Folio,
@@ -387,8 +386,6 @@ class CASImportService:
         Returns:
             Dictionary summary of imported entities, transactions, and quarantines.
         """
-        await init_schema(self.engine)
-
         # 1. Read and parse CAS PDF
         filename = ""
         if isinstance(file_path_or_bytes, (str, Path)):
@@ -485,8 +482,7 @@ class CASImportService:
                             gap = scheme_history_gap(block, prior_balance=prior_balance)
                             is_complete = gap is None
 
-                            # Todo: understand this behavior; Select any one right now; If any one value present at initial dedup
-                            # but re-population of any one which was not present might change the sec_ident.
+                            # If value is not present initially but later it is populated the it might cause dedup to fail.
                             # So using only security.id.
                             sec_ident = (
                                 str(security.id)

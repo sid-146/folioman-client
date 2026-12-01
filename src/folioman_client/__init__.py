@@ -72,6 +72,7 @@ from folioman_client.models import (
 
 __version__ = "0.1.0"
 
+
 __all__ = [
     # Client & Resources
     "FoliomanClient",

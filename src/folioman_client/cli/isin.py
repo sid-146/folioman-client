@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import asyncio
 from pathlib import Path
+from typing import Any
 
 import click
 
+from folioman_client.db.migrations import ensure_schema
 from folioman_client.services.isin_service import ISINService
 
 
@@ -51,7 +53,12 @@ def seed_cmd(ctx: click.Context, force: bool, source: Path | None) -> None:
     """Ingest reference master catalog into the active database."""
     service = ISINService()
     click.echo("Seeding reference data into active database...")
-    result = asyncio.run(service.seed_reference_data(force=force, source_path=source))
+
+    async def _run_seed() -> dict[str, Any]:
+        await ensure_schema(service.engine)
+        return await service.seed_reference_data(force=force, source_path=source)
+
+    result = asyncio.run(_run_seed())
 
     if not result.get("seeded", False) and not force:
         click.echo(
@@ -131,7 +138,12 @@ def update_cmd(ctx: click.Context) -> None:
     """Check upstream for newer casparser-isin data and update active database."""
     service = ISINService()
     click.echo("Checking upstream repository for newer reference data...")
-    res = asyncio.run(service.update_reference_data())
+
+    async def _run_update() -> dict[str, Any]:
+        await ensure_schema(service.engine)
+        return await service.update_reference_data()
+
+    res = asyncio.run(_run_update())
     if res.get("updated"):
         click.secho(res["message"], fg="green")
     else:

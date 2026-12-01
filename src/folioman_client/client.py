@@ -20,6 +20,7 @@ from folioman_client.auth import JWTAuthManager
 from folioman_client.config import FoliomanSettings
 from folioman_client.config import settings as default_settings
 from folioman_client.db.engine import create_folioman_engine
+from folioman_client.db.migrations import ensure_schema
 from folioman_client.errors import (
     FoliomanAPIError,
     FoliomanAuthError,
@@ -931,8 +932,15 @@ class FoliomanClient:
         """
         return cls.from_settings(FoliomanSettings())
 
+    async def ensure_initialized(self) -> int | None:
+        """Initialize the local database schema once for embedded mode."""
+        if self.is_remote:
+            return None
+        return await ensure_schema(self.engine)
+
     async def __aenter__(self) -> FoliomanClient:
-        """Enter the async context manager and start scheduler if configured."""
+        """Enter the async context manager, initialize schema if embedded, and start scheduler if configured."""
+        await self.ensure_initialized()
         if self._scheduler and not self._scheduler.is_running:
             self._scheduler.start(blocking=False)
         return self
