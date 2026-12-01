@@ -1,222 +1,187 @@
-# Client API Reference
+# Python Client SDK
 
-The `FoliomanClient` is the primary entry point for interacting with all Folioman REST API resources.
+`FoliomanClient` is the primary entry point for embedding Folioman portfolio management into Python applications.
 
 ---
 
-## `FoliomanClient` Class
+## The `FoliomanClient` Class
 
 ```python
-class FoliomanClient:
-    def __init__(
-        self,
-        base_url: str | None = None,
-        username: str | None = None,
-        password: str | None = None,
-        timeout: float = 30.0,
-        http_client: httpx.AsyncClient | None = None,
-    ) -> None:
-        ...
+from folioman_client import FoliomanClient
+
+async with FoliomanClient(
+    database_url="sqlite+aiosqlite:///folioman.db",
+    user_id="default",
+    start_scheduler=False,
+) as client:
+    ...
 ```
 
 ### Constructor Parameters
 
-- `base_url` (_str | None_): The base URL of the Folioman REST API (e.g. `"http://localhost:8000"`). If omitted, falls back to `settings.base_url`.
-- `username` (_str | None_): The username or advisor account identifier. If omitted, falls back to `settings.username`.
-- `password` (_str | None_): The account password or secret token. If omitted, falls back to `settings.password`.
-- `timeout` (_float_): Network request timeout in seconds. Defaults to `30.0`.
-- `http_client` (_httpx.AsyncClient | None_): An optional pre-configured `httpx.AsyncClient`. When provided, `FoliomanClient` does not close this client on exit, allowing connection pooling across services.
-
----
-
-## Client Lifecycle & Context Management
-
-`FoliomanClient` manages HTTP connection pools and cached JWT authentication tokens.
-
-```python
-async with FoliomanClient.from_env() as client:
-    # Operations run within the active connection session
-    investors = await client.investors.list()
-# Connections are gracefully terminated upon block exit
-```
-
-### Methods
-
-#### `from_env()`
-
-```python
-@classmethod
-def from_env(cls) -> FoliomanClient
-```
-
-Factory method that initializes `FoliomanClient` using environment variables.
-
-#### `from_settings(settings)`
-
-```python
-@classmethod
-def from_settings(cls, settings: FoliomanSettings) -> FoliomanClient
-```
-
-Factory method that initializes `FoliomanClient` from a custom `FoliomanSettings` instance.
-
-#### `close()`
-
-```python
-async def close(self) -> None
-```
-
-Closes the underlying `httpx.AsyncClient` transport if created internally by the client.
-
-#### `request(...)`
-
-```python
-async def request(
-    self,
-    method: str,
-    path: str,
-    *,
-    params: dict[str, Any] | None = None,
-    json: Any | None = None,
-    headers: dict[str, str] | None = None,
-    **kwargs: Any,
-) -> Any
-```
-
-Low-level dispatcher that injects the authorization Bearer token, prefixes `/api/` automatically if missing, intercepts 401s for automatic renewal/retry, and translates HTTP status codes into structured exceptions.
+| Parameter         | Type          | Default     | Description                                                                                |
+| :---------------- | :------------ | :---------- | :----------------------------------------------------------------------------------------- |
+| `database_url`    | `str \| None` | `None`      | SQLAlchemy connection URL. If omitted, uses `settings.database_url` or defaults to SQLite. |
+| `user_id`         | `str`         | `"default"` | Multi-tenancy tenant or advisor scope identifier.                                          |
+| `timeout`         | `float`       | `30.0`      | Network timeout (seconds) for external price feeds.                                        |
+| `start_scheduler` | `bool`        | `False`     | If `True`, launches an in-process daemon thread scheduler for 6-hourly NAV refreshes.      |
+| `base_url`        | `str \| None` | `None`      | *(Deprecated)* Legacy REST API base URL. See [Backward Compatibility](compatibility.md).  |
+| `username`        | `str \| None` | `None`      | *(Deprecated)* Legacy API username for remote JWT authentication.                          |
+| `password`        | `str \| None` | `None`      | *(Deprecated)* Legacy API password for remote JWT authentication.                          |
+| `mode`            | `str \| None` | `None`      | Execution mode (`"embedded"` or `"remote"`). Inferred from `base_url` if omitted.          |
 
 ---
 
 ## Resource Sub-Clients
 
-`FoliomanClient` organizes domain operations across six resource sub-clients:
+`FoliomanClient` exposes its capabilities through structured resource sub-clients:
 
 ```mermaid
 graph LR
-    Client[FoliomanClient]
-    Client --> Investors[client.investors]
-    Client --> Portfolio[client.portfolio]
-    Client --> Holdings[client.holdings]
-    Client --> Transactions[client.transactions]
-    Client --> Valuations[client.valuations]
-    Client --> CapitalGains[client.capital_gains]
+    Client[FoliomanClient] --> Inv[client.investors]
+    Client --> Fol[client.folios]
+    Client --> Port[client.portfolio]
+    Client --> Hold[client.holdings]
+    Client --> Txn[client.transactions]
+    Client --> Val[client.valuations]
+    Client --> CG[client.capital_gains]
+    Client --> Imp[client.imports]
+    Client --> Nav[client.navs]
+    Client --> ISIN[client.isin]
+    Client --> Rec[client.reconcile]
+    Client --> Sym[client.symbols]
+    Client --> CA[client.corporate_actions]
 ```
 
 ---
 
-### 1. `client.investors` (InvestorsResource)
+### 1. `client.investors`
 
-Endpoints for querying advisor-accessible investors and investor profile details.
+Manages investor profiles.
 
-#### `list(...)`
+#### `list()`
 
 ```python
 async def list(
-    self,
     *,
     family_id: int | None = None,
     unaffiliated: bool = False,
 ) -> list[Investor]
 ```
 
-Lists investors accessible to the authenticated advisor.
+Lists all investors belonging to the current `user_id`.
 
-- **Parameters**:
-    - `family_id` (_int | None_): Filter investors belonging to a specific family ID.
-    - `unaffiliated` (_bool_): If `True`, returns only investors not linked to a family group.
-- **Returns**: `list[Investor]`
-- **Example**:
-    ```python
-    investors = await client.investors.list(unaffiliated=True)
-    for inv in investors:
-        print(inv.id, inv.name)
-    ```
-
-#### `get(...)`
+#### `get()`
 
 ```python
-async def get(self, investor_id: int) -> InvestorDetail
+async def get(investor_id: int) -> InvestorDetail
 ```
 
-Fetches detailed profile information for an investor, including masked PAN.
+Retrieves detailed profile information for an investor, including masked PAN.
 
-- **Parameters**:
-    - `investor_id` (_int_): Investor ID.
-- **Returns**: `InvestorDetail`
-- **Example**:
-    ```python
-    investor = await client.investors.get(1)
-    print(investor.name, investor.pan_masked)
-    ```
+#### `create()`
+
+```python
+async def create(
+    name: str,
+    *,
+    pan: str | None = None,
+    email: str = "",
+    family_id: int | None = None,
+) -> InvestorDetail
+```
+
+Creates a new investor with an encrypted PAN.
 
 ---
 
-### 2. `client.portfolio` (PortfolioResource)
+### 2. `client.folios`
 
-Endpoints for querying aggregated portfolio summaries, metrics, and asset allocations.
+Manages mutual fund folios and broker demat accounts.
 
-#### `get(...)`
+#### `list()`
+
+```python
+async def list(investor_id: int) -> list[dict[str, Any]]
+```
+
+#### `create()`
+
+```python
+async def create(
+    investor_id: int,
+    number: str,
+    *,
+    amc_code: str | None = None,
+    broker: str | None = None,
+) -> dict[str, Any]
+```
+
+#### `delete()`
+
+```python
+async def delete(investor_id: int, folio_id: int) -> bool
+```
+
+#### `merge()`
+
+```python
+async def merge(
+    investor_id: int,
+    source_folio_id: int,
+    target_folio_id: int,
+) -> dict[str, Any]
+```
+
+---
+
+### 3. `client.portfolio`
+
+Retrieves consolidated portfolio valuation, asset allocation, and XIRR.
+
+#### `get()`
 
 ```python
 async def get(
-    self,
     investor_id: int,
     *,
     as_of: date | str | None = None,
 ) -> PortfolioSummary
 ```
 
-Fetches full portfolio metrics, total net worth, day change, XIRR, asset class mix, AMC mix, category breakdown, and holdings list.
+Calculates point-in-time portfolio metrics:
 
-- **Parameters**:
-    - `investor_id` (_int_): Investor ID.
-    - `as_of` (_date | str | None_): Optional point-in-time valuation date (`YYYY-MM-DD` string or `datetime.date`).
-- **Returns**: `PortfolioSummary`
-- **Example**:
-
-    ```python
-    from datetime import date
-
-    summary = await client.portfolio.get(1, as_of=date(2026, 3, 1))
-    print(f"Total Valuation: INR {summary.total_inr}")
-    print(f"Overall XIRR: {summary.xirr}")
-    ```
+- `total_inr`: Current market value.
+- `holdings_count`: Count of active holdings.
+- `tax_ready_count`: Count of reconciled positions ready for tax calculations.
+- `day_change_inr`: Daily valuation change in INR.
+- `xirr`: Money-weighted annualized internal rate of return.
+- `asset_mix`: Allocation across Equity, Debt, Cash, etc.
+- `top_holdings`: Leading holdings by market value.
+- `period_returns`: Trailing performance across standard periods (`1M`, `3M`, `6M`, `1Y`, `3Y`, `5Y`, `ALL`).
 
 ---
 
-### 3. `client.holdings` (HoldingsResource)
+### 4. `client.holdings`
 
-Endpoints for querying priced holdings and individual scheme details.
+Queries individual positions and scheme details.
 
-#### `list(...)`
+#### `list()`
 
 ```python
 async def list(
-    self,
     investor_id: int,
     *,
     as_of: date | str | None = None,
 ) -> list[Holding]
 ```
 
-Returns all priced holdings under an investor (extracted from portfolio summary).
+Returns a list of all currently held securities with quantities, market value, invested cost, and scheme-level XIRR.
 
-- **Parameters**:
-    - `investor_id` (_int_): Investor ID.
-    - `as_of` (_date | str | None_): Optional point-in-time date.
-- **Returns**: `list[Holding]`
-- **Example**:
-    ```python
-    holdings = await client.holdings.list(1)
-    for h in holdings:
-        print(f"{h.name} - Units: {h.units} - Value: {h.value_inr}")
-    ```
-
-#### `get(...)`
+#### `get()`
 
 ```python
 async def get(
-    self,
     investor_id: int,
     security_id: int,
     *,
@@ -224,55 +189,32 @@ async def get(
 ) -> SchemeDetail
 ```
 
-Fetches detailed view of a single scheme holding, including folio balances, full historical NAV points, and transactions.
-
-- **Parameters**:
-    - `investor_id` (_int_): Investor ID.
-    - `security_id` (_int_): Security / Scheme ID.
-    - `as_of` (_date | str | None_): Optional point-in-time date.
-- **Returns**: `SchemeDetail`
-- **Example**:
-    ```python
-    scheme = await client.holdings.get(1, security_id=10)
-    print(f"Scheme: {scheme.security.name} ({scheme.security.isin})")
-    print(f"Historical NAV data points: {len(scheme.nav_history)}")
-    ```
+Returns detailed historical metrics for a single scheme, including transaction ledger, folio breakdowns, and NAV price points.
 
 ---
 
-### 4. `client.transactions` (TransactionsResource)
+### 5. `client.transactions`
 
-Endpoints for accessing raw transaction ledgers.
+Accesses the raw immutable ledger.
 
-#### `list(...)`
+#### `list()`
 
 ```python
-async def list(self, investor_id: int) -> list[Transaction]
+async def list(investor_id: int) -> list[Transaction]
 ```
 
-Returns all transaction ledger records (buys, sells, switches, dividends, STP, SIP) for an investor.
-
-- **Parameters**:
-    - `investor_id` (_int_): Investor ID.
-- **Returns**: `list[Transaction]`
-- **Example**:
-    ```python
-    txns = await client.transactions.list(1)
-    for t in txns:
-        print(f"Date: {t.date} | Type: {t.transaction_type} | Units: {t.units} | NAV: {t.nav_or_price}")
-    ```
+Returns all ledger entries (buys, sells, transfers, dividends) sorted chronologically.
 
 ---
 
-### 5. `client.valuations` (ValuationsResource)
+### 6. `client.valuations`
 
-Endpoints for historical net-worth series and valuation engine calculation status.
+Accesses net-worth time-series data.
 
-#### `list(...)`
+#### `list()`
 
 ```python
 async def list(
-    self,
     investor_id: int,
     *,
     from_date: date | str | None = None,
@@ -281,78 +223,38 @@ async def list(
 ) -> ValueSeries
 ```
 
-Reconstructs net-worth historical time series from transactions and NAV curves.
+Reconstructs net-worth progression over time from ledger transactions and historical NAVs.
 
-- **Parameters**:
-    - `investor_id` (_int_): Investor ID.
-    - `from_date` (_date | str | None_): Start date of the time series.
-    - `to_date` (_date | str | None_): End date of the time series.
-    - `granularity` (_Literal["daily", "weekly", "monthly"]_): Sampling frequency. Defaults to `"monthly"`.
-- **Returns**: `ValueSeries`
-- **Example**:
-    ```python
-    series = await client.valuations.list(
-        1,
-        from_date="2025-01-01",
-        to_date="2026-01-01",
-        granularity="monthly",
-    )
-    for pt in series.points:
-        print(f"Date: {pt.date} | Value: INR {pt.value_inr} | Invested: INR {pt.invested_inr}")
-    ```
-
-#### `status(...)`
+#### `status()`
 
 ```python
-async def status(self, investor_id: int) -> ValuationStatus
+async def status(investor_id: int) -> ValuationStatus
 ```
 
-Queries current calculation readiness and staleness status of the portfolio valuation engine.
-
-- **Parameters**:
-    - `investor_id` (_int_): Investor ID.
-- **Returns**: `ValuationStatus`
-- **Example**:
-    ```python
-    status = await client.valuations.status(1)
-    print(f"Valuation status: {status.status}, Computed through: {status.computed_through}")
-    ```
+Returns readiness status of the portfolio valuation series.
 
 ---
 
-### 6. `client.capital_gains` (CapitalGainsResource)
+### 7. `client.capital_gains`
 
-Endpoints for tax reporting and realised capital gains.
+Indian tax reporting and Schedule 112A calculations.
 
-#### `list(...)`
+#### `list()`
 
 ```python
 async def list(
-    self,
     investor_id: int,
     *,
     include_unreconciled: bool = False,
 ) -> list[CapitalGainsFyPoint]
 ```
 
-Lists realized STCG and LTCG totals broken down across financial years.
+Summarizes realized Short-Term Capital Gains (STCG) and Long-Term Capital Gains (LTCG) across all financial years with disposals.
 
-- **Parameters**:
-    - `investor_id` (_int_): Investor ID.
-    - `include_unreconciled` (_bool_): Whether to include unreconciled transactions.
-- **Returns**: `list[CapitalGainsFyPoint]`
-- **Example**:
-    ```python
-    fy_points = await client.capital_gains.list(1)
-    for pt in fy_points:
-        print(f"FY: {pt.fy} | STCG: INR {pt.stcg} | LTCG: INR {pt.ltcg}")
-    ```
-
-#### `get(...)`
+#### `get()`
 
 ```python
 async def get(
-    self,
     investor_id: int,
     *,
     fy: str,
@@ -360,18 +262,203 @@ async def get(
 ) -> CapitalGainsReport
 ```
 
-Fetches realized capital gains report for a specific financial year, including granular disposal lots.
+Generates a lot-level capital gains report for a specific financial year (e.g. `"2024-25"`), factoring in Section 112A 2018 grandfathering FMVs and the 23-Jul-2024 Budget regime cutoff.
 
-- **Parameters**:
-    - `investor_id` (_int_): Investor ID.
-    - `fy` (_str_): Financial year string (e.g. `"2024-25"`).
-    - `include_unreconciled` (_bool_): Whether to include unreconciled transactions.
-- **Returns**: `CapitalGainsReport`
-- **Example**:
-    ```python
-    report = await client.capital_gains.get(1, fy="2024-25")
-    print(f"Report for FY: {report.fy}")
-    print(f"Total STCG: INR {report.stcg_total} | Total LTCG: INR {report.ltcg_total}")
-    for row in report.rows:
-        print(f" - {row.name}: Gain: INR {row.gain} ({row.term})")
-    ```
+#### `schedule_112a()`
+
+```python
+async def schedule_112a(
+    investor_id: int,
+    *,
+    fy: str,
+    include_unreconciled: bool = False,
+) -> dict[str, Any]
+```
+
+Exports official 15-column Income-tax Schedule 112A dictionary with headers matching the official ITR JSON / CSV utility.
+
+---
+
+### 8. `client.imports`
+
+Ingests statement files.
+
+#### `cas_pdf()`
+
+```python
+async def cas_pdf(
+    file_path_or_bytes: str | Path | bytes | BinaryIO,
+    password: str,
+    *,
+    investor_id: int | None = None,
+    source_ref: str = "",
+) -> dict[str, Any]
+```
+
+Parses CAMS/KFintech or NSDL/CDSL eCAS PDF statements, normalizes folios, deduplicates transactions via SHA-256 content hashes, and records transactions in the ledger. Returns a summary dictionary containing counts of created/skipped transactions, schemes, and quarantined blocks.
+
+---
+
+### 9. `client.navs`
+
+Manages price feeds.
+
+#### `refresh()`
+
+```python
+async def refresh(*, types: list[str] | None = None) -> dict[str, Any]
+```
+
+Fetches the latest available NAVs and market closing prices for all held securities.
+
+#### `backfill()`
+
+```python
+async def backfill(*, force: bool = False) -> dict[str, Any]
+```
+
+Backfills missing historical NAV gaps between the earliest trade date and today.
+
+#### `freshness()`
+
+```python
+async def freshness() -> list[dict[str, Any]]
+```
+
+Returns price freshness status (`fresh`, `grace`, `stale`, `pending`, `closed`, `no_feed`), lag in trading days, and latest recorded date for all active portfolio securities.
+
+---
+
+### 10. `client.isin`
+
+Manages the reference directory.
+
+#### `seed()`
+
+```python
+async def seed(*, force: bool = False, source_path: Path | None = None) -> dict[str, Any]
+```
+
+Ingests the bundled offline national reference catalog into the database, populating `ref_schemes`, `ref_isins`, and `ref_grandfathering_navs`.
+
+#### `update()`
+
+```python
+async def update() -> bool
+```
+
+Downloads and applies updates to `ref_schemes` and `ref_isins` from the remote repository.
+
+#### `status()`
+
+```python
+async def status() -> dict[str, Any]
+```
+
+Returns current reference dictionary version and statistics.
+
+---
+
+### 11. `client.reconcile`
+
+Manages folio unit integrity and reconciliation checks against statements.
+
+#### `all()`
+
+```python
+async def all(*, user_id: str | None = None) -> dict[str, Any]
+```
+
+Reconciles all positions across all investors.
+
+#### `investor()`
+
+```python
+async def investor(investor_id: int) -> dict[str, Any]
+```
+
+Reconciles all security positions for a single investor.
+
+#### `position()`
+
+```python
+async def position(
+    investor_id: int,
+    security_id: int,
+    folio_id: int,
+) -> SecurityIntegrityStatus | None
+```
+
+Reconciles and returns the integrity status for a specific (investor, security, folio) position (`MATCH`, `SNAPSHOT_ONLY`, `LEDGER_ONLY`, `MISMATCH`).
+
+#### `acknowledge()` / `clear()`
+
+```python
+async def acknowledge(investor_id: int, security_id: int, folio_id: int) -> dict[str, Any]
+async def clear(investor_id: int, security_id: int, folio_id: int) -> dict[str, Any]
+```
+
+Manually acknowledges or clears discrepancy flags on mismatched holdings, toggling `tax_safe` status.
+
+---
+
+### 12. `client.symbols`
+
+Exchange trading symbol resolution.
+
+#### `resolve()`
+
+```python
+async def resolve(
+    *,
+    dry_run: bool = False,
+    backfill: bool = False,
+    force_backfill: bool = False,
+) -> dict[str, Any]
+```
+
+Resolves missing NSE/BSE ticker symbols from ISIN codes.
+
+---
+
+### 13. `client.corporate_actions`
+
+Corporate actions discovery, inspection, and event application.
+
+#### `refresh()`
+
+```python
+async def refresh(
+    *,
+    security_ids: list[int] | None = None,
+    since_year: int = 2016,
+) -> dict[str, Any]
+```
+
+Fetches stock splits, bonus shares, dividends, and rights announcements from NSE/BSE exchange feeds back to `since_year`.
+
+#### `list()`
+
+```python
+async def list(
+    *,
+    security_id: int | None = None,
+    isin: str | None = None,
+    symbol: str | None = None,
+    kind: str | None = None,
+) -> list[dict[str, Any]]
+```
+
+Lists cached corporate action announcements matching filter criteria (e.g. `kind="bonus"`, `symbol="TCS"`).
+
+#### `apply()`
+
+```python
+async def apply(
+    investor_id: int,
+    folio_id: int,
+    reference_id: int,
+) -> dict[str, Any]
+```
+
+Applies a specific cached corporate action announcement to an investor folio position.
