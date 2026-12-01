@@ -16,6 +16,7 @@ from folioman_client.db.models import (
     Investor,
     Security,
 )
+from folioman_client.errors import FoliomanNotFoundError
 from folioman_client.services.corporate_action_service import CorporateActionService
 
 
@@ -176,3 +177,38 @@ async def test_list_references_filtering(ca_service: CorporateActionService):
     splits = await ca_service.list_references(kind="split")
     assert len(splits) == 1
     assert splits[0]["symbol"] == "TCS"
+
+
+@pytest.mark.asyncio
+async def test_apply_corporate_action_not_found_raises(
+    ca_service: CorporateActionService,
+):
+    async with ca_service.session_factory() as session:
+        inv = Investor(name="CA Investor")
+        session.add(inv)
+        await session.flush()
+
+        fol = Folio(investor_id=inv.id, number="DEMAT-3", folio_type="demat")
+        ref = CorporateActionReference(
+            security_id=None,
+            isin="INE999Z01099",
+            symbol="MISSINGSEC",
+            ex_date=date(2025, 3, 1),
+            subject="Bonus 1:1",
+            parsed_type="bonus",
+            unit_multiplier=Decimal(2),
+            needs_review=False,
+        )
+        session.add_all([fol, ref])
+        await session.commit()
+        inv_id, fol_id, ref_id = inv.id, fol.id, ref.id
+
+    with pytest.raises(
+        FoliomanNotFoundError, match="CorporateActionReference 999999 not found"
+    ):
+        await ca_service.apply_corporate_action(inv_id, fol_id, 999999)
+
+    with pytest.raises(
+        FoliomanNotFoundError, match="No security found in database matching action"
+    ):
+        await ca_service.apply_corporate_action(inv_id, fol_id, ref_id)

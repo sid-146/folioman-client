@@ -212,6 +212,16 @@ class ValuationService:
         self.session_factory = session_factory or create_sessionmaker(self.engine)
         self._nav_service = NAVService(engine=self.engine)
 
+    async def _require_investor(
+        self, session: AsyncSession, investor_id: int
+    ) -> Investor:
+        """Fetch an investor by ID or raise FoliomanNotFoundError."""
+        stmt = select(Investor).where(Investor.id == investor_id)
+        investor = (await session.execute(stmt)).scalar_one_or_none()
+        if investor is None:
+            raise FoliomanNotFoundError(f"Investor {investor_id} not found")
+        return investor
+
     async def _current_positions(
         self, session: AsyncSession, investor_id: int
     ) -> CURRENT_POSITIONS_TYPE:
@@ -824,10 +834,7 @@ class ValuationService:
         """Per-investor headline numbers: valuation, allocations, XIRR, period returns."""
         as_of_date = as_of or date.today()
         async with self.session_factory() as session, handle_db_errors(session):
-            stmt_inv = select(Investor).where(Investor.id == investor_id)
-            investor = (await session.execute(stmt_inv)).scalar_one_or_none()
-            if investor is None:
-                raise FoliomanNotFoundError(f"Investor {investor_id} not found")
+            investor = await self._require_investor(session, investor_id)
 
             valuation, meta_by_sec = await self._value_investors(
                 session, [investor_id], as_of_date
@@ -1366,7 +1373,9 @@ class ValuationService:
             )
             security = (await session.execute(stmt_sec)).scalar_one_or_none()
             if security is None:
-                raise ValueError(f"Security {security_id} not found")
+                raise FoliomanNotFoundError(f"Security {security_id} not found")
+
+            await self._require_investor(session, investor_id)
 
             txn_keys, hold_keys = await self._ledger_index(session, [investor_id])
             positions = self._positions_asof(txn_keys, hold_keys, as_of_date)
@@ -1601,6 +1610,7 @@ class ValuationService:
         to = to_date or date.today()
         from_ = from_date or _add_months(to, -12)
         async with self.session_factory() as session, handle_db_errors(session):
+            await self._require_investor(session, investor_id)
             points = await self._series_from_stored(
                 session, [investor_id], from_, to, granularity
             )
@@ -1683,10 +1693,7 @@ class ValuationService:
     async def get_valuation_status(self, investor_id: int) -> dict[str, Any]:
         """Readiness status for an investor."""
         async with self.session_factory() as session, handle_db_errors(session):
-            stmt = select(Investor).where(Investor.id == investor_id)
-            inv = (await session.execute(stmt)).scalar_one_or_none()
-            if inv is None:
-                raise FoliomanNotFoundError(f"Investor {investor_id} not found")
+            inv = await self._require_investor(session, investor_id)
 
             stmt_prov = (
                 select(InvestorValue.id)

@@ -22,6 +22,7 @@ from folioman_client.db.models import (
     Security,
     Transaction,
 )
+from folioman_client.errors import FoliomanNotFoundError
 from folioman_client.services.valuation_service import ValuationService
 
 
@@ -420,3 +421,34 @@ async def test_enqueue_daily_extend_and_ticks(
         rows = (await session.execute(stmt)).all()
         for status, recompute_from in rows:
             assert status == "pending"
+
+
+@pytest.mark.asyncio
+async def test_missing_entities_raise_not_found_error(
+    session_factory: async_sessionmaker[AsyncSession],
+    valuation_service: ValuationService,
+):
+    async with session_factory() as session:
+        inv = Investor(name="Existing Investor")
+        sec = Security(name="Existing Security", symbol="EXIST", security_type="equity")
+        session.add_all([inv, sec])
+        await session.commit()
+        inv_id, sec_id = inv.id, sec.id
+
+    with pytest.raises(FoliomanNotFoundError, match="Investor 999999 not found"):
+        await valuation_service.build_investor_summary(999999)
+
+    with pytest.raises(FoliomanNotFoundError, match="Investor 999999 not found"):
+        await valuation_service.build_scheme_detail(999999, sec_id)
+
+    with pytest.raises(FoliomanNotFoundError, match="Security 999999 not found"):
+        await valuation_service.build_scheme_detail(inv_id, 999999)
+
+    with pytest.raises(FoliomanNotFoundError, match="Investor 999999 not found"):
+        await valuation_service.value_series(999999)
+
+    with pytest.raises(FoliomanNotFoundError, match="Investor 999999 not found"):
+        await valuation_service.get_valuation_status(999999)
+
+    with pytest.raises(FoliomanNotFoundError, match="Family 999999 not found"):
+        await valuation_service.build_family_summary(999999)
