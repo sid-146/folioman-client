@@ -16,7 +16,7 @@
         <link rel="prev" href="../models/">
       
       
-        <link rel="next" href="../examples/">
+        <link rel="next" href="../glossary/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Errors - Folioman Client</title>
+        <title>Error Hierarchy - Folioman Client</title>
       
     
     
@@ -54,6 +54,8 @@
     
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Folioman Client" class="md-header__button md-logo" aria-label="Folioman Client" data-md-component="logo">
       
@@ -114,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Errors
+              Error Hierarchy
             
           </span>
         </div>
@@ -177,6 +181,8 @@
         </button>
       </nav>
       
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -207,14 +213,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -224,17 +224,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href=".." class="md-tabs__link">
+          
   
-  Home
+  
+  Overview
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -243,17 +244,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../getting-started/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../modules/services/" class="md-tabs__link">
+          
   
-  Getting Started
+  
+  Subsystems & Modules
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -262,17 +264,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../configuration/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../execution-flows/statement-ingestion/" class="md-tabs__link">
+          
   
-  Storage & Database
+  
+  Execution Flows
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -281,17 +284,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../cli/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../cli/" class="md-tabs__link">
+          
   
-  CLI Reference
+  
+  Guides & Operations
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -300,55 +304,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../client/" class="md-tabs__link">
-        
-  
-  
     
-  
-  Python Client SDK
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../security/" class="md-tabs__link">
-        
-  
-  
     
+      <li class="md-tabs__item">
+        <a href="../walk%20through/" class="md-tabs__link">
+          
   
-  Security & Privacy
+  
+  Asset Walkthroughs
 
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../models/" class="md-tabs__link">
-        
-  
-  
+        </a>
+      </li>
     
-  
-  Models
-
-      </a>
-    </li>
   
 
       
@@ -359,81 +326,43 @@
     
   
   
-    <li class="md-tabs__item md-tabs__item--active">
-      <a href="./" class="md-tabs__link">
-        
-  
-  
     
-  
-  Errors
-
-      </a>
-    </li>
-  
-
+    
       
-        
   
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../examples/" class="md-tabs__link">
-        
   
   
     
   
-  Examples
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../api-reference/" class="md-tabs__link">
-        
-  
   
     
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../api/" class="md-tabs__link">
+          
   
-  API Reference
+  
+  Reference & Technical Specs
 
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../development/" class="md-tabs__link">
-        
-  
-  
+        </a>
+      </li>
     
   
-  Development
 
-      </a>
-    </li>
+    
   
 
       
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -481,15 +410,396 @@
   
   
   
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href=".." class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../modules/services/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subsystems & Modules
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../execution-flows/statement-ingestion/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Flows
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../cli/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides & Operations
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../walk%20through/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset Walkthroughs
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference & Technical Specs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference & Technical Specs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
-      <a href=".." class="md-nav__link">
+      <a href="../api/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Home
+    Overview
   
 
     
@@ -501,22 +811,23 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
     <li class="md-nav__item">
-      <a href="../getting-started/" class="md-nav__link">
+      <a href="../api/client/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Getting Started
+    Client & Resources
   
 
     
@@ -528,22 +839,23 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
     <li class="md-nav__item">
-      <a href="../configuration/" class="md-nav__link">
+      <a href="../api/config/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Storage & Database
+    Configuration & Settings
   
 
     
@@ -555,22 +867,23 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
     <li class="md-nav__item">
-      <a href="../cli/" class="md-nav__link">
+      <a href="../api/services/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    CLI Reference
+    Application Services
   
 
     
@@ -582,22 +895,23 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
     <li class="md-nav__item">
-      <a href="../client/" class="md-nav__link">
+      <a href="../api/errors/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Python Client SDK
+    Exceptions & Errors
   
 
     
@@ -609,36 +923,18 @@
     </li>
   
 
-    
+              
+            
+          </ul>
+        </nav>
       
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../security/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Security & Privacy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
@@ -651,7 +947,7 @@
   <span class="md-ellipsis">
     
   
-    Models
+    Domain Models
   
 
     
@@ -663,9 +959,10 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
     
@@ -687,7 +984,7 @@
   <span class="md-ellipsis">
     
   
-    Errors
+    Error Hierarchy
   
 
     
@@ -705,7 +1002,7 @@
   <span class="md-ellipsis">
     
   
-    Errors
+    Error Hierarchy
   
 
     
@@ -819,6 +1116,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fernetkeyunavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FernetKeyUnavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foliomanautherror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FoliomanAuthError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foliomanapierror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FoliomanAPIError
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -831,22 +1161,23 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
     <li class="md-nav__item">
-      <a href="../examples/" class="md-nav__link">
+      <a href="../glossary/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Examples
+    Financial & Technical Glossary
   
 
     
@@ -858,22 +1189,23 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
     <li class="md-nav__item">
-      <a href="../api-reference/" class="md-nav__link">
+      <a href="../faq/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    API Reference
+    Frequently Asked Questions (FAQ)
   
 
     
@@ -885,9 +1217,38 @@
     </li>
   
 
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
     
-      
-      
+  
+    Backward Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
   
   
   
@@ -900,7 +1261,7 @@
   <span class="md-ellipsis">
     
   
-    Development
+    Development Guide
   
 
     
@@ -909,6 +1270,70 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../future_enhancement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Enhancements & Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1028,6 +1453,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fernetkeyunavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FernetKeyUnavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foliomanautherror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FoliomanAuthError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foliomanapierror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FoliomanAPIError
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1043,6 +1501,12 @@
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
               
               <article class="md-content__inner md-typeset">
                 
@@ -1062,25 +1526,27 @@
 <p><code>folioman-client</code> provides a focused, predictable exception hierarchy derived from <code>FoliomanError</code>. This allows your application to handle missing entities, PDF password errors, parsing failures, and external price feed issues cleanly.</p>
 <hr />
 <h2 id="exception-hierarchy">Exception Hierarchy<a class="headerlink" href="#exception-hierarchy" title="Permanent link">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>graph TD
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    Exception[Python Exception] --&gt; FoliomanError[FoliomanError]
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    FoliomanError --&gt; FoliomanNotFoundError[FoliomanNotFoundError]
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    FoliomanError --&gt; FoliomanParseError[FoliomanParseError]
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    FoliomanParseError --&gt; FoliomanPasswordError[FoliomanPasswordError]
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    FoliomanError --&gt; FoliomanFeedError[FoliomanFeedError]
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    FoliomanError --&gt; FoliomanDatabaseError[FoliomanDatabaseError]
-</span></code></pre></div>
+<pre class="mermaid"><code>graph TD
+    Exception[Python Exception] --&gt; FoliomanError[FoliomanError]
+    FoliomanError --&gt; FoliomanNotFoundError[FoliomanNotFoundError]
+    FoliomanError --&gt; FoliomanParseError[FoliomanParseError]
+    FoliomanParseError --&gt; FoliomanPasswordError[FoliomanPasswordError]
+    FoliomanError --&gt; FoliomanFeedError[FoliomanFeedError]
+    FoliomanError --&gt; FoliomanDatabaseError[FoliomanDatabaseError]
+    FoliomanError --&gt; FernetKeyUnavailable[FernetKeyUnavailable]
+    FoliomanError --&gt; FoliomanAuthError[FoliomanAuthError]
+    FoliomanError --&gt; FoliomanAPIError[FoliomanAPIError]</code></pre>
 <hr />
 <h2 id="exception-classes">Exception Classes<a class="headerlink" href="#exception-classes" title="Permanent link">&para;</a></h2>
 <h3 id="foliomanerror"><code>FoliomanError</code><a class="headerlink" href="#foliomanerror" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">"""Base exception for all Folioman client errors."""</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Base exception for all Folioman client errors."""</span>
 </span></code></pre></div>
 <p>The common ancestor of all SDK exceptions. Catching <code>FoliomanError</code> intercepts any library-specific error.</p>
 <hr />
 <h3 id="foliomannotfounderror"><code>FoliomanNotFoundError</code><a class="headerlink" href="#foliomannotfounderror" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanNotFoundError</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="sd">"""Raised when a requested resource (investor, security, transaction) does not exist."""</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanNotFoundError</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="sd">"""Raised when a requested resource (investor, security, transaction) does not exist."""</span>
 </span></code></pre></div>
 <ul>
 <li><strong>When Raised</strong>:<ul>
@@ -1095,8 +1561,8 @@
 </ul>
 <hr />
 <h3 id="foliomanparseerror"><code>FoliomanParseError</code><a class="headerlink" href="#foliomanparseerror" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanParseError</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="sd">"""Raised when statement parsing fails or document shape is unsupported."""</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanParseError</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="sd">"""Raised when statement parsing fails or document shape is unsupported."""</span>
 </span></code></pre></div>
 <ul>
 <li><strong>When Raised</strong>:<ul>
@@ -1107,8 +1573,8 @@
 </ul>
 <hr />
 <h3 id="foliomanpassworderror"><code>FoliomanPasswordError</code><a class="headerlink" href="#foliomanpassworderror" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanPasswordError</span><span class="p">(</span><span class="n">FoliomanParseError</span><span class="p">):</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="sd">"""Raised when the PDF password is wrong or missing."""</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanPasswordError</span><span class="p">(</span><span class="n">FoliomanParseError</span><span class="p">):</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="sd">"""Raised when the PDF password is wrong or missing."""</span>
 </span></code></pre></div>
 <ul>
 <li><strong>When Raised</strong>:<ul>
@@ -1122,8 +1588,8 @@
 </ul>
 <hr />
 <h3 id="foliomanfeederror"><code>FoliomanFeedError</code><a class="headerlink" href="#foliomanfeederror" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanFeedError</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="sd">"""Raised when external price feed APIs fail or return malformed data."""</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanFeedError</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="sd">"""Raised when external price feed APIs fail or return malformed data."""</span>
 </span></code></pre></div>
 <ul>
 <li><strong>When Raised</strong>:<ul>
@@ -1137,12 +1603,58 @@
 </ul>
 <hr />
 <h3 id="foliomandatabaseerror"><code>FoliomanDatabaseError</code><a class="headerlink" href="#foliomandatabaseerror" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanDatabaseError</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="sd">"""Raised on database connection failures or integrity constraint violations."""</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanDatabaseError</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="sd">"""Raised on database connection failures, missing schema/tables, or integrity violations."""</span>
 </span></code></pre></div>
 <ul>
 <li><strong>When Raised</strong>:<ul>
-<li>Database URL is unreachable or connection pool is exhausted.</li>
+<li>Database tables have not been created (e.g. running queries prior to <code>init_schema()</code>).</li>
+<li>Database URL is unreachable, connection is refused, or connection pool is exhausted.</li>
+<li>Database integrity violation or unrecoverable SQL driver error.</li>
+</ul>
+</li>
+<li><strong>Recommended Action</strong>:<ul>
+<li>For missing tables, run <code>folioman isin seed</code> or invoke <code>await init_schema(engine)</code> in code.</li>
+<li>Inspect the exception message (<code>str(exc)</code>), which contains actionable remediation advice.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="fernetkeyunavailable"><code>FernetKeyUnavailable</code><a class="headerlink" href="#fernetkeyunavailable" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FernetKeyUnavailable</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="sd">"""Raised when no valid Fernet key can be resolved for PAN encryption."""</span>
+</span></code></pre></div>
+<ul>
+<li><strong>When Raised</strong>:<ul>
+<li>The <code>FOLIOMAN_FERNET_KEY</code> is missing or invalid, and the local fallback key file (<code>~/.folioman/fernet.key</code>) cannot be read or created.</li>
+</ul>
+</li>
+<li><strong>Recommended Action</strong>:<ul>
+<li>Set <code>FOLIOMAN_FERNET_KEY</code> to a valid 32-byte URL-safe base64 string or check filesystem write permissions.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="foliomanautherror"><code>FoliomanAuthError</code><a class="headerlink" href="#foliomanautherror" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanAuthError</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="sd">"""Raised when authentication fails (invalid credentials, expired/rejected token refresh)."""</span>
+</span></code></pre></div>
+<ul>
+<li><strong>When Raised</strong>:<ul>
+<li>Invalid username or password in legacy remote REST client mode.</li>
+<li>Token refresh request fails or is rejected by remote server.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="foliomanapierror"><code>FoliomanAPIError</code><a class="headerlink" href="#foliomanapierror" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">FoliomanAPIError</span><span class="p">(</span><span class="n">FoliomanError</span><span class="p">):</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="sd">"""Raised when the remote Folioman API returns an error response (HTTP 4xx/5xx)."""</span>
+</span></code></pre></div>
+<ul>
+<li><strong>Attributes</strong>:<ul>
+<li><code>status_code</code>: HTTP status code returned by the server (e.g. 400, 500).</li>
+<li><code>response_data</code>: Raw text or deserialized JSON response payload.</li>
 </ul>
 </li>
 </ul>
@@ -1201,10 +1713,14 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.path", "navigation.prune", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

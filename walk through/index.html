@@ -10,13 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://sid-146.github.io/folioman-client/security/">
+        <link rel="canonical" href="https://sid-146.github.io/folioman-client/walk%20through/">
       
       
-        <link rel="prev" href="../client/">
+        <link rel="prev" href="../SIMPLE_USE_CASES/">
       
       
-        <link rel="next" href="../models/">
+        <link rel="next" href="mutual-funds/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Security & Privacy - Folioman Client</title>
+        <title>Walkthrough Overview - Folioman Client</title>
       
     
     
@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -80,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#security-privacy" class="md-skip">
+        <a href="#system-flow-ingestion-walkthrough" class="md-skip">
           Skip to content
         </a>
       
@@ -92,7 +94,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Folioman Client" class="md-header__button md-logo" aria-label="Folioman Client" data-md-component="logo">
       
@@ -114,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Security & Privacy
+              Walkthrough Overview
             
           </span>
         </div>
@@ -177,6 +181,8 @@
         </button>
       </nav>
       
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -207,14 +213,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -224,17 +224,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href=".." class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href=".." class="md-tabs__link">
+          
   
-  Home
+  
+  Overview
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -243,17 +244,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../getting-started/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../modules/services/" class="md-tabs__link">
+          
   
-  Getting Started
+  
+  Subsystems & Modules
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -262,17 +264,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../configuration/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../execution-flows/statement-ingestion/" class="md-tabs__link">
+          
   
-  Storage & Database
+  
+  Execution Flows
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -281,36 +284,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../cli/" class="md-tabs__link">
-        
-  
-  
     
-  
-  CLI Reference
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../client/" class="md-tabs__link">
-        
-  
-  
     
+      <li class="md-tabs__item">
+        <a href="../cli/" class="md-tabs__link">
+          
   
-  Python Client SDK
+  
+  Guides & Operations
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -321,17 +306,18 @@
     
   
   
-    <li class="md-tabs__item md-tabs__item--active">
-      <a href="./" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
   
-  Security & Privacy
+  
+  Asset Walkthroughs
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -340,100 +326,41 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../models/" class="md-tabs__link">
-        
-  
-  
     
-  
-  Models
-
-      </a>
-    </li>
-  
-
+    
       
-        
   
   
-  
-  
-    <li class="md-tabs__item">
-      <a href="../errors/" class="md-tabs__link">
-        
   
   
     
+    
+      <li class="md-tabs__item">
+        <a href="../api/" class="md-tabs__link">
+          
   
-  Errors
+  
+  Reference & Technical Specs
 
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../examples/" class="md-tabs__link">
-        
-  
-  
+        </a>
+      </li>
     
   
-  Examples
 
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../api-reference/" class="md-tabs__link">
-        
-  
-  
     
-  
-  API Reference
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../development/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Development
-
-      </a>
-    </li>
   
 
       
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -481,15 +408,35 @@
   
   
   
-    <li class="md-nav__item">
-      <a href=".." class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href=".." class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    Home
+    Overview
   
 
     
@@ -497,7 +444,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -508,15 +461,35 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../getting-started/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../modules/services/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    Getting Started
+    Subsystems & Modules
   
 
     
@@ -524,7 +497,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -535,15 +514,35 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../configuration/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../execution-flows/statement-ingestion/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    Storage & Database
+    Execution Flows
   
 
     
@@ -551,7 +550,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -562,15 +567,35 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../cli/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../cli/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    CLI Reference
+    Guides & Operations
   
 
     
@@ -578,7 +603,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -587,17 +618,40 @@
       
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../client/" class="md-nav__link">
+  
+    
+    
+    
+    
+      
         
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
   
   
   <span class="md-ellipsis">
     
   
-    Python Client SDK
+    Asset Walkthroughs
   
 
     
@@ -605,13 +659,22 @@
   
   
 
-      </a>
-    </li>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Asset Walkthroughs
   
 
-    
-      
-      
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
   
   
     
@@ -633,7 +696,7 @@
   <span class="md-ellipsis">
     
   
-    Security & Privacy
+    Walkthrough Overview
   
 
     
@@ -651,7 +714,7 @@
   <span class="md-ellipsis">
     
   
-    Security & Privacy
+    Walkthrough Overview
   
 
     
@@ -677,10 +740,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-pan-encryption-at-rest" class="md-nav__link">
+  <a href="#architectural-pipeline-overview" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. PAN Encryption at Rest
+        Architectural Pipeline Overview
       
     </span>
   </a>
@@ -688,10 +751,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-keyed-hmac-sha256-lookup-pan_hash" class="md-nav__link">
+  <a href="#dedicated-walkthrough-guides" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Keyed HMAC-SHA256 Lookup (pan_hash)
+        Dedicated Walkthrough Guides
       
     </span>
   </a>
@@ -699,32 +762,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-encryption-key-resolution" class="md-nav__link">
+  <a href="#database-model-summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Encryption Key Resolution
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-masked-display-pan_masked" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Masked Display (pan_masked)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-multi-tenancy-scoping-user_id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Multi-Tenancy Scoping (user_id)
+        Database Model Summary
       
     </span>
   </a>
@@ -738,22 +779,23 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
     <li class="md-nav__item">
-      <a href="../models/" class="md-nav__link">
+      <a href="mutual-funds/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Models
+    Mutual Funds Flow
   
 
     
@@ -765,22 +807,23 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
     <li class="md-nav__item">
-      <a href="../errors/" class="md-nav__link">
+      <a href="stocks/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Errors
+    Stocks & Equities Flow
   
 
     
@@ -792,22 +835,23 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
     <li class="md-nav__item">
-      <a href="../examples/" class="md-nav__link">
+      <a href="etfs-and-others/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Examples
+    ETFs & Other Assets Flow
   
 
     
@@ -819,30 +863,11 @@
     </li>
   
 
-    
+              
+            
+          </ul>
+        </nav>
       
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api-reference/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    API Reference
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -853,15 +878,39 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../development/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../api/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    Development
+    Reference & Technical Specs
   
 
     
@@ -869,7 +918,15 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
     </li>
   
 
@@ -901,10 +958,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-pan-encryption-at-rest" class="md-nav__link">
+  <a href="#architectural-pipeline-overview" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. PAN Encryption at Rest
+        Architectural Pipeline Overview
       
     </span>
   </a>
@@ -912,10 +969,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-keyed-hmac-sha256-lookup-pan_hash" class="md-nav__link">
+  <a href="#dedicated-walkthrough-guides" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Keyed HMAC-SHA256 Lookup (pan_hash)
+        Dedicated Walkthrough Guides
       
     </span>
   </a>
@@ -923,32 +980,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-encryption-key-resolution" class="md-nav__link">
+  <a href="#database-model-summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Encryption Key Resolution
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-masked-display-pan_masked" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Masked Display (pan_masked)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-multi-tenancy-scoping-user_id" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Multi-Tenancy Scoping (user_id)
+        Database Model Summary
       
     </span>
   </a>
@@ -966,13 +1001,19 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
 
 
   
-    <a href="https://github.com/sid-146/folioman-client/edit/main/docs/security.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/sid-146/folioman-client/edit/main/docs/walk through/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -980,74 +1021,102 @@
   
 
 
-<h1 id="security-privacy">Security &amp; Privacy<a class="headerlink" href="#security-privacy" title="Permanent link">&para;</a></h1>
-<p>Financial applications handle sensitive Personal Identifiable Information (PII), including Indian Permanent Account Numbers (PAN). <code>folioman-client</code> implements defense-in-depth security to protect sensitive investor data at rest and enforce logical multi-tenancy.</p>
+<h1 id="system-flow-ingestion-walkthrough">System Flow &amp; Ingestion Walkthrough<a class="headerlink" href="#system-flow-ingestion-walkthrough" title="Permanent link">&para;</a></h1>
+<p>This section provides an exhaustive, end-to-end walkthrough of how <code>folioman-client</code> ingests, normalizes, stores, prices, and evaluates investment portfolios across all supported asset classes.</p>
+<p>Whether processing mutual fund statements, demat equities, exchange-traded funds, fixed-income debentures, or cryptocurrencies, Folioman follows a unified architectural pipeline while applying specialized accounting rules tailored to each instrument.</p>
 <hr />
-<h2 id="1-pan-encryption-at-rest">1. PAN Encryption at Rest<a class="headerlink" href="#1-pan-encryption-at-rest" title="Permanent link">&para;</a></h2>
-<p>In accordance with data protection best practices, PAN numbers are never stored in plaintext within the database.</p>
-<ul>
-<li><strong>Symmetric Encryption</strong>: PAN strings are encrypted using Fernet symmetric authenticated cryptography (<code>cryptography.fernet.Fernet</code>), backed by 128-bit AES in CBC mode with PKCS7 padding and HMAC-SHA256 authentication.</li>
-<li><strong>Binary Storage</strong>: Ciphertext is stored in the <code>investors.pan_encrypted</code> column as raw bytes (<code>LargeBinary</code>).</li>
-</ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sequenceDiagram
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    participant User as Caller / CAS PDF
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    participant Engine as Security Layer
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    participant DB as Selected Database
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    User-&gt;&gt;Engine: Plaintext PAN ("ABCDE1234F")
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    Engine-&gt;&gt;Engine: Normalize: uppercase + strip whitespace
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    Engine-&gt;&gt;Engine: Fernet.encrypt(normalized_pan)
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    Engine-&gt;&gt;Engine: hmac_sha256(fernet_key, normalized_pan)
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    Engine-&gt;&gt;DB: INSERT pan_encrypted (bytes), pan_hash (hex)
-</span></code></pre></div>
+<h2 id="architectural-pipeline-overview">Architectural Pipeline Overview<a class="headerlink" href="#architectural-pipeline-overview" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    subgraph Ingestion["1. Ingestion &amp; Identity Resolution"]
+        PDF["CAS / eCAS PDF"] --&gt; Parser["Core Parsers (CAMS, KFintech, NSDL, CDSL)"]
+        Parser --&gt; Identity["Investor Resolution (HMAC-SHA256 &amp; AES-GCM)"]
+    end
+
+    subgraph Normalization["2. Entity Normalization &amp; Deduplication"]
+        Identity --&gt; Folio["Folio / Demat Account Normalization"]
+        Identity --&gt; Security["Security Resolution (AMFI, ISIN, Exchange Symbol)"]
+        Security --&gt; Dedup["SHA-256 Deduplication &amp; Gap Detection"]
+    end
+
+    subgraph Storage["3. Dual-Model Storage Engine"]
+        Dedup --&gt;|Complete History| Ledger[("transactions (Ground Truth Ledger)")]
+        Dedup --&gt;|Incomplete MF History| Partials[("partial_blocks &amp; holdings (Anchor Snapshot)")]
+        Dedup --&gt;|Demat Snapshot| Holdings[("holdings (Observed Snapshot)")]
+    end
+
+    subgraph Feeds["4. Multi-Source Pricing &amp; Corporate Actions"]
+        Ledger --&gt; Pricing["Price Feeds (AMFI, Captnemo, Bhavcopy, Yahoo, CoinGecko)"]
+        Holdings --&gt; Pricing
+        Pricing --&gt; NAVHistory[("nav_history Table")]
+        Pricing --&gt; CA["Corporate Actions Replay (Splits, Bonus, Mergers)"]
+    end
+
+    subgraph Valuation["5. Valuation &amp; Financial Math"]
+        NAVHistory --&gt; Engine["Valuation Engine &amp; FIFO Lot Allocator"]
+        CA --&gt; Engine
+        Engine --&gt; Output["Portfolio Summary, XIRR, Allocations &amp; Schedule 112A Tax"]
+    end</code></pre>
 <hr />
-<h2 id="2-keyed-hmac-sha256-lookup-pan_hash">2. Keyed HMAC-SHA256 Lookup (<code>pan_hash</code>)<a class="headerlink" href="#2-keyed-hmac-sha256-lookup-pan_hash" title="Permanent link">&para;</a></h2>
-<p>Because statements frequently need to match existing investor records during re-imports, decrypting every investor row in the database to find a matching PAN would be inefficient and insecure.</p>
+<h2 id="dedicated-walkthrough-guides">Dedicated Walkthrough Guides<a class="headerlink" href="#dedicated-walkthrough-guides" title="Permanent link">&para;</a></h2>
+<p>Explore the detailed flow for each asset category:</p>
+<div class="grid cards">
 <ul>
-<li><strong>Why bare SHA-256 is insufficient</strong>: PANs follow a rigid 10-character alphanumeric syntax (<code>[A-Z]{5}[0-9]{4}[A-Z]{1}</code>) and have low entropy, making unkeyed hashes vulnerable to precomputed rainbow table attacks.</li>
 <li>
-<p><strong>Keyed Hash (HMAC)</strong>: <code>folioman-client</code> hashes the PAN using <strong>HMAC-SHA256</strong>, using the Fernet encryption key itself as the pepper secret:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">pan_hash</span><span class="p">(</span><span class="n">pan</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">key_bytes</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">return</span> <span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">key_bytes</span><span class="p">,</span> <span class="n">pan</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
-</span></code></pre></div>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 2v20c-5.1-.5-9-4.8-9-10s3.9-9.5 9-10m2 0v9h9c-.5-4.8-4.2-8.5-9-9m0 11v9c4.7-.5 8.5-4.2 9-9z"/></svg></span> <strong><a href="mutual-funds/">Mutual Funds Flow</a></strong></p>
+<hr />
+<p>Complete flow for CAMS and KFintech CAS PDFs: parser extraction, folio normalization, inception gap detection, dual-entry transaction ledger, partial block chaining, AMFI/mfapi pricing, FIFO lot matching, and Schedule 112A capital gains.</p>
 </li>
 <li>
-<p><strong>Security Guarantee</strong>: Without the encryption key, the <code>pan_hash</code> value is useless and cannot be reverse-engineered or dictionary-attacked.</p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m6 16.5-3 2.94V11h3m5 3.66-1.57-1.34L8 14.64V7h3m5 6-3 3V3h3m2.81 9.81L17 11h5v5l-1.79-1.79L13 21.36l-3.47-3.02L5.75 22H3l6.47-6.34L13 18.64"/></svg></span> <strong><a href="stocks/">Stocks &amp; Equities Flow</a></strong></p>
+<hr />
+<p>Complete flow for NSDL and CDSL eCAS demat statements: depository extraction, ISIN-to-NSE/BSE symbol resolution via national reference catalogs, snapshot holding storage, corporate actions event replay (splits, bonuses, demergers), and NSE Bhavcopy pricing.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m1 22 1.5-5h7l1.5 5zm12 0 1.5-5h7l1.5 5zm-7-7 1.5-5h7l1.5 5zm17-8.95-3.86 1.09L18.05 11l-1.09-3.86-3.86-1.09 3.86-1.09 1.09-3.86 1.09 3.86z"/></svg></span> <strong><a href="etfs-and-others/">ETFs, Bonds &amp; Other Assets Flow</a></strong></p>
+<hr />
+<p>Complete flow for Exchange Traded Funds (ETFs), Sovereign Gold Bonds (SGBs), corporate debentures, Fixed Deposits (FDs), and Cryptocurrencies via CoinGecko, culminating in unified multi-asset portfolio rollups.</p>
 </li>
 </ul>
+</div>
 <hr />
-<h2 id="3-encryption-key-resolution">3. Encryption Key Resolution<a class="headerlink" href="#3-encryption-key-resolution" title="Permanent link">&para;</a></h2>
-<p>The Fernet key is resolved using the following order of precedence:</p>
-<ol>
-<li><strong><code>FOLIOMAN_FERNET_KEY</code> Environment Variable</strong>:
-   Used in production, CI/CD, and containerized deployments (Docker, Kubernetes).</li>
-<li><strong>Key File (<code>~/.folioman/fernet.key</code>)</strong>:
-   In local development or desktop environments, if no environment variable is provided, <code>folioman-client</code> automatically generates a secure 32-byte URL-safe base64 key and writes it with restricted owner-only permissions (<code>0600</code>).</li>
-</ol>
-<hr />
-<h2 id="4-masked-display-pan_masked">4. Masked Display (<code>pan_masked</code>)<a class="headerlink" href="#4-masked-display-pan_masked" title="Permanent link">&para;</a></h2>
-<p>To prevent accidental visual leaks or logging of full PAN values:</p>
-<ul>
-<li>The single-investor detail model (<code>InvestorDetail</code>) returns only a masked PAN string:
-    <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>XXXXXX1234F
-</span></code></pre></div></li>
-<li>The roster list (<code>Investor</code>) exposes only a boolean flag <code>has_pan: bool</code>, avoiding decryption overhead entirely when listing all investors.</li>
-</ul>
-<hr />
-<h2 id="5-multi-tenancy-scoping-user_id">5. Multi-Tenancy Scoping (<code>user_id</code>)<a class="headerlink" href="#5-multi-tenancy-scoping-user_id" title="Permanent link">&para;</a></h2>
-<p>For platforms serving multiple advisors or tenant organizations:</p>
-<ul>
-<li>All <code>Family</code> and <code>Investor</code> entities carry a <code>user_id</code> column.</li>
-<li>Queries are strictly scoped to the active client's <code>user_id</code>:
-    <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">async</span> <span class="k">with</span> <span class="n">FoliomanClient</span><span class="p">(</span><span class="n">user_id</span><span class="o">=</span><span class="s2">"advisor_alpha"</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="c1"># Automatically filters by user_id="advisor_alpha"</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">investors</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">investors</span><span class="o">.</span><span class="n">list</span><span class="p">()</span>
-</span></code></pre></div></li>
-<li>Cross-tenant access is blocked at the database query level.</li>
-</ul>
+<h2 id="database-model-summary">Database Model Summary<a class="headerlink" href="#database-model-summary" title="Permanent link">&para;</a></h2>
+<p>Across all flows, Folioman organizes data into five relational groups in SQLite, PostgreSQL, or MySQL:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Primary Tables</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Identity &amp; Account</strong></td>
+<td style="text-align: left;"><code>investors</code>, <code>families</code>, <code>amcs</code>, <code>folios</code></td>
+<td style="text-align: left;">Secure investor profile, encrypted PAN, multi-account structures.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Securities &amp; Reference</strong></td>
+<td style="text-align: left;"><code>securities</code>, <code>ref_isins</code>, <code>ref_schemes</code>, <code>ref_meta</code></td>
+<td style="text-align: left;">Canonical master dictionary of schemes, equities, and metadata.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ledgers &amp; Snapshots</strong></td>
+<td style="text-align: left;"><code>transactions</code>, <code>holdings</code>, <code>partial_blocks</code></td>
+<td style="text-align: left;">Immutable trade transactions, observed statement snapshots, and chaining anchors.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Market Data</strong></td>
+<td style="text-align: left;"><code>nav_history</code>, <code>corporate_action_references</code>, <code>fx_rates</code></td>
+<td style="text-align: left;">Historical closing NAVs, equity prices, and SEBI corporate actions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Auditing &amp; State</strong></td>
+<td style="text-align: left;"><code>import_jobs</code>, <code>import_quarantines</code>, <code>security_integrity_statuses</code></td>
+<td style="text-align: left;">Import auditing, malformed block quarantining, and balance reconciliation.</td>
+</tr>
+</tbody>
+</table>
 
 
 
@@ -1103,10 +1172,14 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.path", "navigation.prune", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

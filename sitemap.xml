@@ -2,46 +2,186 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://sid-146.github.io/folioman-client/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://sid-146.github.io/folioman-client/api-reference/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <loc>https://sid-146.github.io/folioman-client/CODEBASE_AUDIT/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/SIMPLE_USE_CASES/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/architecture/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/audit-appendix/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://sid-146.github.io/folioman-client/cli/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://sid-146.github.io/folioman-client/client/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://sid-146.github.io/folioman-client/configuration/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <loc>https://sid-146.github.io/folioman-client/compatibility/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/contributing/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://sid-146.github.io/folioman-client/development/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/error-handling-and-debugging/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://sid-146.github.io/folioman-client/errors/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://sid-146.github.io/folioman-client/examples/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/faq/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/future_enhancement/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://sid-146.github.io/folioman-client/getting-started/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/glossary/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/installation/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://sid-146.github.io/folioman-client/models/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://sid-146.github.io/folioman-client/security/</loc>
-         <lastmod>2026-10-11</lastmod>
+         <loc>https://sid-146.github.io/folioman-client/project-structure/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/quickstart/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/setup-and-configuration/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/testing/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/_internal/documentation_audit/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/api/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/api/client/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/api/config/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/api/errors/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/api/services/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/execution-flows/capital-gains-tax/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/execution-flows/corporate-actions/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/execution-flows/nav-synchronization/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/execution-flows/reconciliation/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/execution-flows/statement-ingestion/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/execution-flows/valuation-and-xirr/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/modules/core-corporate-actions/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/modules/core-math-and-parsers/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/modules/core-tax/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/modules/database-and-persistence/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/modules/price-feeds/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/modules/security/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/modules/services/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/walk%20through/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/walk%20through/etfs-and-others/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/walk%20through/mutual-funds/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://sid-146.github.io/folioman-client/walk%20through/stocks/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
 </urlset>

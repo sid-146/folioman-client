@@ -1,0 +1,1703 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Embedded typed Python portfolio engine and CLI for Indian mutual funds and equities.">
+      
+      
+      
+        <link rel="canonical" href="https://sid-146.github.io/folioman-client/modules/core-corporate-actions/">
+      
+      
+        <link rel="prev" href="../core-math-and-parsers/">
+      
+      
+        <link rel="next" href="../core-tax/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Corporate Actions Engine - Folioman Client</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#corporate-actions-engine-folioman_clientcorecorporate_actions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Folioman Client" class="md-header__button md-logo" aria-label="Folioman Client" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folioman Client
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Corporate Actions Engine
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sid-146/folioman-client" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sid-146/folioman-client
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+  Overview
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../services/" class="md-tabs__link">
+          
+  
+  
+  Subsystems & Modules
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../execution-flows/statement-ingestion/" class="md-tabs__link">
+          
+  
+  
+  Execution Flows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../cli/" class="md-tabs__link">
+          
+  
+  
+  Guides & Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../walk%20through/" class="md-tabs__link">
+          
+  
+  
+  Asset Walkthroughs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  
+  Reference & Technical Specs
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Folioman Client" class="md-nav__button md-logo" aria-label="Folioman Client" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Folioman Client
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sid-146/folioman-client" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sid-146/folioman-client
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../.." class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subsystems & Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Subsystems & Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core-math-and-parsers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Math & Parsers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corporate Actions Engine
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corporate Actions Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-architectural-philosophy-transaction-immutability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Architectural Philosophy: Transaction Immutability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Architectural Philosophy: Transaction Immutability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-immutability-is-essential" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Immutability is Essential:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-corporate-action-mathematics-corecorporate_actionspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Corporate Action Mathematics (core/corporate_actions.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Corporate Action Mathematics (core/corporate_actions.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-corporate-action-event-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Corporate Action Event Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Corporate Action Event Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#corporateactionapplyevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CorporateActionApplyEvent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-whole-shares-invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Whole Shares Invariant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-mathematical-specifications-by-action-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Mathematical Specifications by Action Type
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Mathematical Specifications by Action Type">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-stock-split-apply_split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Stock Split (apply_split)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-reverse-split-consolidation-apply_reverse_split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Reverse Split / Consolidation (apply_reverse_split)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-bonus-issue-apply_bonus-apply_bonus_from_multiplier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Bonus Issue (apply_bonus / apply_bonus_from_multiplier)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-corporate-merger-apply_merger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Corporate Merger (apply_merger)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-rights-issue-apply_rights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Rights Issue (apply_rights)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-buyback-apply_buyback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Buyback (apply_buyback)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-heuristic-corporate-action-detection-corecorporate_action_detectpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Heuristic Corporate Action Detection (core/corporate_action_detect.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Heuristic Corporate Action Detection (core/corporate_action_detect.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-rational-ratio-solver-clean_unit_ratio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Rational Ratio Solver (clean_unit_ratio)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-detection-workflow-detect_corporate_action_issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Detection Workflow (detect_corporate_action_issues)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-output-issue-descriptors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Output Issue Descriptors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core-tax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indian Tax Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../price-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market Price Feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../database-and-persistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database & Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security & Cryptography
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../execution-flows/statement-ingestion/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Flows
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../cli/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides & Operations
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../walk%20through/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset Walkthroughs
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../api/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference & Technical Specs
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-architectural-philosophy-transaction-immutability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Architectural Philosophy: Transaction Immutability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Architectural Philosophy: Transaction Immutability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-immutability-is-essential" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Immutability is Essential:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-corporate-action-mathematics-corecorporate_actionspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Corporate Action Mathematics (core/corporate_actions.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Corporate Action Mathematics (core/corporate_actions.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-corporate-action-event-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Corporate Action Event Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Corporate Action Event Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#corporateactionapplyevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CorporateActionApplyEvent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-whole-shares-invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Whole Shares Invariant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-mathematical-specifications-by-action-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Mathematical Specifications by Action Type
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Mathematical Specifications by Action Type">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-stock-split-apply_split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Stock Split (apply_split)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-reverse-split-consolidation-apply_reverse_split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Reverse Split / Consolidation (apply_reverse_split)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-bonus-issue-apply_bonus-apply_bonus_from_multiplier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Bonus Issue (apply_bonus / apply_bonus_from_multiplier)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-corporate-merger-apply_merger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Corporate Merger (apply_merger)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-rights-issue-apply_rights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Rights Issue (apply_rights)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-buyback-apply_buyback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Buyback (apply_buyback)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-heuristic-corporate-action-detection-corecorporate_action_detectpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Heuristic Corporate Action Detection (core/corporate_action_detect.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Heuristic Corporate Action Detection (core/corporate_action_detect.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-rational-ratio-solver-clean_unit_ratio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Rational Ratio Solver (clean_unit_ratio)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-detection-workflow-detect_corporate_action_issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Detection Workflow (detect_corporate_action_issues)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-output-issue-descriptors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Output Issue Descriptors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/sid-146/folioman-client/edit/main/docs/modules/core-corporate-actions.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="corporate-actions-engine-folioman_clientcorecorporate_actions">Corporate Actions Engine (<code>folioman_client.core.corporate_actions*</code>)<a class="headerlink" href="#corporate-actions-engine-folioman_clientcorecorporate_actions" title="Permanent link">&para;</a></h1>
+<p>This document details the corporate actions engine: the non-destructive event application mathematics in <code>core/corporate_actions.py</code> and the heuristic corporate action detector in <code>core/corporate_action_detect.py</code>.</p>
+<hr />
+<h2 id="1-architectural-philosophy-transaction-immutability">1. Architectural Philosophy: Transaction Immutability<a class="headerlink" href="#1-architectural-philosophy-transaction-immutability" title="Permanent link">&para;</a></h2>
+<p>In financial portfolio software, corporate actions (stock splits, bonus issues, mergers, spin-offs) present a fundamental design choice:
+1. <strong>Destructive In-Place Mutation</strong>: Update historical buy transaction records in the database (e.g., multiply units by 5 and divide purchase price by 5).
+2. <strong>Immutable Event Replay</strong>: Preserve historical transactions as immutable historical facts and replay corporate action multipliers on-the-fly when reading the ledger.</p>
+<p><code>folioman-client</code> strictly adheres to <strong>Immutable Event Replay</strong>:</p>
+<pre class="mermaid"><code>flowchart TD
+    subgraph RawStorage ["Immutable Persistent Storage"]
+        RawTxn["Transaction Table\n(Original historical buy/sell records)"]
+        CA_Ref["CorporateActionReference\n(Split / Bonus / Merger events)"]
+        ACA["AppliedCorporateAction\n(Investor-linked corporate actions)"]
+    end
+
+    subgraph DynamicReplay ["On-The-Fly Replay Layer (ProjectedLedger)"]
+        Interleave["Chronological Interleaving"]
+        ApplyEvents["apply_corporate_action_events()"]
+        RawTxn --&gt; Interleave
+        CA_Ref --&gt; ACA
+        ACA --&gt; Interleave
+        Interleave --&gt; ApplyEvents
+    end
+
+    subgraph Consumers ["Domain Consumers"]
+        Valuation["ValuationService (Holdings &amp; Net Worth)"]
+        FIFO["FIFO Engine (Lot Allocation)"]
+        CapGains["CapitalGainsService (Schedule 112A Tax)"]
+        ApplyEvents --&gt; Valuation
+        ApplyEvents --&gt; FIFO
+        ApplyEvents --&gt; CapGains
+    end</code></pre>
+<h3 id="why-immutability-is-essential">Why Immutability is Essential:<a class="headerlink" href="#why-immutability-is-essential" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Audit Integrity</strong>: The database always reflects what actually occurred on the transaction date (the contract note or bank debit amount).</li>
+<li><strong>Tax Audits</strong>: Income Tax Form 26AS and AIS report original transaction values. In-place modification invalidates reconciliations with external broker statements.</li>
+<li><strong>Reversibility</strong>: If a corporate action is applied in error (or with an incorrect record date), deleting the <code>AppliedCorporateAction</code> row instantly restores the ledger without needing database rollbacks.</li>
+</ol>
+<hr />
+<h2 id="2-corporate-action-mathematics-corecorporate_actionspy">2. Corporate Action Mathematics (<code>core/corporate_actions.py</code>)<a class="headerlink" href="#2-corporate-action-mathematics-corecorporate_actionspy" title="Permanent link">&para;</a></h2>
+<h3 id="21-corporate-action-event-model">2.1 Corporate Action Event Model<a class="headerlink" href="#21-corporate-action-event-model" title="Permanent link">&para;</a></h3>
+<h4 id="corporateactionapplyevent"><code>CorporateActionApplyEvent</code><a class="headerlink" href="#corporateactionapplyevent" title="Permanent link">&para;</a></h4>
+<p>Represents an action to be applied against an investor's ledger:
+- <code>action_type: str</code>: <code>"SPLIT"</code>, <code>"REVERSE_SPLIT"</code>, <code>"BONUS"</code>, <code>"MERGER"</code>, <code>"RIGHTS"</code>, <code>"BUYBACK"</code>.
+- <code>security: Security</code>: The impacted security.
+- <code>ex_date: date</code>: Effective ex-action date.
+- <code>ratio_from: int</code>: Numerator or source shares held.
+- <code>ratio_to: int</code>: Denominator or resulting shares received.
+- <code>acquirer_security: Security | None</code>: For mergers, the acquiring company receiving the new units.
+- <code>cost_allocation_ratio: Decimal</code>: For demergers, fraction of cost basis allocated to the resulting entity.</p>
+<h3 id="22-whole-shares-invariant">2.2 Whole Shares Invariant<a class="headerlink" href="#22-whole-shares-invariant" title="Permanent link">&para;</a></h3>
+<p>For Indian listed equities, share counts are strictly integer quantities. Fractional shares resulting from corporate actions are settled in cash via fractional share entitlements.
+- <code>_issues_whole_shares(security: Security) -&gt; bool</code>:
+  Checks whether <code>security.type == SecurityType.EQUITY</code>. When true, fractional rounding is prevented, ensuring that simulated units align with actual depository balances.</p>
+<h3 id="23-mathematical-specifications-by-action-type">2.3 Mathematical Specifications by Action Type<a class="headerlink" href="#23-mathematical-specifications-by-action-type" title="Permanent link">&para;</a></h3>
+<h4 id="1-stock-split-apply_split">1. Stock Split (<code>apply_split</code>)<a class="headerlink" href="#1-stock-split-apply_split" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Example</strong>: 5-for-1 split (<code>ratio_from = 1</code>, <code>ratio_to = 5</code>).</li>
+<li><strong>Multiplier</strong>: <span class="arithmatex">\(M = \text{ratio\_to} / \text{ratio\_from} = 5.0\)</span>.</li>
+<li><strong>Prior Buy Lots</strong>: Every open purchase lot acquired <em>prior</em> to <code>ex_date</code> has its units multiplied:</li>
+</ul>
+<p>$<span class="arithmatex">\(\text{units}_{\text{new}} = \text{units}_{\text{old}} \times M\)</span>$</p>
+<ul>
+<li><strong>Cost Basis Invariant</strong>: <code>cost_total</code> remains strictly unchanged. The virtual unit price becomes <span class="arithmatex">\(\text{cost\_total} / \text{units}_{\text{new}}\)</span>.</li>
+</ul>
+<h4 id="2-reverse-split-consolidation-apply_reverse_split">2. Reverse Split / Consolidation (<code>apply_reverse_split</code>)<a class="headerlink" href="#2-reverse-split-consolidation-apply_reverse_split" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Example</strong>: 1-for-10 consolidation (<code>ratio_from = 10</code>, <code>ratio_to = 1</code>).</li>
+<li><strong>Multiplier</strong>: <span class="arithmatex">\(M = \text{ratio\_to} / \text{ratio\_from} = 0.1\)</span>.</li>
+<li>Prior open lots are consolidated: <span class="arithmatex">\(\text{units}_{\text{new}} = \lfloor \text{units}_{\text{old}} \times M \rfloor\)</span>.</li>
+</ul>
+<h4 id="3-bonus-issue-apply_bonus-apply_bonus_from_multiplier">3. Bonus Issue (<code>apply_bonus</code> / <code>apply_bonus_from_multiplier</code>)<a class="headerlink" href="#3-bonus-issue-apply_bonus-apply_bonus_from_multiplier" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Example</strong>: 1:1 bonus (<code>ratio_from = 1</code>, <code>ratio_to = 1</code>).</li>
+<li><strong>Eligible Units</strong>: Held units as of record date:</li>
+</ul>
+<p>$<span class="arithmatex">\(\text{held\_units} = \sum_{\text{prior}} \text{BUY} - \sum_{\text{prior}} \text{SELL}\)</span>$</p>
+<ul>
+<li><strong>Bonus Units Issued</strong>:</li>
+</ul>
+<p>$<span class="arithmatex">\(\text{bonus\_units} = \text{held\_units} \times \left(\frac{\text{ratio\_to}}{\text{ratio\_from}}\right)\)</span>$</p>
+<ul>
+<li><strong>Synthetic Acquisition Lot</strong>: Injects a virtual <code>Transaction</code> on <code>ex_date</code>:</li>
+<li><code>transaction_type = "BONUS"</code></li>
+<li><code>units = bonus_units</code></li>
+<li><code>nav_or_price = Decimal("0")</code></li>
+<li><code>amount = Decimal("0")</code></li>
+<li><code>cost_basis_complete = True</code></li>
+<li><strong>Tax Consequence</strong>: Under Section 55(2)(aa) of the Indian Income Tax Act, bonus shares have a deemed acquisition cost of <strong>₹0.00</strong>.</li>
+</ul>
+<h4 id="4-corporate-merger-apply_merger">4. Corporate Merger (<code>apply_merger</code>)<a class="headerlink" href="#4-corporate-merger-apply_merger" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Example</strong>: Target Company A merges into Acquirer Company B at swap ratio 2:5 (for every 2 shares of A, investor receives 5 shares of B).</li>
+<li><strong>Execution Flow</strong>:</li>
+<li>Computes active open lots of Target Company A as of <code>ex_date</code>.</li>
+<li>Injects virtual liquidation transaction closing out Company A position:<ul>
+<li><code>transaction_type = "SELL"</code>, <code>units = held_units_A</code>, <code>amount = 0</code>.</li>
+</ul>
+</li>
+<li>Injects virtual acquisition lots in Acquirer Company B for each original lot in A:<ul>
+<li><span class="arithmatex">\(\text{units}_B = \text{units}_A \times (5 / 2)\)</span>.</li>
+<li><span class="arithmatex">\(\text{cost\_total}_B = \text{cost\_total}_A\)</span> (Cost basis carries over).</li>
+<li><span class="arithmatex">\(\text{acquired\_on} = \text{original acquisition date in Company A}\)</span> (Holding period is grandfathered under Section 47(vii)).</li>
+</ul>
+</li>
+</ul>
+<h4 id="5-rights-issue-apply_rights">5. Rights Issue (<code>apply_rights</code>)<a class="headerlink" href="#5-rights-issue-apply_rights" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Models subscription to discounted shares, recording a <code>BUY</code> transaction at the rights exercise price on the subscription date.</li>
+</ul>
+<h4 id="6-buyback-apply_buyback">6. Buyback (<code>apply_buyback</code>)<a class="headerlink" href="#6-buyback-apply_buyback" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Models corporate share repurchase (tender offer), recording a <code>SELL</code> transaction with proceeds corresponding to the buyback price.</li>
+</ul>
+<hr />
+<h2 id="3-heuristic-corporate-action-detection-corecorporate_action_detectpy">3. Heuristic Corporate Action Detection (<code>core/corporate_action_detect.py</code>)<a class="headerlink" href="#3-heuristic-corporate-action-detection-corecorporate_action_detectpy" title="Permanent link">&para;</a></h2>
+<p>When an investor imports an updated statement after a stock split, the balance observed in the CAS holding snapshot will suddenly be <span class="arithmatex">\(2\times\)</span>, <span class="arithmatex">\(5\times\)</span>, or <span class="arithmatex">\(10\times\)</span> higher than the ledger's net units.</p>
+<p><code>corporate_action_detect.py</code> contains the algorithm that analyzes unexplained mismatches and automatically reconstructs the underlying corporate action.</p>
+<h3 id="31-rational-ratio-solver-clean_unit_ratio">3.1 Rational Ratio Solver (<code>clean_unit_ratio</code>)<a class="headerlink" href="#31-rational-ratio-solver-clean_unit_ratio" title="Permanent link">&para;</a></h3>
+<p>Given snapshot units <span class="arithmatex">\(U_{\text{snap}}\)</span> and ledger units <span class="arithmatex">\(U_{\text{ledger}}\)</span>:</p>
+<div class="arithmatex">\[R = \frac{U_{\text{snap}}}{U_{\text{ledger}}}\]</div>
+<p>The solver tests common corporate action ratios:</p>
+<div class="arithmatex">\[\{2/1, 3/1, 4/1, 5/1, 10/1, 3/2, 5/2, 4/1, 1/2, 1/5, 1/10\}\]</div>
+<p>If <span class="arithmatex">\(|R - \text{candidate}| &lt; 0.0001\)</span>, the candidate is selected as the matched multiplier.</p>
+<h3 id="32-detection-workflow-detect_corporate_action_issues">3.2 Detection Workflow (<code>detect_corporate_action_issues</code>)<a class="headerlink" href="#32-detection-workflow-detect_corporate_action_issues" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Reconciler as ReconciliationService
+    participant Detector as CorporateActionDetect
+    participant DB as CorporateActionReference
+
+    Reconciler-&gt;&gt;Detector: detect_corporate_action_issues(ledger_txns, holding_units)
+    Detector-&gt;&gt;Detector: Calculate net ledger units
+    alt ledger_units == holding_units
+        Detector--&gt;&gt;Reconciler: No issue (Match)
+    else ledger_units != holding_units
+        Detector-&gt;&gt;DB: Query cached corporate actions for security
+        alt Action found matching date and ratio
+            Detector--&gt;&gt;Reconciler: Suggest CA application (CA_EXPLAINED)
+        else No cached action exists
+            Detector-&gt;&gt;Detector: Check rational ratio multiplier (clean_unit_ratio)
+            alt Ratio found (e.g. 5:1)
+                Detector--&gt;&gt;Reconciler: Suggest synthetic split/bonus action
+            else Unmatched ratio
+                Detector--&gt;&gt;Reconciler: Report true MISMATCH (requires manual audit)
+            end
+        end
+    end</code></pre>
+<h3 id="33-output-issue-descriptors">3.3 Output Issue Descriptors<a class="headerlink" href="#33-output-issue-descriptors" title="Permanent link">&para;</a></h3>
+<p>When a discrepancy is explained, the detector returns a structured dictionary:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"corporate_action_suggested"</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s2">"security_id"</span><span class="p">:</span> <span class="mi">42</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"security_name"</span><span class="p">:</span> <span class="s2">"Tata Steel Limited"</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">"ratio"</span><span class="p">:</span> <span class="s2">"10:1"</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">"action_type"</span><span class="p">:</span> <span class="s2">"SPLIT"</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">"holding_units"</span><span class="p">:</span> <span class="s2">"1000"</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="s2">"ledger_units"</span><span class="p">:</span> <span class="s2">"100"</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"suggested_action"</span><span class="p">:</span> <span class="s2">"Apply 10:1 split on 2022-07-28"</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">}</span>
+</span></code></pre></div>
+This enables the CLI or GUI to offer a single-click resolution: <code>folioman corporate-actions apply --investor-id 1 --action-id 89</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.path", "navigation.prune", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

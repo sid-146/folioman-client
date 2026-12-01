@@ -49,6 +49,8 @@
     
       <link rel="stylesheet" href="/folioman-client/assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="/folioman-client/stylesheets/extra.css">
+    
     <script>__md_scope=new URL("/folioman-client/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -81,7 +83,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="/folioman-client/." title="Folioman Client" class="md-header__button md-logo" aria-label="Folioman Client" data-md-component="logo">
       
@@ -166,6 +170,8 @@
         </button>
       </nav>
       
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -196,14 +202,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -213,17 +213,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="/folioman-client/." class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="/folioman-client/." class="md-tabs__link">
+          
   
-  Home
+  
+  Overview
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -232,17 +233,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="/folioman-client/getting-started/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="/folioman-client/modules/services/" class="md-tabs__link">
+          
   
-  Getting Started
+  
+  Subsystems & Modules
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -251,17 +253,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="/folioman-client/configuration/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="/folioman-client/execution-flows/statement-ingestion/" class="md-tabs__link">
+          
   
-  Storage & Database
+  
+  Execution Flows
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -270,17 +273,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="/folioman-client/cli/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="/folioman-client/cli/" class="md-tabs__link">
+          
   
-  CLI Reference
+  
+  Guides & Operations
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -289,17 +293,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="/folioman-client/client/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="/folioman-client/walk%20through/" class="md-tabs__link">
+          
   
-  Python Client SDK
+  
+  Asset Walkthroughs
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -308,119 +313,41 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="/folioman-client/security/" class="md-tabs__link">
-        
-  
-  
     
-  
-  Security & Privacy
-
-      </a>
-    </li>
-  
-
+    
       
-        
   
   
-  
-  
-    <li class="md-tabs__item">
-      <a href="/folioman-client/models/" class="md-tabs__link">
-        
   
   
     
+    
+      <li class="md-tabs__item">
+        <a href="/folioman-client/api/" class="md-tabs__link">
+          
   
-  Models
+  
+  Reference & Technical Specs
 
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="/folioman-client/errors/" class="md-tabs__link">
-        
-  
-  
+        </a>
+      </li>
     
   
-  Errors
 
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="/folioman-client/examples/" class="md-tabs__link">
-        
-  
-  
     
-  
-  Examples
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="/folioman-client/api-reference/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  API Reference
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="/folioman-client/development/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Development
-
-      </a>
-    </li>
   
 
       
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -468,15 +395,35 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="/folioman-client/." class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="/folioman-client/." class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    Home
+    Overview
   
 
     
@@ -484,7 +431,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -495,15 +448,35 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="/folioman-client/getting-started/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="/folioman-client/modules/services/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    Getting Started
+    Subsystems & Modules
   
 
     
@@ -511,7 +484,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -522,15 +501,35 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="/folioman-client/configuration/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="/folioman-client/execution-flows/statement-ingestion/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    Storage & Database
+    Execution Flows
   
 
     
@@ -538,7 +537,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -549,15 +554,35 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="/folioman-client/cli/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="/folioman-client/cli/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    CLI Reference
+    Guides & Operations
   
 
     
@@ -565,7 +590,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -576,15 +607,35 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="/folioman-client/client/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="/folioman-client/walk%20through/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    Python Client SDK
+    Asset Walkthroughs
   
 
     
@@ -592,7 +643,13 @@
   
   
 
-      </a>
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
     </li>
   
 
@@ -603,15 +660,39 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="/folioman-client/security/" class="md-nav__link">
+    
+    
+    
+    
+      
+      
         
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="/folioman-client/api/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
     
   
-    Security & Privacy
+    Reference & Technical Specs
   
 
     
@@ -619,142 +700,15 @@
   
   
 
-      </a>
-    </li>
-  
-
-    
       
+        <span class="md-nav__icon md-icon"></span>
       
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="/folioman-client/models/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Models
+    </a>
   
 
-    
-  </span>
-  
   
 
-      </a>
-    </li>
-  
-
-    
       
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="/folioman-client/errors/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Errors
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="/folioman-client/examples/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Examples
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="/folioman-client/api-reference/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    API Reference
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="/folioman-client/development/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Development
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -785,6 +739,12 @@
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
               
               <article class="md-content__inner md-typeset">
                 
@@ -832,10 +792,14 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "/folioman-client/", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "content.code.copy", "content.action.edit"], "search": "/folioman-client/assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "/folioman-client/", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.path", "navigation.prune", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "/folioman-client/assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="/folioman-client/assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="/folioman-client/javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

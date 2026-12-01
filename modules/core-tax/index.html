@@ -1,0 +1,1571 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Embedded typed Python portfolio engine and CLI for Indian mutual funds and equities.">
+      
+      
+      
+        <link rel="canonical" href="https://sid-146.github.io/folioman-client/modules/core-tax/">
+      
+      
+        <link rel="prev" href="../core-corporate-actions/">
+      
+      
+        <link rel="next" href="../price-feeds/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Indian Tax Engine - Folioman Client</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#indian-tax-engine-schedule-112a-folioman_clientcoretax" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Folioman Client" class="md-header__button md-logo" aria-label="Folioman Client" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folioman Client
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Indian Tax Engine
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sid-146/folioman-client" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sid-146/folioman-client
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+  Overview
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../services/" class="md-tabs__link">
+          
+  
+  
+  Subsystems & Modules
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../execution-flows/statement-ingestion/" class="md-tabs__link">
+          
+  
+  
+  Execution Flows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../cli/" class="md-tabs__link">
+          
+  
+  
+  Guides & Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../walk%20through/" class="md-tabs__link">
+          
+  
+  
+  Asset Walkthroughs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  
+  Reference & Technical Specs
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Folioman Client" class="md-nav__button md-logo" aria-label="Folioman Client" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Folioman Client
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sid-146/folioman-client" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sid-146/folioman-client
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../.." class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subsystems & Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Subsystems & Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core-math-and-parsers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Math & Parsers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core-corporate-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corporate Actions Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indian Tax Engine
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indian Tax Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-statutory-context-legal-provisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Statutory Context &amp; Legal Provisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-union-budget-2024-amendments-july-23-2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Union Budget 2024 Amendments (July 23, 2024)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-section-112a-grandfathering-mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Section 112A Grandfathering Mathematics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Section 112A Grandfathering Mathematics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-statutory-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Statutory Formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-visualizing-the-three-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Visualizing the Three Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-section-48-deductions-transfer-expenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Section 48 Deductions &amp; Transfer Expenses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-schedule-112a-dataset-csv-export-coretaxschedule_112apy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Schedule 112A Dataset &amp; CSV Export (core/tax/schedule_112a.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Schedule 112A Dataset &amp; CSV Export (core/tax/schedule_112a.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-official-14-column-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Official 14-Column Specification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-implementation-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Implementation Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-number-formatting-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Number Formatting Standards
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../price-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market Price Feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../database-and-persistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database & Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security & Cryptography
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../execution-flows/statement-ingestion/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Flows
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../cli/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides & Operations
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../walk%20through/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset Walkthroughs
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../api/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference & Technical Specs
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-statutory-context-legal-provisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Statutory Context &amp; Legal Provisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-union-budget-2024-amendments-july-23-2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Union Budget 2024 Amendments (July 23, 2024)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-section-112a-grandfathering-mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Section 112A Grandfathering Mathematics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Section 112A Grandfathering Mathematics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-statutory-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Statutory Formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-visualizing-the-three-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Visualizing the Three Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-section-48-deductions-transfer-expenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Section 48 Deductions &amp; Transfer Expenses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-schedule-112a-dataset-csv-export-coretaxschedule_112apy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Schedule 112A Dataset &amp; CSV Export (core/tax/schedule_112a.py)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Schedule 112A Dataset &amp; CSV Export (core/tax/schedule_112a.py)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-official-14-column-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Official 14-Column Specification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-implementation-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Implementation Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-number-formatting-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Number Formatting Standards
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/sid-146/folioman-client/edit/main/docs/modules/core-tax.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="indian-tax-engine-schedule-112a-folioman_clientcoretax">Indian Tax Engine &amp; Schedule 112A (<code>folioman_client.core.tax</code>)<a class="headerlink" href="#indian-tax-engine-schedule-112a-folioman_clientcoretax" title="Permanent link">&para;</a></h1>
+<p>This document provides a comprehensive technical guide to the Indian capital gains tax engine implemented in <code>src/folioman_client/core/tax/</code>. It covers statutory rules, Section 112A grandfathering, Budget 2024 amendments, and ITR Schedule 112A CSV generation.</p>
+<hr />
+<h2 id="1-statutory-context-legal-provisions">1. Statutory Context &amp; Legal Provisions<a class="headerlink" href="#1-statutory-context-legal-provisions" title="Permanent link">&para;</a></h2>
+<p>The Indian Income Tax Act, 1961 governs capital gains through several key sections:</p>
+<pre class="mermaid"><code>flowchart TD
+    Asset["Disposal of Security"] --&gt; CheckType{"Asset Classification"}
+
+    CheckType --&gt;|"Listed Equity / Equity MF"| EquityPath["Section 112A / 111A"]
+    CheckType --&gt;|"Debt Mutual Fund (Acquired on or after 1 Apr 2023)"| Sec50AA["Section 50AA&lt;br/&gt;(Deemed Short-Term regardless of holding period)"]
+    CheckType --&gt;|"Debt MF (Acquired before 1 Apr 2023)"| TraditionalDebt["Section 112&lt;br/&gt;(LTCG with indexation if held over 36M)"]
+
+    EquityPath --&gt; CheckHolding{"Holding Period over 12 Months?"}
+    CheckHolding --&gt;|"No (12M or less)"| STCG["Short-Term Capital Gain (STCG)&lt;br/&gt;Section 111A&lt;br/&gt;Taxed at 15% (pre-Budget 2024) or 20% (post-Budget 2024)"]
+    CheckHolding --&gt;|"Yes (over 12M)"| LTCG["Long-Term Capital Gain (LTCG)&lt;br/&gt;Section 112A&lt;br/&gt;Taxed at 10% (pre-Budget 2024) or 12.5% (post-Budget 2024)"]
+
+    LTCG --&gt; CheckAcq{"Acquired on or before 31 Jan 2018?"}
+    CheckAcq --&gt;|"Yes"| Grandfathering["Section 112A Grandfathering&lt;br/&gt;FMV as of 31-Jan-2018 applied"]
+    CheckAcq --&gt;|"No"| StandardLTCG["Standard LTCG&lt;br/&gt;Cost = Purchase Price + Sec 48 expenses"]</code></pre>
+<hr />
+<h2 id="2-union-budget-2024-amendments-july-23-2024">2. Union Budget 2024 Amendments (July 23, 2024)<a class="headerlink" href="#2-union-budget-2024-amendments-july-23-2024" title="Permanent link">&para;</a></h2>
+<p>The Finance (No. 2) Act, 2024 enacted comprehensive changes to capital gains tax rates effective <strong>July 23, 2024</strong>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Asset / Term</th>
+<th style="text-align: left;">Transfers Prior to July 23, 2024</th>
+<th style="text-align: left;">Transfers On or After July 23, 2024</th>
+<th style="text-align: left;">Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Listed Equity / Equity MF (STCG)</strong></td>
+<td style="text-align: left;">15%</td>
+<td style="text-align: left;"><strong>20%</strong></td>
+<td style="text-align: left;">Section 111A</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Listed Equity / Equity MF (LTCG)</strong></td>
+<td style="text-align: left;">10% on gains <span class="arithmatex">\(&gt; ₹1,00,000\)</span></td>
+<td style="text-align: left;"><strong>12.5%</strong> on gains <span class="arithmatex">\(&gt; ₹1,25,000\)</span></td>
+<td style="text-align: left;">Section 112A</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Annual LTCG Exemption Limit</strong></td>
+<td style="text-align: left;">₹1,00,000 per financial year</td>
+<td style="text-align: left;"><strong>₹1,25,000</strong> per financial year</td>
+<td style="text-align: left;">Section 112A</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Indexation Benefit</strong></td>
+<td style="text-align: left;">Available on unlisted debt / property</td>
+<td style="text-align: left;"><strong>Withdrawn</strong> for transfers after July 23, 2024</td>
+<td style="text-align: left;">Section 48</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>core/tax/india.py</code>:
+- <code>transfer_bucket(sold_on: date) -&gt; str</code>: Categorizes disposal dates into <code>"pre_jul_2024"</code> or <code>"post_jul_2024"</code>.
+- <code>acquire_bucket(acquired_on: date) -&gt; str</code>: Categorizes acquisition dates into <code>"pre_jan_2018"</code> or <code>"post_jan_2018"</code>.</p>
+<hr />
+<h2 id="3-section-112a-grandfathering-mathematics">3. Section 112A Grandfathering Mathematics<a class="headerlink" href="#3-section-112a-grandfathering-mathematics" title="Permanent link">&para;</a></h2>
+<p>Under Section 112A(4), equity shares and equity-oriented mutual fund units acquired on or before <strong>January 31, 2018</strong> are entitled to cost basis step-up (grandfathering) to shield unrealized gains accrued up to that date from tax.</p>
+<h3 id="31-statutory-formula">3.1 Statutory Formula<a class="headerlink" href="#31-statutory-formula" title="Permanent link">&para;</a></h3>
+<p>For an asset acquired on or before January 31, 2018, the deemed cost of acquisition is computed as:</p>
+<div class="arithmatex">\[\text{Deemed Cost} = \max(\text{Actual Purchase Cost}, \min(\text{FMV as on 31 Jan 2018}, \text{Full Value of Consideration}))\]</div>
+<p>Where:
+- <strong>Actual Purchase Cost</strong>: Original cash paid upon acquisition (including stamp duty and brokerage).
+- <strong>FMV as on 31 Jan 2018</strong>:
+  - For Listed Equity: Highest traded price on stock exchanges on January 31, 2018 (or preceding trading day if unquoted on that date).
+  - For Mutual Funds: Published closing NAV as on January 31, 2018.
+- <strong>Full Value of Consideration</strong>: Gross sale proceeds realized upon disposal.</p>
+<h3 id="32-visualizing-the-three-scenarios">3.2 Visualizing the Three Scenarios<a class="headerlink" href="#32-visualizing-the-three-scenarios" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TD
+    Scenario1["Scenario 1: Full Gain Protected&lt;br/&gt;Sale Price &amp;gt; FMV &amp;gt; Cost&lt;br/&gt;Deemed Cost = FMV&lt;br/&gt;Taxable Gain = Sale Price - FMV"]
+    Scenario2["Scenario 2: Partial Fall below FMV&lt;br/&gt;FMV &amp;gt; Sale Price &amp;gt; Cost&lt;br/&gt;Deemed Cost = Sale Price&lt;br/&gt;Taxable Gain = INR 0.00 (No artificial loss)"]
+    Scenario3["Scenario 3: Absolute Loss&lt;br/&gt;Cost &amp;gt; Sale Price (regardless of FMV)&lt;br/&gt;Deemed Cost = Cost&lt;br/&gt;Taxable Loss = Sale Price - Cost"]</code></pre>
+<ol>
+<li><strong>Scenario 1 (Price has appreciated past Jan 2018)</strong>:</li>
+<li>Cost: ₹100, FMV: ₹250, Sale: ₹400.</li>
+<li>Deemed Cost = <span class="arithmatex">\(\max(100, \min(250, 400)) = \max(100, 250) = ₹250\)</span>.</li>
+<li>Taxable LTCG = ₹400 - ₹250 = ₹150 (The ₹150 gained before Jan 2018 is completely tax-free).</li>
+<li><strong>Scenario 2 (Price fell after Jan 2018 but still above original cost)</strong>:</li>
+<li>Cost: ₹100, FMV: ₹250, Sale: ₹200.</li>
+<li>Deemed Cost = <span class="arithmatex">\(\max(100, \min(250, 200)) = \max(100, 200) = ₹200\)</span>.</li>
+<li>Taxable LTCG = ₹200 - ₹200 = ₹0.00 (No tax payable, but cannot claim an artificial capital loss).</li>
+<li><strong>Scenario 3 (Loss below purchase price)</strong>:</li>
+<li>Cost: ₹100, FMV: ₹250, Sale: ₹80.</li>
+<li>Deemed Cost = <span class="arithmatex">\(\max(100, \min(250, 80)) = \max(100, 80) = ₹100\)</span>.</li>
+<li>Taxable LTCG = ₹80 - ₹100 = -₹20 (Actual capital loss is preserved for set-off).</li>
+</ol>
+<hr />
+<h2 id="4-section-48-deductions-transfer-expenses">4. Section 48 Deductions &amp; Transfer Expenses<a class="headerlink" href="#4-section-48-deductions-transfer-expenses" title="Permanent link">&para;</a></h2>
+<p>Under Section 48(i) of the Act, deductions are permitted for:
+- Expenditure incurred wholly and exclusively in connection with the transfer (brokerage, exchange turnover fees, SEBI charges, clearing charges).
+- Stamp duty paid upon acquisition (added to acquisition cost basis).</p>
+<div class="admonition warning">
+<p class="admonition-title">STT Deduction Disallowance</p>
+<p>Securities Transaction Tax (STT) is explicitly <strong>disallowed</strong> as a deduction under Section 48 proviso. <code>folioman-client</code> isolates STT into a separate field and does not deduct it from taxable gains.</p>
+</div>
+<hr />
+<h2 id="5-schedule-112a-dataset-csv-export-coretaxschedule_112apy">5. Schedule 112A Dataset &amp; CSV Export (<code>core/tax/schedule_112a.py</code>)<a class="headerlink" href="#5-schedule-112a-dataset-csv-export-coretaxschedule_112apy" title="Permanent link">&para;</a></h2>
+<p>The Income Tax Department requires taxpayers with LTCG under Section 112A to file line-by-line disclosures in Schedule 112A of Form ITR-2 or ITR-3.</p>
+<h3 id="51-official-14-column-specification">5.1 Official 14-Column Specification<a class="headerlink" href="#51-official-14-column-specification" title="Permanent link">&para;</a></h3>
+<p>The <code>Schedule112ARow</code> model maps to the 14 columns required by the official ITR e-filing schema:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Column</th>
+<th style="text-align: left;">Field Name in Folioman</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;"><code>description</code></td>
+<td style="text-align: left;">Scheme Name or Stock Name</td>
+<td style="text-align: left;">Text</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: left;"><code>units</code></td>
+<td style="text-align: left;">Number of units / shares sold</td>
+<td style="text-align: left;">Integer or Decimal</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: left;"><code>sale_price</code></td>
+<td style="text-align: left;">Sale price per unit</td>
+<td style="text-align: left;">Natural Decimal</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;"><code>full_value_consideration</code></td>
+<td style="text-align: left;">Total Sale Value (<span class="arithmatex">\(Col 2 \times Col 3\)</span>)</td>
+<td style="text-align: left;">Currency</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: left;"><code>cost_of_acquisition</code></td>
+<td style="text-align: left;">Original Cost of Acquisition (without indexation)</td>
+<td style="text-align: left;">Currency</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>6</strong></td>
+<td style="text-align: left;"><code>fmv_per_unit</code></td>
+<td style="text-align: left;">FMV as on January 31, 2018 per unit</td>
+<td style="text-align: left;">Currency / Natural</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>7</strong></td>
+<td style="text-align: left;"><code>total_fmv</code></td>
+<td style="text-align: left;">Total Fair Market Value (<span class="arithmatex">\(Col 2 \times Col 6\)</span>)</td>
+<td style="text-align: left;">Currency</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>8</strong></td>
+<td style="text-align: left;"><code>transfer_expenses</code></td>
+<td style="text-align: left;">Sec 48 expenses (brokerage, turnover fees)</td>
+<td style="text-align: left;">Currency</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>9</strong></td>
+<td style="text-align: left;"><code>total_deductions</code></td>
+<td style="text-align: left;">Total Deductions (<span class="arithmatex">\(\text{Deemed Cost} + Col 8\)</span>)</td>
+<td style="text-align: left;">Currency</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>10</strong></td>
+<td style="text-align: left;"><code>balance</code></td>
+<td style="text-align: left;">Gain before Section 54 deductions (<span class="arithmatex">\(Col 4 - Col 9\)</span>)</td>
+<td style="text-align: left;">Currency</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>11</strong></td>
+<td style="text-align: left;"><code>sec_54_deductions</code></td>
+<td style="text-align: left;">Deductions under Section 54F (residential reinvestment)</td>
+<td style="text-align: left;">Default ₹0.00</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>12</strong></td>
+<td style="text-align: left;"><code>net_gain</code></td>
+<td style="text-align: left;">Net Taxable Long-Term Capital Gain</td>
+<td style="text-align: left;">Currency</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>13</strong></td>
+<td style="text-align: left;"><code>isin</code></td>
+<td style="text-align: left;">12-character ISIN code</td>
+<td style="text-align: left;">String</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>14</strong></td>
+<td style="text-align: left;"><code>acquisition_date</code></td>
+<td style="text-align: left;">Date of original purchase</td>
+<td style="text-align: left;">YYYY-MM-DD</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-implementation-example">5.2 Implementation Example<a class="headerlink" href="#52-implementation-example" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">folioman_client.core.tax.schedule_112a</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_schedule_112a</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Compute Schedule 112A rows from disposals</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">rows</span> <span class="o">=</span> <span class="n">compute_schedule_112a</span><span class="p">(</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">disposals</span><span class="o">=</span><span class="n">sell_disposals</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">financial_year</span><span class="o">=</span><span class="s2">"2024-2025"</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">fmv_lookup</span><span class="o">=</span><span class="n">isin_service</span><span class="o">.</span><span class="n">get_grandfathering_nav</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Export directly to standard CSV dictionary</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">csv_rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">to_csv_dict</span><span class="p">()</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+</span></code></pre></div>
+<h3 id="53-number-formatting-standards">5.3 Number Formatting Standards<a class="headerlink" href="#53-number-formatting-standards" title="Permanent link">&para;</a></h3>
+<p>To prevent validation errors when uploading CSV files to the Indian tax portal:
+- Unit counts use <code>_fmt_natural()</code>: trailing decimal zeroes are stripped (<code>"50.000"</code> -&gt; <code>"50"</code>).
+- Currency amounts use <code>_fmt_money()</code>: rounded to 2 decimal places or integer rupees as mandated by ITD utilities.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.path", "navigation.prune", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
